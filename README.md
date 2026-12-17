@@ -10,6 +10,7 @@ This repository currently holds the **UI design phase**: screen designs for all 
 design/screens/               147 screen designs (desktop + phone) and canvas.json
 prototypes/admin-dashboard/   Interactive React prototype of the School Admin dashboard
 prototypes/teacher-dashboard/ Interactive React prototype of the Teacher dashboard
+prototypes/student-dashboard/ Interactive React prototype of the Student dashboard
 ```
 
 ### Screen designs (`design/screens/`)

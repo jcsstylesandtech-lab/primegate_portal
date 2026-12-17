@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Gate student dashboard</title>
+<meta name="claude:search" content="An interactive student dashboard prototype for a school management system, built in React with smooth scrolling and motion. See today's lessons with a time slider, write an essay with a live word count before handing it in, sort and compare term results, check attendance and download learning materials. Frosted glass cards in a bento grid over soft sage, blue and pink glows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg1:light-dark(#D9E6EA,#0D1517);--bg2:light-dark(#E8EFED,#111D20);--bg3:light-dark(#D6E3DC,#0C1714);
+--ink:light-dark(#2F3E46,#E4ECE9);--mute:light-dark(#46565C,#A6B8B2);
+--glass:light-dark(rgba(255,255,255,.42),rgba(28,42,46,.58));--glass2:light-dark(rgba(255,255,255,.66),rgba(40,56,60,.7));
+--edge:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.1));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));
+--shadow:light-dark(rgba(47,62,70,.14),rgba(0,0,0,.4));--shine:light-dark(rgba(255,255,255,.55),rgba(167,199,231,.13));
+--pri:light-dark(#4A7366,#86BBAA);--on-pri:light-dark(#FFFFFF,#0D1517);--link:light-dark(#3F6358,#9CCBBB);
+--track:light-dark(rgba(47,62,70,.1),rgba(255,255,255,.1));--line:light-dark(rgba(47,62,70,.09),rgba(255,255,255,.08));
+--amber:light-dark(#F2D7A6,#4D3B1C);--amber-ink:light-dark(#5E3A0D,#F2D7A6);
+--mist:light-dark(rgba(167,199,231,.6),rgba(167,199,231,.2));--err:light-dark(#8F3A41,#EBA3AA);--errbg:light-dark(rgba(180,71,79,.15),rgba(235,163,170,.16));
+--okbg:light-dark(rgba(94,139,126,.22),rgba(134,187,170,.18));
+--g1:light-dark(rgba(94,139,126,.62),rgba(94,139,126,.34));--g2:light-dark(rgba(167,199,231,.95),rgba(80,120,160,.32));--g3:light-dark(rgba(232,174,183,.78),rgba(160,90,105,.24))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:linear-gradient(180deg,var(--bg1),var(--bg2) 45%,var(--bg3));background-attachment:fixed;color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:10px}
+.boot{padding:40px 24px;font:600 18px Inter,sans-serif}
+.glows{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(40px)}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--pri);transform-origin:0 50%;z-index:60}
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);min-height:100vh}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 14px 44px var(--shadow)}
+.side{position:sticky;top:0;height:100vh;padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-radius:0 26px 26px 0;overflow-x:hidden;overflow-y:auto;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 16px;white-space:nowrap}
+.logo{width:40px;height:40px;border-radius:13px;background:#4A7366;color:#F1F5F4;display:grid;place-items:center;flex:none}
+.grp{font-size:12px;font-weight:600;color:var(--mute);padding:12px 12px 4px;white-space:nowrap;min-height:30px}
+.nv{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:14px;background:none;color:var(--ink);font-weight:500;font-size:15px;text-align:left;white-space:nowrap;width:100%;flex:none}
+.nv .lab,.nv svg{position:relative;z-index:1}
+.nv.on{color:var(--on-pri)}
+.nvpill{position:absolute;inset:0;border-radius:14px;background:var(--pri)}
+.nv:hover:not(.on){background:var(--shine)}
+.badge{margin-left:auto;position:relative;z-index:1;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#E8AEB7;color:#2F3E46;font:600 12px Inter,sans-serif;display:inline-grid;place-items:center}
+.collapse{margin-top:auto}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.main{padding:16px clamp(14px,2.4vw,28px) 40px;display:flex;flex-direction:column;gap:18px}
+.top{position:sticky;top:10px;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:20px}
+.top h1{font-size:20px;flex:1}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--edge);background:var(--glass2);display:grid;place-items:center;position:relative;flex:none}
+.av{width:44px;height:44px;border-radius:14px;background:var(--mist);display:grid;place-items:center;font:700 14px Inter,sans-serif;flex:none}
+.menu{display:none}
+ul{list-style:none;margin:0;padding:0}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:1/-1}
+.card{position:relative;border-radius:24px;padding:22px;overflow:hidden;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 14px 44px var(--shadow);scroll-margin-top:90px}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,-30%),var(--shine),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.hero{background:linear-gradient(155deg,rgba(74,115,102,.94),rgba(47,62,70,.92));color:#F1F5F4;border-color:rgba(255,255,255,.3)}
+.hero .m{color:#DCE8E4}
+.m{font-size:14px;color:var(--mute)}
+.t{font-size:16px;font-weight:600;font-family:Inter,sans-serif}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.big{font:700 clamp(30px,3.4vw,40px)/1.05 Inter,sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar{height:10px;border-radius:6px;background:var(--track);overflow:hidden}
+.bar>div{height:100%;border-radius:6px;background:var(--pri)}
+.btn{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:var(--glass2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.pri{background:var(--pri);color:var(--on-pri);border-color:transparent}
+.btn.sm{height:36px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap;background:var(--glass2);border:1px solid var(--edge)}
+.tag.now{background:var(--pri);color:var(--on-pri);border-color:transparent}
+.tag.soon{background:var(--amber);color:var(--amber-ink);border-color:transparent}
+.tag.bad{background:var(--errbg);color:var(--err);border-color:transparent}
+.tag.ok{background:var(--okbg);color:var(--link);border-color:transparent}
+.heropills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.heropills span{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.14);font-size:14px}
+.heropills b{font:700 16px Inter,sans-serif;margin-right:4px}
+.slot{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 12px;border-radius:16px;position:relative}
+.slot .tm{font:600 14px Inter,sans-serif;color:var(--mute)}
+.slot.brk{opacity:.7}
+.slot.done .what{opacity:.6}
+.nowbg{position:absolute;inset:0;border-radius:16px;background:var(--glass2);border:1px solid var(--edge);box-shadow:0 8px 24px var(--shadow)}
+.slot>*:not(.nowbg){position:relative}
+.scrub{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.scrub input{flex:1;accent-color:#4A7366;height:28px;min-width:140px}
+.ring{position:relative;display:grid;place-items:center;width:120px;height:120px;flex:none}
+.ring b{position:absolute;font:700 24px Inter,sans-serif}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.li:first-child{border-top:0}
+.li .tx{flex:1 1 200px}
+.li .tx b{display:block;font-size:15px}
+.subj{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 13px Inter,sans-serif;flex:none;background:var(--mist)}
+textarea.essay{width:100%;min-height:220px;resize:vertical;padding:14px;border-radius:14px;border:1px solid var(--edge);background:var(--glass2);font-size:16px;line-height:1.6;outline:none}
+textarea.essay:focus{border-color:var(--pri)}
+.wc{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.res{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 44px 34px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.res:first-child{border-top:0}
+.res .track{position:relative;height:12px;border-radius:7px;background:var(--track)}
+.res .fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,rgba(94,139,126,.55),#5E8B7E)}
+.res .ghost{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:var(--ink);opacity:.55}
+.res .sc{font:700 15px Inter,sans-serif;text-align:right}
+.gr{display:grid;place-items:center;height:26px;border-radius:8px;font:700 12px Inter,sans-serif}
+.gA{background:var(--okbg);color:var(--link)}.gB{background:var(--mist)}.gC{background:var(--amber);color:var(--amber-ink)}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--glass2);border:1px solid var(--edge);gap:2px;flex-wrap:wrap}
+.seg button{position:relative;height:32px;padding:0 12px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:600}
+.seg button.on{color:var(--on-pri)}
+.seg .sp{position:absolute;inset:0;border-radius:9px;background:var(--pri)}
+.seg .lab{position:relative}
+.ev{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.date{border-radius:12px;background:var(--glass2);border:1px solid var(--edge);text-align:center;padding:4px 0;line-height:1.15}
+.date b{display:block;font:700 18px Inter,sans-serif}.date span{font-size:12px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:70;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-radius:16px;background:#2F3E46;color:#F1F5F4;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:14px;max-width:calc(100vw - 24px);width:max-content}
+.toast button{border:0;background:rgba(255,255,255,.16);color:#fff;height:36px;padding:0 12px;border-radius:10px;font-weight:700}
+.totop{position:fixed;right:20px;bottom:22px;z-index:40;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;border:1px solid var(--edge);background:var(--glass2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.scrim{position:fixed;inset:0;background:rgba(20,30,34,.35);z-index:49}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);z-index:50;padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-radius:0 24px 24px 0;background:var(--glass2);overflow-y:auto}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s3{grid-column:span 2}}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.menu{display:grid}}
+@media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.s2,.s3{grid-column:auto}.slot{grid-template-columns:58px minmax(0,1fr)}.slot .st{grid-column:2;justify-self:start}.res{grid-template-columns:minmax(0,1fr) 44px 34px}.res .track{grid-column:1/-1;order:5}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"><div class="boot">Loading your dashboard…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const {motion,AnimatePresence,useScroll,useSpring,useTransform,useMotionValueEvent,animate,useInView,MotionConfig,LayoutGroup}=Motion;
+const {useState,useEffect,useRef}=React;
+const html=htm.bind(React.createElement);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE=[.22,1,.36,1];
+
+/* smooth scroll */
+let lenis=null;
+if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+const goTo=id=>{
+  if(id==='top'){if(lenis)lenis.scrollTo(0,{duration:1.3});else scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+  const el=document.getElementById(id);if(!el)return;
+  if(lenis)lenis.scrollTo(el,{offset:-90,duration:1.3});else el.scrollIntoView({behavior:reduce?'auto':'smooth'});
+};
+
+/* sample data */
+const SLOTS=[
+  {s:480,e:560,t:'Mathematics',m:'Mr Adeyemi · Room B4'},
+  {s:560,e:640,t:'English Language',m:'Mrs Eze · Room B4'},
+  {s:640,e:670,brk:true,t:'Break',m:''},
+  {s:670,e:750,t:'Basic Science',m:'Mr Musa · Science lab 1'},
+  {s:750,e:830,t:'Social Studies',m:'Ms Okon · Room B4'},
+  {s:840,e:880,t:'Form period',m:'Mr Adeyemi · Room B4'}
+];
+const DRAFT="My alarm rang at six o'clock on Saturday morning, but the noise from the street had already woken me. Mama Nkechi was frying akara at the corner, and the smell of hot oil drifted through our window. I washed my face, swept the compound and helped my mother pack the cooler for the market. By eight o'clock the road was full. Okada riders hooted, a bus conductor shouted the names of places, and children in bright clothes ran past with buckets of water. At the market, the traders called out prices and laughed with their customers. I held my little brother's hand so he would not get lost between the stalls of tomatoes, pepper and dried fish. The air smelled of smoke, ripe pineapples and rain that had not yet fallen. When the sun was high, we rested under a mango tree and shared cold zobo. On the way home we passed the church, where a choir was practising for Sunday.";
+const RESULTS=[
+  ['Mathematics',82,73,'Excellent work'],['English Studies',76,73,'Very good'],['Basic Science',76,70,'Very good'],['Basic Technology',68,64,'Good'],
+  ['Social Studies',77,75,'Very good'],['Civic Education',72,67,'Very good'],['Christian Religious Studies',77,74,'Very good'],['Business Studies',69,65,'Good'],
+  ['Computer Studies',79,77,'Very good'],['Cultural and Creative Arts',69,66,'Good'],['Igbo',58,56,'Read more at home'],['French',54,58,'Needs more practice']
+];
+const grade=v=>v>=70?'A':v>=60?'B':v>=50?'C':v>=45?'D':v>=40?'E':'F';
+const MATERIALS0=[
+  {k:'m1',t:'Simultaneous equations, week 12 notes',s:'Mathematics · PDF · 1.2 MB'},
+  {k:'m2',t:'Mixtures and separation, slides',s:'Basic Science · PDF · 3.4 MB'},
+  {k:'m3',t:'Ma famille, notes and practice sheet 4',s:'French · PDF · 0.8 MB'}
+];
+const EVENTS=[
+  {d:[2026,11,17],t:'Sports heats',m:"Girls' 100m, heat 3, 11:20am"},
+  {d:[2026,11,18],t:'School closes at noon',m:'End of first term · lab report due'},
+  {d:[2027,0,11],t:'Second term begins',m:'Back to school'},
+  {d:[2027,0,19],t:'Mid-term exams',m:'Timetable out 5 Jan'}
+];
+
+/* icons ('C x y r' = circle) */
+const P={home:['M3 10.5 12 3l9 7.5V21H3z','M9 21v-6h6v6'],clip:['M5 4h14v18H5z','M9 2h6v4H9z','m9 14 2 2 4-4'],check:['M20 6 9 17l-5-5'],
+file:['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z','M14 2v6h6'],cal:['M3 4h18v18H3z','M16 2v4M8 2v4M3 10h18'],menu:['M4 6h16M4 12h16M4 18h16'],
+up:['m6 15 6-6 6 6'],x:['M18 6 6 18M6 6l12 12'],mega:['M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z','M16 8a5 5 0 0 1 0 8'],
+book:['M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'],side:['M3 3h18v18H3z','M9 3v18'],cap:['M22 10 12 5 2 10l10 5z','M6 12v5c3 2 9 2 12 0v-5'],
+dl:['M12 3v12M7 10l5 5 5-5','M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2'],user:['C12 8 4','M4 21v-1a8 8 0 0 1 16 0v1'],
+chart:['M3 3v18h18','M7 15v-4M12 15V8M17 15v-7'],run:['C13 4 2','M7 21l3-6 3 2v4M10 15l-1-5 4-2 3 3h3','M6 10l3-2']};
+function Ic({n,s=20}){return html`<svg className="ic" viewBox="0 0 24 24" aria-hidden="true" style=${{width:s,height:s}}>${P[n].map((d,i)=>{if(d[0]==='C'){const [x,y,r]=d.slice(1).split(' ');return html`<circle key=${i} cx=${x} cy=${y} r=${r}/>`}return html`<path key=${i} d=${d}/>`})}</svg>`}
+
+/* helpers */
+const int=v=>Math.round(v).toLocaleString('en-NG');
+const one=v=>v.toFixed(1);
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const hm=m=>{let h=Math.floor(m/60);const mm=String(Math.round(m%60)).padStart(2,'0');const ap=h>=12?'pm':'am';h=h>12?h-12:h;return h+':'+mm+ap};
+function Num({to,fmt=int,dur=1.1}){
+  const ref=useRef(null),from=useRef(0),seen=useInView(ref,{once:true});
+  useEffect(()=>{if(!seen)return;const c=animate(from.current,to,{duration:reduce?0:dur,ease:EASE,onUpdate:v=>{from.current=v;if(ref.current)ref.current.textContent=fmt(v)}});return()=>c.stop()},[to,seen]);
+  return html`<span ref=${ref}>${fmt(0)}</span>`;
+}
+const rise={hidden:{opacity:0,y:28,scale:.98},show:i=>({opacity:1,y:0,scale:1,transition:{duration:.65,ease:EASE,delay:(i||0)*.07}})};
+function Card({i,cls='',id,children,label}){
+  const move=e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--mx',e.clientX-r.left+'px');e.currentTarget.style.setProperty('--my',e.clientY-r.top+'px')};
+  return html`<${motion.section} id=${id} aria-label=${label} className=${'card '+cls} custom=${i} variants=${rise} initial="hidden" whileInView="show" viewport=${{once:true,amount:.12}}
+    whileHover=${reduce?undefined:{y:-4,transition:{type:'spring',stiffness:320,damping:22}}} onPointerMove=${move}>${children}<//>`;
+}
+function today0(){const d=new Date();d.setHours(0,0,0,0);return d}
+function useClock(){const [n,setN]=useState(new Date());useEffect(()=>{const t=setInterval(()=>setN(new Date()),15000);return()=>clearInterval(t)},[]);return n}
+function Progress({v,of,color}){return html`<div className="bar"><${motion.div} style=${color?{background:color}:null} initial=${{width:0}} animate=${{width:(of?Math.min(100,v/of*100):0)+'%'}} transition=${{duration:reduce?0:.8,ease:EASE}}/></div>`}
+function Ring({value,label}){return html`<div className="ring"><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label=${label}>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="var(--track)" strokeWidth="11"/>
+  <${motion.circle} cx="60" cy="60" r="48" fill="none" stroke="var(--pri)" strokeWidth="11" strokeLinecap="round" transform="rotate(-90 60 60)" initial=${{pathLength:0}} whileInView=${{pathLength:value/100}} viewport=${{once:true}} transition=${{duration:reduce?0:1.3,ease:EASE}}/></svg>
+  <b><${Num} to=${value}/>%</b></div>`}
+function Seg({id,value,set,opts}){return html`<${LayoutGroup} id=${id}><div className="seg" role="tablist">${opts.map(([k,l])=>html`<button key=${k} role="tab" aria-selected=${value===k} className=${value===k?'on':''} onClick=${()=>set(k)}>
+  ${value===k&&html`<${motion.span} layoutId=${id+'p'} className="sp" transition=${{type:'spring',stiffness:420,damping:34}}/>`}<span className="lab">${l}</span></button>`)}</div><//>`}
+
+/* app */
+function App({boot}){
+  const now=useClock();
+  const realMin=now.getHours()*60+now.getMinutes();
+  const inDay=now.getDay()%6!==0&&realMin>=450&&realMin<=900;
+  const [live,setLive]=useState(boot.live??inDay);
+  const [mins,setMins]=useState(boot.mins||590);
+  const t=live&&inDay?realMin:mins;
+  const [essay,setEssay]=useState(typeof boot.essay==='string'?boot.essay:DRAFT);
+  const [handed,setHanded]=useState(!!boot.handed);
+  const [saved,setSaved]=useState('Draft saved');
+  const [sort,setSort]=useState(boot.sort||'score');
+  const [cmp,setCmp]=useState(boot.cmp??false);
+  const [got,setGot]=useState(Array.isArray(boot.got)?boot.got:[]);
+  const [heat,setHeat]=useState(!!boot.heat);
+  const [toast,setToast]=useState(null);
+  const [active,setActive]=useState('top');
+  const [collapsed,setCollapsed]=useState(false);
+  const [drawer,setDrawer]=useState(false);
+  const [showTop,setShowTop]=useState(false);
+  const first=useRef(true);
+  const state=useRef({});state.current={live,mins,essay,handed,sort,cmp,got,heat};
+  useEffect(()=>{window.claude?.hot?.snapshot?.(()=>state.current)},[]);
+
+  const {scrollY,scrollYProgress}=useScroll();
+  const prog=useSpring(scrollYProgress,{stiffness:120,damping:24,mass:.3});
+  const y1=useTransform(scrollY,[0,2400],[0,reduce?0:-240]);
+  const y2=useTransform(scrollY,[0,2400],[0,reduce?0:180]);
+  const y3=useTransform(scrollY,[0,2400],[0,reduce?0:-130]);
+  const ids=['top','classes','assignments','results','materials'];
+  useMotionValueEvent(scrollY,'change',v=>{
+    setShowTop(v>600);let cur='top';
+    if(innerHeight+v>=document.documentElement.scrollHeight-4)cur=ids[ids.length-1];
+    else for(const i of ids){const el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<=innerHeight*.4)cur=i}
+    setActive(cur);
+  });
+  useEffect(()=>{if(!toast)return;const x=setTimeout(()=>setToast(null),5000);return()=>clearTimeout(x)},[toast]);
+  useEffect(()=>{if(lenis){drawer?lenis.stop():lenis.start()}},[drawer]);
+  useEffect(()=>{if(first.current){first.current=false;return}if(handed)return;setSaved('Saving…');const x=setTimeout(()=>setSaved('Draft saved just now'),700);return()=>clearTimeout(x)},[essay]);
+
+  const cur=SLOTS.find(s=>t>=s.s&&t<s.e);
+  const next=SLOTS.find(s=>s.s>t&&!s.brk);
+  const wc=words(essay);const ready=wc>=300&&wc<=400;
+  const handIn=()=>{setHanded(true);setToast({msg:'Essay handed in to Mrs Eze',undo:()=>setHanded(false)})};
+  const rows=[...RESULTS].sort((a,b)=>sort==='score'?b[1]-a[1]:sort==='change'?(b[1]-b[2])-(a[1]-a[2]):a[0].localeCompare(b[0]));
+  const avg=RESULTS.reduce((s,r)=>s+r[1],0)/RESULTS.length;
+  const last=RESULTS.reduce((s,r)=>s+r[2],0)/RESULTS.length;
+  const dl=k=>{if(!got.includes(k))setGot(g=>[...g,k]);setToast({msg:'In the full app this file downloads from the school server.'})};
+  const t0=today0();
+  const hour=now.getHours();const greet=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+  const due=handed?1:2;
+
+  const NAV=[['top','Overview','home'],['classes',"Today's classes",'cal'],['assignments','Assignments','file',due],['results','Results','chart'],['materials','Learning materials','book',MATERIALS0.length-got.length]];
+  const PAGES=[['Timetable','cal'],['Attendance','clip'],['Announcements','mega'],['Practice exams','cap'],['My profile','user']];
+  const navList=inDrawer=>{const wide=!collapsed||inDrawer;return html`
+    <div className="grp">${wide?'On this page':''}</div>
+    <${LayoutGroup} id=${inDrawer?'navm':'nav'}>${NAV.map(([id,l,ic,b])=>html`
+      <button key=${id} className=${'nv'+(active===id?' on':'')} aria-current=${active===id?'true':undefined} aria-label=${l} title=${l} onClick=${()=>{inDrawer&&setDrawer(false);goTo(id)}}>
+        ${active===id&&html`<${motion.span} layoutId="navpill" className="nvpill" transition=${{type:'spring',stiffness:400,damping:34}}/>`}
+        <${Ic} n=${ic}/>${wide&&html`<span className="lab">${l}</span>`}${wide&&b>0&&html`<span className="badge">${b}</span>`}</button>`)}<//>
+    <div className="grp">${wide?'Other pages':''}</div>
+    ${PAGES.map(([l,ic])=>html`<button key=${l} className="nv" title=${l} aria-label=${l} onClick=${()=>{inDrawer&&setDrawer(false);setToast({msg:l==='Practice exams'?'Practice exams open on a computer, in the full app.':'In the full app, this opens '+l+'.'})}}><${Ic} n=${ic}/>${wide&&html`<span className="lab">${l}</span>`}</button>`)}`};
+
+  return html`<${MotionConfig} reducedMotion="user">
+  <div className="glows" aria-hidden="true">
+    <${motion.div} className="glow" style=${{y:y1,width:'58vmax',height:'58vmax',left:'-14vmax',top:'-12vmax',background:'radial-gradient(circle,var(--g1),transparent 64%)'}} animate=${reduce?{}:{x:[0,40,0],scale:[1,1.08,1]}} transition=${{duration:18,repeat:Infinity,ease:'easeInOut'}}/>
+    <${motion.div} className="glow" style=${{y:y2,width:'62vmax',height:'62vmax',right:'-18vmax',top:'6vmax',background:'radial-gradient(circle,var(--g2),transparent 62%)'}} animate=${reduce?{}:{x:[0,-50,0],scale:[1,1.06,1]}} transition=${{duration:22,repeat:Infinity,ease:'easeInOut'}}/>
+    <${motion.div} className="glow" style=${{y:y3,width:'48vmax',height:'48vmax',left:'30vw',top:'48vh',background:'radial-gradient(circle,var(--g3),transparent 62%)'}} animate=${reduce?{}:{scale:[1,1.1,1]}} transition=${{duration:16,repeat:Infinity,ease:'easeInOut'}}/>
+  </div>
+  <${motion.div} className="progress" style=${{scaleX:prog}}/>
+
+  <div className="shell">
+    <${motion.nav} className="side glass" aria-label="Student menu" initial=${false} animate=${{width:collapsed?84:268}} transition=${{type:'spring',stiffness:260,damping:30}}>
+      <div className="brand"><div className="logo"><${Ic} n="cap" s=${22}/></div>${!collapsed&&html`<div><div style=${{font:'700 15px Inter,sans-serif'}}>Prime Gate</div><div className="m">Student</div></div>`}</div>
+      ${navList(false)}
+      <button className="nv collapse" onClick=${()=>setCollapsed(c=>!c)} aria-label=${collapsed?'Expand menu':'Collapse menu'}><${Ic} n="side"/>${!collapsed&&html`<span className="lab">Collapse menu</span>`}</button>
+    <//>
+
+    <main className="main">
+      <header className="top glass">
+        <button className="iconbtn menu" aria-label="Open menu" onClick=${()=>setDrawer(true)}><${Ic} n="menu"/></button>
+        <h1>Dashboard</h1>
+        <div className="av" role="img" aria-label="Adaeze Okafor">AO</div>
+      </header>
+
+      <div className="bento" id="top">
+        <${Card} i=${0} cls="hero s2" label="Welcome">
+          <div className="m">${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · First term, week 12</div>
+          <h2 style=${{fontSize:'clamp(28px,3.4vw,40px)',lineHeight:1.08,marginTop:8}}>${greet}, Adaeze</h2>
+          <div style=${{marginTop:8,fontSize:16,color:'#E6EEEB'}}>JSS 2A · ${due} assignment${due>1?'s':''} due this week. You're doing well.</div>
+          <div className="heropills"><span><b>96%</b>attendance</span><span><b>${one(avg)}</b>average</span><span><b>Blue</b>House</span></div>
+        <//>
+
+        <${Card} i=${1} label="Now">
+          <div className="hd" style=${{marginBottom:8}}><h2 className="t">${cur&&!cur.brk?'In class now':cur?'Break time':t<SLOTS[0].s?'Before school':'Classes done'}</h2><span className="tag">${hm(t)}</span></div>
+          <${AnimatePresence} mode="wait"><${motion.div} key=${cur?cur.t:next?next.t:'none'} initial=${{opacity:0,y:10}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:-10}} transition=${{duration:.3}}>
+            <div style=${{font:'700 22px/1.2 Inter,sans-serif'}}>${cur&&!cur.brk?cur.t:next?'Next: '+next.t:'See you tomorrow'}</div>
+            <div className="m" style=${{marginTop:4}}>${cur&&!cur.brk?cur.m:next?hm(next.s)+' · '+next.m:'All 5 lessons done'}</div>
+          <//><//>
+        <//>
+
+        <${Card} i=${2} label="School fees">
+          <div className="hd" style=${{marginBottom:0}}><h2 className="t">School fees</h2><span className="tag soon">Part paid</span></div>
+          <div className="big"><${Num} to=${42500} fmt=${v=>'₦'+int(v)}/></div>
+          <div className="m">Left to pay this term. Your parent or guardian pays in the parent portal.</div>
+        <//>
+
+        <${Card} i=${0} id="classes" cls="s2" label="Today's classes">
+          <div className="hd"><div><h2 className="t">Today's classes</h2><div className="m">JSS 2A · 5 lessons</div></div>${heat&&html`<span className="tag ok">+ Sports heat 11:20am</span>`}</div>
+          <${LayoutGroup} id="tt"><div>${SLOTS.map((s,i)=>{const st=t>=s.e?'done':t>=s.s?'now':'next';
+            return html`<div key=${i} className=${'slot '+st+(s.brk?' brk':'')}>
+              ${st==='now'&&html`<${motion.div} layoutId="nowbg" className="nowbg" transition=${{type:'spring',stiffness:300,damping:30}}/>`}
+              <span className="tm">${hm(s.s)}</span>
+              <div className="what"><div style=${{fontWeight:600}}>${s.t}</div>${s.m&&html`<div className="m">${s.m}</div>`}</div>
+              ${!s.brk&&html`<span className=${'st tag'+(st==='now'?' now':'')}>${st==='done'?'Done':st==='now'?'Now':'Later'}</span>`}</div>`})}</div><//>
+          <div className="scrub">
+            <label htmlFor="scrub" style=${{margin:0,fontWeight:600,fontSize:14}}>${live&&inDay?'Live time':'Preview time'}</label>
+            <input id="scrub" type="range" min="450" max="900" step="5" value=${t} onChange=${e=>{setLive(false);setMins(+e.target.value)}} aria-valuetext=${hm(t)}/>
+            ${inDay&&html`<button className="btn sm" disabled=${live} onClick=${()=>setLive(true)}>Back to live</button>`}
+          </div>
+        <//>
+
+        <${Card} i=${1} label="Attendance">
+          <h2 className="t">Attendance this term</h2>
+          <div style=${{display:'grid',placeItems:'center',margin:'12px 0'}}><${Ring} value=${96} label="96 percent present"/></div>
+          <div className="row" style=${{gap:8,justifyContent:'center'}}><span className="tag ok">Present 55</span><span className="tag soon">Late 1</span><span className="tag bad">Absent 2</span></div>
+          <div className="m" style=${{textAlign:'center',marginTop:10}}>On time every day since 24 November</div>
+        <//>
+
+        <${Card} i=${2} label="Sports heats">
+          <div className="hd" style=${{marginBottom:6}}><h2 className="t">Sports heats</h2><span className="tag" style=${{background:'rgba(167,199,231,.6)',borderColor:'transparent'}}>Blue House</span></div>
+          <div style=${{font:'700 20px/1.25 Inter,sans-serif'}}>Girls' 100m, heat 3</div>
+          <div className="m">Thursday 17 December · 11:20am, after break</div>
+          <${motion.button} className=${'btn '+(heat?'':'pri')} style=${{marginTop:14,width:'100%'}} onClick=${()=>{setHeat(h=>!h);setToast({msg:heat?'Removed from your timetable':'Added to your timetable'})}} whileTap=${{scale:.96}}>
+            <${Ic} n=${heat?'check':'run'} s=${18}/>${heat?'On your timetable':'Add to my timetable'}<//>
+        <//>
+
+        <${Card} i=${0} id="assignments" cls="s3" label="Essay">
+          <div className="hd"><div><h2 className="t">Essay: A day in my town</h2><div className="m">English · Mrs Eze · due Wed 16 Dec, 11:59pm · 20 marks · 300 to 400 words</div></div>
+            <${AnimatePresence} mode="wait"><${motion.span} key=${handed?'h':ready?'r':'n'} initial=${{scale:.6,opacity:0}} animate=${{scale:1,opacity:1}} exit=${{scale:.6,opacity:0}} className=${'tag '+(handed?'now':ready?'ok':'soon')}>${handed?'Handed in':ready?'Ready to hand in':'In progress'}<//><//></div>
+          <label htmlFor="essay" style=${{position:'absolute',width:1,height:1,overflow:'hidden'}}>Your essay</label>
+          <textarea id="essay" className="essay" value=${essay} readOnly=${handed} onChange=${e=>setEssay(e.target.value)}></textarea>
+          <div className="wc">
+            <div style=${{flex:'1 1 200px'}}><${Progress} v=${Math.min(wc,400)} of=${400} color=${wc>400?'#B4474F':wc>=300?'#5E8B7E':'#D9A35A'}/>
+              <div className="m" style=${{marginTop:6}}><b style=${{color:'var(--ink)'}}>${wc} words</b> · ${handed?'handed in, Mrs Eze will mark it':wc<300?(300-wc)+' more to reach 300':wc>400?(wc-400)+' over the 400 limit':saved}</div></div>
+            ${handed?html`<button className="btn" onClick=${()=>setHanded(false)}>Take back</button>`:html`<button className="btn pri" disabled=${!ready} onClick=${handIn}><${Ic} n="check" s=${18}/>Hand in</button>`}
+          </div>
+          <div className="note" style=${{marginTop:10}}>You can change your work until you hand it in. Your files are kept on the school's own server.</div>
+        <//>
+
+        <${Card} i=${1} label="Other assignments">
+          <h2 className="t" style=${{marginBottom:6}}>Also due</h2>
+          <ul>
+            <li className="li"><span className="subj">BS</span><div className="tx"><b>Lab report: separating mixtures</b><span className="m">Basic Science · due Fri 18 Dec</span></div></li>
+            <li className="li"><span className="subj" style=${{background:'var(--okbg)'}}>MA</span><div className="tx"><b>Word problems</b><span className="m">Mathematics · graded 18/20</span></div></li>
+          </ul>
+          <div className="note" style=${{marginTop:6}}>"Great working shown. Check your signs in question 4." Mr Adeyemi</div>
+        <//>
+
+        <${Card} i=${0} id="results" cls="s4" label="Results">
+          <div className="hd"><div><h2 className="t">First term results</h2><div className="m">Term average <b style=${{color:'var(--ink)'}}><${Num} to=${avg} fmt=${one}/>%</b> · up ${one((Math.round(avg*10)-Math.round(last*10))/10)} points on last term · 12 of 12 passed</div></div>
+            <div className="row" style=${{gap:10}}>
+              <${Seg} id="sort" value=${sort} set=${setSort} opts=${[['score','Highest'],['change','Most improved'],['az','A to Z']]}/>
+              <button className=${'btn sm'+(cmp?' pri':'')} aria-pressed=${cmp} onClick=${()=>setCmp(c=>!c)}>${cmp?'Hide last term':'Show last term'}</button></div></div>
+          <${LayoutGroup} id="res"><div>${rows.map(([n,v,l,r])=>{const d=v-l;return html`<${motion.div} layout key=${n} className="res" transition=${{type:'spring',stiffness:300,damping:32}}>
+            <div><b style=${{fontSize:14}}>${n}</b><div className="m" style=${{fontSize:12}}>${r}${cmp&&html` · <span style=${{color:d>=0?'var(--link)':'var(--err)',fontWeight:700}}>${d>=0?'+':''}${d}</span>`}</div></div>
+            <div className="track"><${motion.div} className="fill" initial=${{width:0}} whileInView=${{width:v+'%'}} viewport=${{once:true}} transition=${{duration:reduce?0:.9,ease:EASE}}/>
+              <${AnimatePresence}>${cmp&&html`<${motion.div} className="ghost" style=${{left:l+'%'}} initial=${{opacity:0,scaleY:0}} animate=${{opacity:.55,scaleY:1}} exit=${{opacity:0}} title=${'Last term '+l}/>`}<//></div>
+            <span className="sc">${v}</span><span className=${'gr g'+grade(v)}>${grade(v)}</span><//>`})}</div><//>
+          <div className="note" style=${{marginTop:10}}>Tests are out of 20 each and the exam out of 60. ${cmp?'The thin line marks last term\u2019s score. ':''}Think a score is wrong? Ask your class teacher.</div>
+        <//>
+
+        <${Card} i=${0} id="materials" cls="s2" label="Learning materials">
+          <div className="hd"><h2 className="t">New learning materials</h2><span className="m">${MATERIALS0.length-got.length} new</span></div>
+          <ul>${MATERIALS0.map(m=>{const g=got.includes(m.k);return html`<li key=${m.k} className="li"><span className="subj" style=${{background:g?'var(--glass2)':'var(--mist)'}}><${Ic} n=${g?'check':'file'} s=${18}/></span>
+            <div className="tx"><b>${m.t}</b><span className="m">${m.s}</span></div>
+            <${motion.button} className=${'btn sm'+(g?'':' pri')} onClick=${()=>dl(m.k)} whileTap=${{scale:.94}}><${Ic} n="dl" s=${16}/>${g?'Downloaded':'Download'}<//></li>`})}</ul>
+        <//>
+
+        <${Card} i=${1} cls="s2" label="Coming up">
+          <h2 className="t" style=${{marginBottom:10}}>Coming up</h2>
+          ${EVENTS.map((e,i)=>{const d=new Date(...e.d);const n=Math.round((d-t0)/864e5);const tag=n<0?'Done':n===0?'Today':n===1?'Tomorrow':'In '+n+' days';
+            return html`<${motion.div} key=${i} className="ev" initial=${{opacity:0,x:-16}} whileInView=${{opacity:n<0?.5:1,x:0}} viewport=${{once:true}} transition=${{delay:i*.06,duration:.45,ease:EASE}}>
+              <div className="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-GB',{month:'short'})}</span></div>
+              <div><div style=${{fontWeight:600}}>${e.t}</div><div className="m">${e.m}</div></div>
+              <span className=${'tag'+(n===0?' now':n>0&&n<=7?' soon':'')}>${tag}</span><//>`})}
+        <//>
+      </div>
+      <p className="note">Sample data for illustration. A React prototype of the student dashboard; the real build will be Next.js reading from Supabase.</p>
+    </main>
+  </div>
+
+  <${AnimatePresence}>${drawer&&html`<${React.Fragment} key="d">
+    <${motion.div} className="scrim" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} onClick=${()=>setDrawer(false)}/>
+    <${motion.nav} className="drawer glass" aria-label="Student menu" initial=${{x:'-100%'}} animate=${{x:0}} exit=${{x:'-100%'}} transition=${{type:'spring',stiffness:300,damping:32}}>
+      <div className="brand"><div className="logo"><${Ic} n="cap" s=${22}/></div><div style=${{flex:1}}><div style=${{font:'700 15px Inter,sans-serif'}}>Prime Gate</div><div className="m">Student</div></div><button className="iconbtn" aria-label="Close menu" onClick=${()=>setDrawer(false)}><${Ic} n="x"/></button></div>
+      ${navList(true)}<//><//>`}<//>
+
+  <${AnimatePresence}>${showTop&&html`<${motion.button} className="totop" aria-label="Back to top" onClick=${()=>goTo('top')} initial=${{opacity:0,scale:.6,y:20}} animate=${{opacity:1,scale:1,y:0}} exit=${{opacity:0,scale:.6,y:20}} whileHover=${{y:-3}}><${Ic} n="up"/><//>`}<//>
+
+  <div aria-live="polite"><${AnimatePresence}>${toast&&html`<${motion.div} key=${toast.msg} className="toast" initial=${{opacity:0,y:30,x:'-50%'}} animate=${{opacity:1,y:0,x:'-50%'}} exit=${{opacity:0,y:30,x:'-50%'}} transition=${{type:'spring',stiffness:380,damping:30}}>
+    <span>${toast.msg}</span>${toast.undo&&html`<button onClick=${()=>{toast.undo();setToast(null)}}>Undo</button>`}<//>`}<//></div>
+  <//>`;
+}
+
+const start=boot=>ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} boot=${boot||{}}/>`);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
