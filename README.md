@@ -12,6 +12,7 @@ prototypes/admin-dashboard/   Interactive React prototype of the School Admin da
 prototypes/teacher-dashboard/ Interactive React prototype of the Teacher dashboard
 prototypes/student-dashboard/ Interactive React prototype of the Student dashboard
 prototypes/accountant-dashboard/ Interactive React prototype of the Accountant dashboard
+prototypes/parent-dashboard/ Interactive React prototype of the Parent dashboard
 ```
 
 ### Screen designs (`design/screens/`)

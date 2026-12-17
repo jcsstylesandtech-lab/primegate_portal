@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Gate parent dashboard</title>
+<meta name="claude:search" content="An interactive parent dashboard prototype for a school management system, built in React with smooth scrolling and motion. Switch between two children to see attendance, results and fees, report a bank transfer that waits for the school to confirm it, send an absence note, reply to a teacher and acknowledge a report card. Frosted glass cards in a bento grid over soft sage, blue and pink glows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg1:light-dark(#D9E6EA,#0D1517);--bg2:light-dark(#E8EFED,#111D20);--bg3:light-dark(#D6E3DC,#0C1714);
+--ink:light-dark(#2F3E46,#E4ECE9);--mute:light-dark(#46565C,#A6B8B2);
+--glass:light-dark(rgba(255,255,255,.42),rgba(28,42,46,.58));--glass2:light-dark(rgba(255,255,255,.66),rgba(40,56,60,.7));
+--edge:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.1));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));
+--shadow:light-dark(rgba(47,62,70,.14),rgba(0,0,0,.4));--shine:light-dark(rgba(255,255,255,.55),rgba(167,199,231,.13));
+--pri:light-dark(#4A7366,#86BBAA);--on-pri:light-dark(#FFFFFF,#0D1517);--link:light-dark(#3F6358,#9CCBBB);
+--track:light-dark(rgba(47,62,70,.1),rgba(255,255,255,.1));--line:light-dark(rgba(47,62,70,.09),rgba(255,255,255,.08));
+--amber:light-dark(#F2D7A6,#4D3B1C);--amber-ink:light-dark(#5E3A0D,#F2D7A6);
+--mist:light-dark(rgba(167,199,231,.6),rgba(167,199,231,.2));--err:light-dark(#8F3A41,#EBA3AA);--errbg:light-dark(rgba(180,71,79,.15),rgba(235,163,170,.16));
+--okbg:light-dark(rgba(94,139,126,.22),rgba(134,187,170,.18));
+--g1:light-dark(rgba(94,139,126,.62),rgba(94,139,126,.34));--g2:light-dark(rgba(167,199,231,.95),rgba(80,120,160,.32));--g3:light-dark(rgba(232,174,183,.78),rgba(160,90,105,.24))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:linear-gradient(180deg,var(--bg1),var(--bg2) 45%,var(--bg3));background-attachment:fixed;color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:10px}
+.boot{padding:40px 24px;font:600 18px Inter,sans-serif}
+.glows{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(40px)}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--pri);transform-origin:0 50%;z-index:60}
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);min-height:100vh}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 14px 44px var(--shadow)}
+.side{position:sticky;top:0;height:100vh;padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-radius:0 26px 26px 0;overflow-x:hidden;overflow-y:auto;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 16px;white-space:nowrap}
+.logo{width:40px;height:40px;border-radius:13px;background:#4A7366;color:#F1F5F4;display:grid;place-items:center;flex:none}
+.grp{font-size:12px;font-weight:600;color:var(--mute);padding:12px 12px 4px;white-space:nowrap;min-height:30px}
+.nv{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:14px;background:none;color:var(--ink);font-weight:500;font-size:15px;text-align:left;white-space:nowrap;width:100%;flex:none}
+.nv .lab,.nv svg{position:relative;z-index:1}
+.nv.on{color:var(--on-pri)}
+.nvpill{position:absolute;inset:0;border-radius:14px;background:var(--pri)}
+.nv:hover:not(.on){background:var(--shine)}
+.badge{margin-left:auto;position:relative;z-index:1;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#E8AEB7;color:#2F3E46;font:600 12px Inter,sans-serif;display:inline-grid;place-items:center}
+.collapse{margin-top:auto}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.main{padding:16px clamp(14px,2.4vw,28px) 40px;display:flex;flex-direction:column;gap:18px}
+.top{position:sticky;top:10px;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:20px}
+.top h1{font-size:20px;flex:1}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--edge);background:var(--glass2);display:grid;place-items:center;position:relative;flex:none}
+.av{width:44px;height:44px;border-radius:14px;background:var(--mist);display:grid;place-items:center;font:700 14px Inter,sans-serif;flex:none}
+.menu{display:none}
+ul{list-style:none;margin:0;padding:0}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:1/-1}
+.card{position:relative;border-radius:24px;padding:22px;overflow:hidden;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 14px 44px var(--shadow);scroll-margin-top:90px}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,-30%),var(--shine),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.hero{background:linear-gradient(155deg,rgba(74,115,102,.94),rgba(47,62,70,.92));color:#F1F5F4;border-color:rgba(255,255,255,.3)}
+.hero .m{color:#DCE8E4}
+.m{font-size:14px;color:var(--mute)}
+.t{font-size:16px;font-weight:600;font-family:Inter,sans-serif}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.big{font:700 clamp(30px,3.4vw,40px)/1.05 Inter,sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar{height:10px;border-radius:6px;background:var(--track);overflow:hidden}
+.bar>div{height:100%;border-radius:6px;background:var(--pri)}
+.btn{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:var(--glass2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.pri{background:var(--pri);color:var(--on-pri);border-color:transparent}
+.btn.sm{height:36px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap;background:var(--glass2);border:1px solid var(--edge)}
+.tag.now{background:var(--pri);color:var(--on-pri);border-color:transparent}
+.tag.soon{background:var(--amber);color:var(--amber-ink);border-color:transparent}
+.tag.bad{background:var(--errbg);color:var(--err);border-color:transparent}
+.tag.ok{background:var(--okbg);color:var(--link);border-color:transparent}
+.kids{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.kid{position:relative;display:flex;align-items:center;gap:10px;height:56px;padding:0 16px 0 8px;border:0;border-radius:16px;background:rgba(255,255,255,.12);color:#F1F5F4;text-align:left}
+.kid .kp{position:absolute;inset:0;border-radius:16px;background:#F1F5F4}
+.kid.on{color:#2F3E46}
+.kid>*:not(.kp){position:relative}
+.kid .ka{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 13px Inter,sans-serif;background:rgba(167,199,231,.55);color:#2F3E46}
+.kid b{display:block;font-size:15px}.kid small{font-size:12px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stats div{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.14)}
+.stats b{display:block;font:700 22px Inter,sans-serif}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.li:first-child{border-top:0}
+.li .tx{flex:1 1 180px}
+.li .tx b{display:block;font-size:15px}
+.amt{font:700 15px Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ini{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:700 12px Inter,sans-serif;flex:none;background:var(--mist)}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.field{width:100%;height:46px;padding:0 14px;border-radius:13px;border:1px solid var(--edge);background:var(--glass2);font-size:16px;outline:none}
+textarea.field{height:auto;min-height:96px;padding:12px 14px;resize:vertical;line-height:1.5}
+.field:focus{border-color:var(--pri)}
+.field.badf{border-color:#B4474F}
+.err{font-size:13px;color:var(--err);margin-top:6px;font-weight:600;min-height:1px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:var(--glass2);font-weight:600;font-size:14px}
+.opt.on{background:var(--pri);color:var(--on-pri);border-color:transparent}
+.refbox{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--glass2);border:1px dashed var(--edge);flex-wrap:wrap}
+.refbox code{font:700 17px Inter,sans-serif;letter-spacing:.02em;flex:1}
+.res{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 40px;gap:12px;align-items:center;padding:8px 0;font-size:14px}
+.res .track{height:10px;border-radius:6px;background:var(--track);overflow:hidden}
+.res .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,rgba(94,139,126,.55),#5E8B7E)}
+.res .sc{font:700 15px Inter,sans-serif;text-align:right}
+.bub{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14px;margin-top:8px}
+.bub.them{background:var(--glass2);border:1px solid var(--edge);border-bottom-left-radius:6px}
+.bub.me{margin-left:auto;background:var(--pri);color:var(--on-pri);border-bottom-right-radius:6px}
+.wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.wk div{text-align:center;padding:8px 0;border-radius:12px;font-size:12px;background:var(--glass2);border:1px solid var(--edge)}
+.wk b{display:block;font:700 14px Inter,sans-serif}
+.wk .A{background:var(--errbg);color:var(--err);border-color:transparent}
+.toast{position:fixed;left:50%;bottom:22px;z-index:70;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-radius:16px;background:#2F3E46;color:#F1F5F4;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:14px;max-width:calc(100vw - 24px);width:max-content}
+.toast button{border:0;background:rgba(255,255,255,.16);color:#fff;height:36px;padding:0 12px;border-radius:10px;font-weight:700}
+.totop{position:fixed;right:20px;bottom:22px;z-index:40;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;border:1px solid var(--edge);background:var(--glass2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.scrim{position:fixed;inset:0;background:rgba(20,30,34,.35);z-index:49}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);z-index:50;padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-radius:0 24px 24px 0;background:var(--glass2);overflow-y:auto}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s3{grid-column:span 2}}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.menu{display:grid}}
+@media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.s2,.s3{grid-column:auto}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"><div class="boot">Loading your parent dashboard…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const {motion,AnimatePresence,useScroll,useSpring,useTransform,useMotionValueEvent,animate,useInView,MotionConfig,LayoutGroup}=Motion;
+const {useState,useEffect,useRef}=React;
+const html=htm.bind(React.createElement);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE=[.22,1,.36,1];
+
+/* smooth scroll */
+let lenis=null;
+if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+const goTo=id=>{
+  if(id==='top'){if(lenis)lenis.scrollTo(0,{duration:1.3});else scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+  const el=document.getElementById(id);if(!el)return;
+  if(lenis)lenis.scrollTo(el,{offset:-90,duration:1.3});else el.scrollIntoView({behavior:reduce?'auto':'smooth'});
+};
+
+/* sample data */
+const KIDS={
+  adaeze:{n:'Adaeze',full:'Adaeze Okafor',ini:'AO',cls:'JSS 2A',adm:'PGS/2024/0718',teacher:'Mr Adeyemi',he:'she',her:'her',
+    att:96,attTxt:'55 of 58 days · 2 absent, 1 late',week:['P','P','P','P','P'],avg:71.4,due:2,
+    total:186500,paid:144000,
+    subjects:[['Mathematics',82],['Computer Studies',79],['Social Studies',77],['English Studies',76],['French',54]],
+    next:'Maths at 8:00am, Room B4',
+    thread:[['them','Mme Diallo has put practice sheet 4 on the French page. One a day, about 15 minutes, will help a lot.'],['me','Thank you, we will start tonight.']]},
+  ebuka:{n:'Ebuka',full:'Ebuka Okafor',ini:'EO',cls:'Primary 5A',adm:'PGS/2025/0933',teacher:'Mrs Nwosu',he:'he',her:'his',
+    att:94.8,attTxt:'55 of 58 days · 3 absent',week:['P','P','P','A','P'],avg:null,due:1,
+    total:169000,paid:133500,
+    subjects:null,
+    next:'Bus on Route 3 at 7:05am',
+    thread:[['them','Ebuka has a line to say at the carol service on Thursday. Please help him practise it at home.'],['me','He has been practising every evening!']]}
+};
+const HIST0=[
+  {k:'h1',d:'12 Dec',kid:'adaeze',how:'Bank transfer',ref:'PGS/2024/0718',amt:20000,st:'Being confirmed'},
+  {k:'h2',d:'10 Nov',kid:'adaeze',how:'Online, card',ref:'PST-8F21K9',amt:44000,st:'Paid'},
+  {k:'h3',d:'14 Oct',kid:'ebuka',how:'Online, bank transfer',ref:'PST-7C04M2',amt:33500,st:'Paid'}
+];
+const ANN0=[
+  {k:'a1',t:'School closes at 12 noon on Friday 18 December',s:'School office',un:true},
+  {k:'a2',t:'PTA meeting, Saturday 23 January, 10am',s:'PTA · Mrs Bello',un:true},
+  {k:'a3',t:'Carol service on Thursday, parents welcome',s:'Primary section',un:true}
+];
+const REASONS=['Unwell','Medical appointment','Family reason','Other'];
+
+/* icons */
+const P={home:['M3 10.5 12 3l9 7.5V21H3z','M9 21v-6h6v6'],check:['M20 6 9 17l-5-5'],file:['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z','M14 2v6h6'],
+menu:['M4 6h16M4 12h16M4 18h16'],up:['m6 15 6-6 6 6'],x:['M18 6 6 18M6 6l12 12'],side:['M3 3h18v18H3z','M9 3v18'],cap:['M22 10 12 5 2 10l10 5z','M6 12v5c3 2 9 2 12 0v-5'],
+user:['C12 8 4','M4 21v-1a8 8 0 0 1 16 0v1'],card:['M2 5h20v14H2z','M2 10h20M6 15h4'],msg:['M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+mega:['M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z','M16 8a5 5 0 0 1 0 8'],clip:['M5 4h14v18H5z','M9 2h6v4H9z','m9 14 2 2 4-4'],
+copy:['M9 9h12v12H9z','M5 15H3V3h12v2'],send:['m22 2-7 20-4-9-9-4z','M22 2 11 13'],users:['C9 8 4','M2 21v-1a6 6 0 0 1 12 0v1','M16 3.5a4 4 0 0 1 0 9','M22 21v-1a6 6 0 0 0-4-5.6'],
+bus:['M4 4h16v13H4z','M4 11h16','C7.5 19.5 1.5','C16.5 19.5 1.5']};
+function Ic({n,s=20}){return html`<svg className="ic" viewBox="0 0 24 24" aria-hidden="true" style=${{width:s,height:s}}>${P[n].map((d,i)=>{if(d[0]==='C'){const [x,y,r]=d.slice(1).split(' ');return html`<circle key=${i} cx=${x} cy=${y} r=${r}/>`}return html`<path key=${i} d=${d}/>`})}</svg>`}
+
+/* helpers */
+const int=v=>Math.round(v).toLocaleString('en-NG');
+const naira=v=>'₦'+int(v);
+function Num({to,fmt=int,dur=1}){
+  const ref=useRef(null),from=useRef(0),seen=useInView(ref,{once:true});
+  useEffect(()=>{if(!seen)return;const c=animate(from.current,to,{duration:reduce?0:dur,ease:EASE,onUpdate:v=>{from.current=v;if(ref.current)ref.current.textContent=fmt(v)}});return()=>c.stop()},[to,seen]);
+  return html`<span ref=${ref}>${fmt(0)}</span>`;
+}
+const rise={hidden:{opacity:0,y:28,scale:.98},show:i=>({opacity:1,y:0,scale:1,transition:{duration:.65,ease:EASE,delay:(i||0)*.07}})};
+function Card({i,cls='',id,children,label}){
+  const move=e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--mx',e.clientX-r.left+'px');e.currentTarget.style.setProperty('--my',e.clientY-r.top+'px')};
+  return html`<${motion.section} id=${id} aria-label=${label} className=${'card '+cls} custom=${i} variants=${rise} initial="hidden" whileInView="show" viewport=${{once:true,amount:.12}}
+    whileHover=${reduce?undefined:{y:-4,transition:{type:'spring',stiffness:320,damping:22}}} onPointerMove=${move}>${children}<//>`;
+}
+function useClock(){const [n,setN]=useState(new Date());useEffect(()=>{const t=setInterval(()=>setN(new Date()),15000);return()=>clearInterval(t)},[]);return n}
+function Swap({k,children}){return html`<${AnimatePresence} mode="wait"><${motion.div} key=${k} initial=${{opacity:0,y:10}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:-10}} transition=${{duration:.28,ease:EASE}}>${children}<//><//>`}
+
+/* app */
+function App({boot}){
+  const now=useClock();
+  const [kid,setKid]=useState(KIDS[boot.kid]?boot.kid:'adaeze');
+  const [hist,setHist]=useState(Array.isArray(boot.hist)?boot.hist:HIST0);
+  const [payKid,setPayKid]=useState(boot.payKid||'adaeze');
+  const [payAmt,setPayAmt]=useState(boot.payAmt??'');
+  const [payTouched,setPayTouched]=useState(false);
+  const [noteSent,setNoteSent]=useState(!!boot.noteSent);
+  const [reason,setReason]=useState(boot.reason||'Unwell');
+  const [noteMsg,setNoteMsg]=useState(boot.noteMsg||'');
+  const [seen,setSeen]=useState(!!boot.seen);
+  const [threads,setThreads]=useState(boot.threads||{adaeze:KIDS.adaeze.thread,ebuka:KIDS.ebuka.thread});
+  const [reply,setReply]=useState(boot.reply||'');
+  const [ann,setAnn]=useState(Array.isArray(boot.ann)?boot.ann:ANN0);
+  const [toast,setToast]=useState(null);
+  const [active,setActive]=useState('top');
+  const [collapsed,setCollapsed]=useState(false);
+  const [drawer,setDrawer]=useState(false);
+  const [showTop,setShowTop]=useState(false);
+  const state=useRef({});state.current={kid,hist,payKid,payAmt,noteSent,reason,noteMsg,seen,threads,reply,ann};
+  useEffect(()=>{window.claude?.hot?.snapshot?.(()=>state.current)},[]);
+
+  const {scrollY,scrollYProgress}=useScroll();
+  const prog=useSpring(scrollYProgress,{stiffness:120,damping:24,mass:.3});
+  const y1=useTransform(scrollY,[0,2400],[0,reduce?0:-240]);
+  const y2=useTransform(scrollY,[0,2400],[0,reduce?0:180]);
+  const y3=useTransform(scrollY,[0,2400],[0,reduce?0:-130]);
+  const ids=['top','fees','absence','messages','news'];
+  useMotionValueEvent(scrollY,'change',v=>{
+    setShowTop(v>600);let cur='top';
+    if(innerHeight+v>=document.documentElement.scrollHeight-4)cur=ids[ids.length-1];
+    else for(const i of ids){const el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<=innerHeight*.4)cur=i}
+    setActive(cur);
+  });
+  useEffect(()=>{if(!toast)return;const x=setTimeout(()=>setToast(null),5000);return()=>clearTimeout(x)},[toast]);
+  useEffect(()=>{if(lenis){drawer?lenis.stop():lenis.start()}},[drawer]);
+
+  const K=KIDS[kid];
+  const pending=k=>hist.filter(h=>h.kid===k&&h.st==='Being confirmed').reduce((s,h)=>s+h.amt,0);
+  const bal=k=>KIDS[k].total-KIDS[k].paid;
+  const totalBal=bal('adaeze')+bal('ebuka');
+  const PK=KIDS[payKid];
+  const a=Number(String(payAmt).replace(/[^\d]/g,''));
+  const left=bal(payKid)-pending(payKid);
+  const payErr=!a?'Enter the amount you sent':a<10000&&a!==left?'Part payments start at ₦10,000':a>left?'More than the ₦'+int(left)+' left after payments being confirmed':'';
+  const hour=now.getHours();const greet=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+  const unread=ann.filter(x=>x.un).length;
+
+  const copyRef=async()=>{try{await navigator.clipboard.writeText(PK.adm);setToast({msg:'Reference '+PK.adm+' copied'})}catch(e){setToast({msg:'Copy didn\u2019t work here. The reference is '+PK.adm})}};
+  const report=e=>{e.preventDefault();setPayTouched(true);if(payErr)return;
+    const k='n'+Date.now();
+    setHist(h=>[{k,d:now.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),kid:payKid,how:'Bank transfer',ref:PK.adm,amt:a,st:'Being confirmed',fresh:true},...h]);
+    setPayAmt('');setPayTouched(false);
+    setToast({msg:'Thanks. The finance office will confirm your ₦'+int(a)+' transfer within 1 working day.',undo:()=>setHist(h=>h.filter(x=>x.k!==k))});};
+  const sendNote=e=>{e.preventDefault();setNoteSent(true);setToast({msg:'Note sent to Mrs Nwosu',undo:()=>setNoteSent(false)})};
+  const sendReply=txt=>{const tx=(txt||reply).trim();if(!tx)return;setThreads(t=>({...t,[kid]:[...t[kid],['me',tx]]}));setReply('')};
+  const ackReport=()=>{setSeen(true);setToast({msg:'Mr Adeyemi will see that you\u2019ve read Adaeze\u2019s report',undo:()=>setSeen(false)})};
+
+  const NAV=[['top','Overview','home'],['fees','Fees','card',0],['absence','Absence note','clip',noteSent?0:1],['messages','Messages','msg'],['news','Announcements','mega',unread]];
+  const PAGES=[['My children','users'],['Results','cap'],['Report cards','file'],['Attendance','clip'],['School bus','bus'],['My profile','user']];
+  const navList=inDrawer=>{const wide=!collapsed||inDrawer;return html`
+    <div className="grp">${wide?'On this page':''}</div>
+    <${LayoutGroup} id=${inDrawer?'navm':'nav'}>${NAV.map(([id,l,ic,b])=>html`
+      <button key=${id} className=${'nv'+(active===id?' on':'')} aria-current=${active===id?'true':undefined} aria-label=${l} title=${l} onClick=${()=>{inDrawer&&setDrawer(false);goTo(id)}}>
+        ${active===id&&html`<${motion.span} layoutId="navpill" className="nvpill" transition=${{type:'spring',stiffness:400,damping:34}}/>`}
+        <${Ic} n=${ic}/>${wide&&html`<span className="lab">${l}</span>`}${wide&&b>0&&html`<span className="badge">${b}</span>`}</button>`)}<//>
+    <div className="grp">${wide?'Other pages':''}</div>
+    ${PAGES.map(([l,ic])=>html`<button key=${l} className="nv" title=${l} aria-label=${l} onClick=${()=>{inDrawer&&setDrawer(false);setToast({msg:'In the full app, this opens '+l+'.'})}}><${Ic} n=${ic}/>${wide&&html`<span className="lab">${l}</span>`}</button>`)}`};
+
+  return html`<${MotionConfig} reducedMotion="user">
+  <div className="glows" aria-hidden="true">
+    <${motion.div} className="glow" style=${{y:y1,width:'58vmax',height:'58vmax',left:'-14vmax',top:'-12vmax',background:'radial-gradient(circle,var(--g1),transparent 64%)'}} animate=${reduce?{}:{x:[0,40,0],scale:[1,1.08,1]}} transition=${{duration:18,repeat:Infinity,ease:'easeInOut'}}/>
+    <${motion.div} className="glow" style=${{y:y2,width:'62vmax',height:'62vmax',right:'-18vmax',top:'6vmax',background:'radial-gradient(circle,var(--g2),transparent 62%)'}} animate=${reduce?{}:{x:[0,-50,0],scale:[1,1.06,1]}} transition=${{duration:22,repeat:Infinity,ease:'easeInOut'}}/>
+    <${motion.div} className="glow" style=${{y:y3,width:'48vmax',height:'48vmax',left:'30vw',top:'48vh',background:'radial-gradient(circle,var(--g3),transparent 62%)'}} animate=${reduce?{}:{scale:[1,1.1,1]}} transition=${{duration:16,repeat:Infinity,ease:'easeInOut'}}/>
+  </div>
+  <${motion.div} className="progress" style=${{scaleX:prog}}/>
+
+  <div className="shell">
+    <${motion.nav} className="side glass" aria-label="Parent menu" initial=${false} animate=${{width:collapsed?84:268}} transition=${{type:'spring',stiffness:260,damping:30}}>
+      <div className="brand"><div className="logo"><${Ic} n="cap" s=${22}/></div>${!collapsed&&html`<div><div style=${{font:'700 15px Inter,sans-serif'}}>Prime Gate</div><div className="m">Parent</div></div>`}</div>
+      ${navList(false)}
+      <button className="nv collapse" onClick=${()=>setCollapsed(c=>!c)} aria-label=${collapsed?'Expand menu':'Collapse menu'}><${Ic} n="side"/>${!collapsed&&html`<span className="lab">Collapse menu</span>`}</button>
+    <//>
+
+    <main className="main">
+      <header className="top glass">
+        <button className="iconbtn menu" aria-label="Open menu" onClick=${()=>setDrawer(true)}><${Ic} n="menu"/></button>
+        <h1>Dashboard</h1>
+        <div className="av" role="img" aria-label="Mr Okafor">EO</div>
+      </header>
+
+      <div className="bento" id="top">
+        <${Card} i=${0} cls="hero s3" label="Your children">
+          <div className="m">${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · First term</div>
+          <h2 style=${{fontSize:'clamp(28px,3.4vw,40px)',lineHeight:1.08,marginTop:8}}>${greet}, Mr Okafor</h2>
+          <${LayoutGroup} id="kids"><div className="kids" role="tablist" aria-label="Child">${Object.entries(KIDS).map(([k,c])=>html`
+            <button key=${k} role="tab" aria-selected=${kid===k} className=${'kid'+(kid===k?' on':'')} onClick=${()=>setKid(k)}>
+              ${kid===k&&html`<${motion.span} layoutId="kidp" className="kp" transition=${{type:'spring',stiffness:420,damping:34}}/>`}
+              <span className="ka">${c.ini}</span><span><b>${c.n}</b><small>${c.cls}</small></span></button>`)}</div><//>
+          <${Swap} k=${kid}>
+            <div className="stats">
+              <div><span className="m">Attendance</span><b>${K.att}%</b></div>
+              <div><span className="m">Term average</span><b>${K.avg?K.avg:'Due 17 Dec'}</b></div>
+              <div><span className="m">Fees left</span><b>${naira(bal(kid))}</b></div>
+            </div>
+            <div className="m" style=${{marginTop:12}}>${K.full} · ${K.adm} · class teacher ${K.teacher} · next: ${K.next}</div>
+          <//>
+        <//>
+
+        <${Card} i=${1} label="Attendance this week">
+          <div className="hd" style=${{marginBottom:4}}><h2 className="t">${K.n}'s week</h2><span className=${'tag '+(K.week.includes('A')?'bad':'ok')}>${K.week.includes('A')?'1 absence':'All present'}</span></div>
+          <${Swap} k=${kid}>
+            <div className="wk">${['Mon','Tue','Wed','Thu','Fri'].map((d,i)=>html`<div key=${d} className=${K.week[i]}><b>${K.week[i]==='A'?'Away':'In'}</b>${d}</div>`)}</div>
+            <div className="m" style=${{marginTop:12}}>${K.attTxt} this term</div>
+            <div className="bar" style=${{marginTop:8}}><${motion.div} initial=${{width:0}} animate=${{width:K.att+'%'}} transition=${{duration:.8,ease:EASE}}/></div>
+          <//>
+        <//>
+
+        <${Card} i=${0} cls="s2" label="Results">
+          <div className="hd"><h2 className="t">${K.n}'s results</h2>${K.avg?html`<span className="tag ok">71.4% · up 3.2</span>`:html`<span className="tag soon">Due 17 Dec</span>`}</div>
+          <${Swap} k=${kid}>
+            ${K.subjects?html`<div>${K.subjects.map(([s,v],i)=>html`<div key=${s} className="res"><span>${s}</span><div className="track"><${motion.div} className="fill" initial=${{width:0}} animate=${{width:v+'%'}} transition=${{duration:.8,ease:EASE,delay:i*.05}}/></div><span className="sc">${v}</span></div>`)}</div>
+              <div className="row" style=${{justifyContent:'space-between',marginTop:12,gap:10}}>
+                <span className="m">First-term report card published 11 Dec</span>
+                ${seen?html`<span className="tag now"><${Ic} n="check" s=${14}/> You've seen it</span>`:html`<button className="btn sm pri" onClick=${ackReport}>I've seen the report</button>`}</div>`
+            :html`<div style=${{padding:'18px 0'}}><div style=${{font:'700 20px Inter,sans-serif'}}>Report card being approved</div><div className="m" style=${{marginTop:6}}>Primary results are published on Thursday 17 December. You'll get an alert in the app and by email.</div></div>`}
+          <//>
+        <//>
+
+        <${Card} i=${1} id="fees" cls="s2" label="Fees">
+          <div className="hd"><div><h2 className="t">School fees</h2><div className="m">Both children · due by Friday 18 December</div></div><div style=${{textAlign:'right'}}><div style=${{font:'700 26px Inter,sans-serif'}}><${Num} to=${totalBal} fmt=${naira}/></div><span className="m">left to pay</span></div></div>
+          ${['adaeze','ebuka'].map(k=>{const c=KIDS[k];const p=pending(k);return html`<div key=${k} className="li">
+            <span className="ini">${c.ini}</span><div className="tx"><b>${c.n} · ${naira(bal(k))}</b><span className="m">${p?naira(p)+' transfer being confirmed · balance will be '+naira(bal(k)-p):'Part paid'}</span></div>
+            <div style=${{width:110}}><div className="bar"><${motion.div} initial=${{width:0}} whileInView=${{width:(c.paid/c.total*100)+'%'}} viewport=${{once:true}} transition=${{duration:.9,ease:EASE}}/></div></div></div>`})}
+          <div className="note" style=${{marginTop:8}}>Card payments in the app are coming soon. For now, pay by bank transfer or at the bursary.</div>
+        <//>
+
+        <${Card} i=${0} cls="s2" label="Pay by bank transfer">
+          <h2 className="t">Pay by bank transfer</h2><div className="m" style=${{marginBottom:12}}>Then tell us here so the finance office can match it</div>
+          <form onSubmit=${report} noValidate>
+            <label>Paying for</label>
+            <div className="opts" role="radiogroup" aria-label="Child">${['adaeze','ebuka'].map(k=>html`<button type="button" key=${k} role="radio" aria-checked=${payKid===k} className=${'opt'+(payKid===k?' on':'')} onClick=${()=>{setPayKid(k);setPayTouched(false)}}>${KIDS[k].n} · ${naira(bal(k)-pending(k))}</button>`)}</div>
+            <label style=${{marginTop:12}}>Use this as the reference</label>
+            <div className="refbox"><code>${PK.adm}</code><button type="button" className="btn sm" onClick=${copyRef}><${Ic} n="copy" s=${16}/>Copy</button></div>
+            <div className="m" style=${{marginTop:6}}>The school's account details appear here once the bursary adds them.</div>
+            <label htmlFor="p-amt" style=${{marginTop:12}}>Amount you sent (₦)</label>
+            <div className="row" style=${{gap:8,alignItems:'flex-start'}}>
+              <div style=${{flex:'1 1 160px'}}><input id="p-amt" className=${'field'+(payTouched&&payErr?' badf':'')} inputMode="numeric" placeholder=${String(left)} value=${payAmt} onChange=${e=>setPayAmt(e.target.value.replace(/[^\d]/g,''))} onBlur=${()=>setPayTouched(true)} aria-invalid=${!!(payTouched&&payErr)} aria-describedby="p-err"/>
+                <div id="p-err" className="err" aria-live="polite">${payTouched&&payErr?payErr:''}</div></div>
+              <button className="btn pri" type="submit" style=${{height:46}}><${Ic} n="send" s=${18}/>I've sent it</button></div>
+          </form>
+          <div className="note">A payment counts only after the finance office matches it to the bank statement. Until then it shows as "being confirmed".</div>
+        <//>
+
+        <${Card} i=${1} cls="s2" label="Payment history">
+          <div className="hd"><h2 className="t">Payment history</h2><span className="m">This term</span></div>
+          <ul><${AnimatePresence} initial=${false}>${hist.map(h=>html`<${motion.li} key=${h.k} layout className="li" initial=${{opacity:0,y:-12,backgroundColor:'rgba(94,139,126,.3)'}} animate=${{opacity:1,y:0,backgroundColor:'rgba(94,139,126,0)'}} exit=${{opacity:0}} transition=${{duration:.8}}>
+            <span className="ini">${KIDS[h.kid].ini}</span><div className="tx"><b>${h.how} · ${h.d}</b><span className="m">${KIDS[h.kid].n} · ref ${h.ref}</span></div>
+            <span className="amt">${naira(h.amt)}</span><span className=${'tag '+(h.st==='Paid'?'ok':'soon')}>${h.st}</span><//>`)}<//></ul>
+        <//>
+
+        <${Card} i=${0} id="absence" cls="s2" label="Absence note">
+          <div className="hd"><div><h2 className="t">Ebuka was absent on Thursday 10 December</h2><div className="m">Tell Mrs Nwosu why · Primary 5A</div></div>
+            <${AnimatePresence} mode="wait"><${motion.span} key=${noteSent?'s':'n'} initial=${{scale:.6,opacity:0}} animate=${{scale:1,opacity:1}} exit=${{scale:.6,opacity:0}} className=${'tag '+(noteSent?'now':'bad')}>${noteSent?'Note sent':'Needs a note'}<//><//></div>
+          <${AnimatePresence} mode="wait">${noteSent?html`<${motion.div} key="done" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}}><div style=${{font:'700 18px Inter,sans-serif'}}>${reason}, Thursday 10 December</div><div className="m" style=${{marginTop:4}}>Mrs Nwosu has your note. ${reason==='Unwell'||reason==='Medical appointment'?'Your message is only seen by Nurse Adebayo.':''}</div><button className="btn sm" style=${{marginTop:12}} onClick=${()=>setNoteSent(false)}>Edit before it's read</button><//>`
+          :html`<${motion.form} key="form" onSubmit=${sendNote} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}}>
+            <label>Reason</label><div className="opts" role="radiogroup" aria-label="Reason">${REASONS.map(r=>html`<button type="button" key=${r} role="radio" aria-checked=${reason===r} className=${'opt'+(reason===r?' on':'')} onClick=${()=>setReason(r)}>${r}</button>`)}</div>
+            <label htmlFor="n-msg" style=${{marginTop:12}}>Message · optional</label>
+            <textarea id="n-msg" className="field" maxLength="400" value=${noteMsg} onChange=${e=>setNoteMsg(e.target.value)} placeholder="Ebuka had a fever and stayed home to rest."></textarea>
+            <div className="row" style=${{justifyContent:'space-between',marginTop:10,gap:10}}><span className="m">${reason==='Unwell'||reason==='Medical appointment'?'Mrs Nwosu sees "'+reason+'". Your message goes only to the nurse.':'Goes to Mrs Nwosu and the school office.'}</span>
+              <button className="btn pri" type="submit"><${Ic} n="send" s=${18}/>Send note</button></div>
+          <//>`}<//>
+        <//>
+
+        <${Card} i=${1} id="messages" cls="s2" label="Messages">
+          <div className="hd"><div><h2 className="t">${K.teacher}</h2><div className="m">${K.n}'s class teacher · usually replies within 2 school days</div></div></div>
+          <div style=${{maxHeight:240,overflowY:'auto'}} data-lenis-prevent="true"><${AnimatePresence} initial=${false}>${threads[kid].map(([w,t],i)=>html`<${motion.div} key=${kid+i} className=${'bub '+w} initial=${{opacity:0,y:10,scale:.97}} animate=${{opacity:1,y:0,scale:1}} transition=${{type:'spring',stiffness:400,damping:30}}>${t}<//>`)}<//></div>
+          <div className="opts" style=${{marginTop:12}}>${['Thank you','Can we book a meeting?','Please call me'].map(q=>html`<button key=${q} className="opt" style=${{height:36,fontSize:13}} onClick=${()=>sendReply(q)}>${q}</button>`)}</div>
+          <form className="row" style=${{gap:8,marginTop:10}} onSubmit=${e=>{e.preventDefault();sendReply()}}>
+            <label htmlFor="m-r" style=${{position:'absolute',width:1,height:1,overflow:'hidden'}}>Reply</label>
+            <input id="m-r" className="field" style=${{flex:'1 1 200px'}} placeholder=${'Write to '+K.teacher} value=${reply} onChange=${e=>setReply(e.target.value)}/>
+            <button className="btn pri" type="submit" style=${{height:46}} disabled=${!reply.trim()} aria-label="Send"><${Ic} n="send" s=${18}/></button></form>
+        <//>
+
+        <${Card} i=${0} id="news" cls="s4" label="Announcements">
+          <div className="hd"><h2 className="t">Announcements</h2>${unread>0?html`<button className="btn sm" onClick=${()=>setAnn(a=>a.map(x=>({...x,un:false})))}>Mark all read</button>`:html`<span className="m">All read</span>`}</div>
+          <ul>${ann.map(x=>html`<li key=${x.k} className="li" style=${{cursor:'pointer'}} onClick=${()=>setAnn(a=>a.map(y=>y.k===x.k?{...y,un:false}:y))}>
+            <span className="ini" style=${{background:x.un?'var(--mist)':'var(--glass2)'}}><${Ic} n="mega" s=${18}/></span><div className="tx"><b>${x.t}</b><span className="m">${x.s}</span></div>
+            <${AnimatePresence}>${x.un&&html`<${motion.span} initial=${{scale:0}} animate=${{scale:1}} exit=${{scale:0}} className="tag bad">New<//>`}<//></li>`)}</ul>
+        <//>
+      </div>
+      <p className="note">Sample data for illustration. A React prototype of the parent dashboard; the real build will be Next.js reading from Supabase, showing only children linked to this account.</p>
+    </main>
+  </div>
+
+  <${AnimatePresence}>${drawer&&html`<${React.Fragment} key="d">
+    <${motion.div} className="scrim" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} onClick=${()=>setDrawer(false)}/>
+    <${motion.nav} className="drawer glass" aria-label="Parent menu" initial=${{x:'-100%'}} animate=${{x:0}} exit=${{x:'-100%'}} transition=${{type:'spring',stiffness:300,damping:32}}>
+      <div className="brand"><div className="logo"><${Ic} n="cap" s=${22}/></div><div style=${{flex:1}}><div style=${{font:'700 15px Inter,sans-serif'}}>Prime Gate</div><div className="m">Parent</div></div><button className="iconbtn" aria-label="Close menu" onClick=${()=>setDrawer(false)}><${Ic} n="x"/></button></div>
+      ${navList(true)}<//><//>`}<//>
+
+  <${AnimatePresence}>${showTop&&html`<${motion.button} className="totop" aria-label="Back to top" onClick=${()=>goTo('top')} initial=${{opacity:0,scale:.6,y:20}} animate=${{opacity:1,scale:1,y:0}} exit=${{opacity:0,scale:.6,y:20}} whileHover=${{y:-3}}><${Ic} n="up"/><//>`}<//>
+
+  <div aria-live="polite"><${AnimatePresence}>${toast&&html`<${motion.div} key=${toast.msg} className="toast" initial=${{opacity:0,y:30,x:'-50%'}} animate=${{opacity:1,y:0,x:'-50%'}} exit=${{opacity:0,y:30,x:'-50%'}} transition=${{type:'spring',stiffness:380,damping:30}}>
+    <span>${toast.msg}</span>${toast.undo&&html`<button onClick=${()=>{toast.undo();setToast(null)}}>Undo</button>`}<//>`}<//></div>
+  <//>`;
+}
+
+const start=boot=>ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} boot=${boot||{}}/>`);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
