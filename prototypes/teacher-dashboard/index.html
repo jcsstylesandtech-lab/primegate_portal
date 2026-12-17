@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Gate teacher dashboard</title>
+<meta name="claude:search" content="An interactive teacher dashboard prototype for a school management system, built in React with smooth scrolling and motion. Scrub through the school day to see the current lesson, mark a class register, fill and submit score sheets, grade and set assignments, and see practice-exam question stats. Frosted glass cards in a bento grid over soft sage, blue and pink glows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg1:light-dark(#D9E6EA,#0D1517);--bg2:light-dark(#E8EFED,#111D20);--bg3:light-dark(#D6E3DC,#0C1714);
+--ink:light-dark(#2F3E46,#E4ECE9);--mute:light-dark(#46565C,#A6B8B2);
+--glass:light-dark(rgba(255,255,255,.42),rgba(28,42,46,.58));--glass2:light-dark(rgba(255,255,255,.66),rgba(40,56,60,.7));
+--edge:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.1));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));
+--shadow:light-dark(rgba(47,62,70,.14),rgba(0,0,0,.4));--shine:light-dark(rgba(255,255,255,.55),rgba(167,199,231,.13));
+--pri:light-dark(#4A7366,#86BBAA);--on-pri:light-dark(#FFFFFF,#0D1517);--link:light-dark(#3F6358,#9CCBBB);
+--track:light-dark(rgba(47,62,70,.1),rgba(255,255,255,.1));--line:light-dark(rgba(47,62,70,.09),rgba(255,255,255,.08));
+--rose:light-dark(rgba(232,174,183,.45),rgba(232,174,183,.18));--amber:light-dark(#F2D7A6,#4D3B1C);--amber-ink:light-dark(#5E3A0D,#F2D7A6);
+--mist:light-dark(rgba(167,199,231,.6),rgba(167,199,231,.2));--err:light-dark(#8F3A41,#EBA3AA);--errbg:light-dark(rgba(180,71,79,.15),rgba(235,163,170,.16));
+--g1:light-dark(rgba(94,139,126,.62),rgba(94,139,126,.34));--g2:light-dark(rgba(167,199,231,.95),rgba(80,120,160,.32));--g3:light-dark(rgba(232,174,183,.78),rgba(160,90,105,.24))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:linear-gradient(180deg,var(--bg1),var(--bg2) 45%,var(--bg3));background-attachment:fixed;color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:10px}
+.boot{padding:40px 24px;font:600 18px Inter,sans-serif}
+.glows{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(40px)}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--pri);transform-origin:0 50%;z-index:60}
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);min-height:100vh}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 14px 44px var(--shadow)}
+.side{position:sticky;top:0;height:100vh;padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-radius:0 26px 26px 0;overflow-x:hidden;overflow-y:auto;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 16px;white-space:nowrap}
+.logo{width:40px;height:40px;border-radius:13px;background:#4A7366;color:#F1F5F4;display:grid;place-items:center;flex:none}
+.grp{font-size:12px;font-weight:600;color:var(--mute);padding:12px 12px 4px;white-space:nowrap;min-height:30px}
+.nv{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:14px;background:none;color:var(--ink);font-weight:500;font-size:15px;text-align:left;white-space:nowrap;width:100%;flex:none}
+.nv .lab,.nv svg{position:relative;z-index:1}
+.nv.on{color:var(--on-pri)}
+.nvpill{position:absolute;inset:0;border-radius:14px;background:var(--pri)}
+.nv:hover:not(.on){background:var(--shine)}
+.badge{margin-left:auto;position:relative;z-index:1;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#E8AEB7;color:#2F3E46;font:600 12px Inter,sans-serif;display:inline-grid;place-items:center}
+.collapse{margin-top:auto}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.main{padding:16px clamp(14px,2.4vw,28px) 40px;display:flex;flex-direction:column;gap:18px}
+.top{position:sticky;top:10px;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:20px}
+.top h1{font-size:20px;flex:1}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--edge);background:var(--glass2);display:grid;place-items:center;position:relative;flex:none}
+.av{width:44px;height:44px;border-radius:14px;background:var(--mist);display:grid;place-items:center;font:700 14px Inter,sans-serif;flex:none}
+.menu{display:none}
+ul{list-style:none;margin:0;padding:0}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:1/-1}
+.card{position:relative;border-radius:24px;padding:22px;overflow:hidden;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 14px 44px var(--shadow);scroll-margin-top:90px}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,-30%),var(--shine),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.hero{background:linear-gradient(155deg,rgba(74,115,102,.94),rgba(47,62,70,.92));color:#F1F5F4;border-color:rgba(255,255,255,.3)}
+.hero .m{color:#DCE8E4}
+.m{font-size:14px;color:var(--mute)}
+.t{font-size:16px;font-weight:600;font-family:Inter,sans-serif}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.big{font:700 clamp(30px,3.4vw,40px)/1.05 Inter,sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:4px;padding:5px;border-radius:16px;background:rgba(255,255,255,.14);flex-wrap:wrap;margin-top:18px;width:fit-content;max-width:100%}
+.chips button{position:relative;height:40px;padding:0 14px;border:0;border-radius:12px;background:none;color:#F1F5F4;font-weight:600;font-size:14px}
+.chips button.on{color:#2F3E46}
+.chips .pill{position:absolute;inset:0;border-radius:12px;background:#F1F5F4}
+.chips .lab{position:relative}
+.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar{height:10px;border-radius:6px;background:var(--track);overflow:hidden}
+.bar>div{height:100%;border-radius:6px;background:var(--pri)}
+.btn{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:var(--glass2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.pri{background:var(--pri);color:var(--on-pri);border-color:transparent}
+.btn.sm{height:36px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap;background:var(--glass2);border:1px solid var(--edge)}
+.tag.now{background:var(--pri);color:var(--on-pri);border-color:transparent}
+.tag.soon{background:var(--amber);color:var(--amber-ink);border-color:transparent}
+.tag.bad{background:var(--errbg);color:var(--err);border-color:transparent}
+.tt{position:relative;display:flex;flex-direction:column}
+.slot{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 12px;border-radius:16px;position:relative}
+.slot .tm{font:600 14px Inter,sans-serif;color:var(--mute)}
+.slot.brk{opacity:.7}
+.slot.done .what{opacity:.6}
+.nowbg{position:absolute;inset:0;border-radius:16px;background:var(--glass2);border:1px solid var(--edge);box-shadow:0 8px 24px var(--shadow)}
+.slot>*:not(.nowbg){position:relative}
+.scrub{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.scrub input{flex:1;accent-color:#4A7366;height:28px;min-width:140px}
+.reg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.stu{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:12px;border:1px solid var(--edge);background:var(--glass2);font-size:14px;text-align:left}
+.stu .dot{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font:700 11px Inter,sans-serif;flex:none}
+.P{background:rgba(94,139,126,.25);color:var(--link)}.L{background:var(--amber);color:var(--amber-ink)}.A{background:var(--errbg);color:var(--err)}
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.li:first-child{border-top:0}
+.li .tx{flex:1 1 200px}
+.li .tx b{display:block;font-size:15px}
+.mini{width:110px}
+.ev{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.date{border-radius:12px;background:var(--glass2);border:1px solid var(--edge);text-align:center;padding:4px 0;line-height:1.15}
+.date b{display:block;font:700 18px Inter,sans-serif}.date span{font-size:12px;color:var(--mute)}
+.avg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:200px;padding-top:24px}
+.avc{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;border:0;background:none;padding:0;color:inherit}
+.avc .b{display:block;width:100%;max-width:64px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,rgba(167,199,231,.95),rgba(167,199,231,.5))}
+.avc.sel .b{background:linear-gradient(180deg,#5E8B7E,rgba(94,139,126,.55))}
+.avc .v{font:700 16px Inter,sans-serif}
+.avc .n{font-size:13px;color:var(--mute)}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.field{width:100%;height:46px;padding:0 14px;border-radius:13px;border:1px solid var(--edge);background:var(--glass2);font-size:16px;outline:none}
+.field:focus{border-color:var(--pri)}
+.drop{position:relative;display:grid;place-items:center;text-align:center;gap:6px;padding:22px;border-radius:18px;border:2px dashed var(--edge);background:var(--glass2);transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--pri);background:var(--shine)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{padding:12px;border-radius:14px;background:var(--glass2);border:1px solid var(--edge)}
+.stat b{display:block;font:700 22px Inter,sans-serif}
+.toast{position:fixed;left:50%;bottom:22px;z-index:70;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-radius:16px;background:#2F3E46;color:#F1F5F4;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:14px;max-width:calc(100vw - 24px);width:max-content}
+.toast button{border:0;background:rgba(255,255,255,.16);color:#fff;height:36px;padding:0 12px;border-radius:10px;font-weight:700}
+.totop{position:fixed;right:20px;bottom:22px;z-index:40;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;border:1px solid var(--edge);background:var(--glass2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.scrim{position:fixed;inset:0;background:rgba(20,30,34,.35);z-index:49}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);z-index:50;padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-radius:0 24px 24px 0;background:var(--glass2);overflow-y:auto}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s3{grid-column:span 2}}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.menu{display:grid}}
+@media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.s2,.s3{grid-column:auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{grid-template-columns:58px minmax(0,1fr)}.slot .st{grid-column:2;justify-self:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"><div class="boot">Loading the teacher dashboard…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const {motion,AnimatePresence,useScroll,useSpring,useTransform,useMotionValueEvent,animate,useInView,MotionConfig,LayoutGroup}=Motion;
+const {useState,useEffect,useRef}=React;
+const html=htm.bind(React.createElement);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE=[.22,1,.36,1];
+
+/* smooth scroll */
+let lenis=null;
+if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+const goTo=id=>{
+  if(id==='top'){if(lenis)lenis.scrollTo(0,{duration:1.3});else scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+  const el=document.getElementById(id);if(!el)return;
+  if(lenis)lenis.scrollTo(el,{offset:-90,duration:1.3});else el.scrollIntoView({behavior:reduce?'auto':'smooth'});
+};
+
+/* sample data */
+const CLASSES={all:{label:'All my classes',n:128,avg:67},'1A':{label:'JSS 1A',n:34,avg:68},'2A':{label:'JSS 2A',n:34,avg:71},'2B':{label:'JSS 2B',n:31,avg:63},'3A':{label:'JSS 3A',n:29,avg:66}};
+const CK=['1A','2A','2B','3A'];
+const SLOTS=[
+  {s:480,e:560,c:'2A',t:'JSS 2A · Mathematics',m:'Room B4 · Simultaneous equations'},
+  {s:560,e:640,c:'1A',t:'JSS 1A · Mathematics',m:'Room B12 · Fractions and decimals'},
+  {s:640,e:670,brk:true,t:'Break',m:''},
+  {s:670,e:750,c:'3A',t:'JSS 3A · Mathematics',m:'Room C2 · Revision: indices'},
+  {s:750,e:830,c:'2B',t:'JSS 2B · Mathematics',m:'Room B5 · Simultaneous equations'},
+  {s:840,e:880,c:'2A',t:'JSS 2A · Form period',m:'Room B4 · Class teacher time'}
+];
+const FIRST=['Adaeze','Tobi','Chidi','Hauwa','Kemi','Musa','Ngozi','Femi','Amaka','Ibrahim','Zainab','Emeka','Bisi','Uche','Halima','Seun','Ifeoma','Yusuf','Ada','Tunde','Funmi','Obinna','Aisha','Kunle','Chioma','Sani','Ronke','Nnamdi','Bola','Efe','Dayo','Rukky','Ike','Lami'];
+const LAST=['Okafor','Bello','Eze','Musa','Adeyemi','Yusuf','Nwosu','Ojo','Okon','Sani','Idris','Obi','Ade','Etim','Garba','Lawal','Chukwu','Aliyu','Uzor','Afolabi','Ilori','Uche','Bako','Ogun','Nnaji','Umar','Alabi','Ekpo','Kalu','Ibe','Danjuma','Oke','Udo','Bassey'];
+const PUPILS=FIRST.map((f,i)=>f+' '+LAST[(i*7+3)%LAST.length]);
+const SHEETS0=[
+  {c:'2A',done:34,total:34,st:'review'},
+  {c:'3A',done:29,total:29,st:'draft'},
+  {c:'2B',done:18,total:31,st:'draft'},
+  {c:'1A',done:0,total:34,st:'draft'}
+];
+const ASSIGN0=[
+  {k:'a1',t:'Fractions worksheet 3',c:'1A',due:'Wed 16 Dec',in:21,of:34,graded:0,st:'open'},
+  {k:'a2',t:'Indices practice set',c:'3A',due:'Closed Fri',in:29,of:29,graded:17,st:'grading'},
+  {k:'a3',t:'Word problems, simultaneous equations',c:'2A',due:'JSS 2A and 2B',in:65,of:65,graded:65,st:'done'}
+];
+const EVENTS=[
+  {d:[2026,11,17],t:'Sports heats',m:'After break · all houses'},
+  {d:[2026,11,18],t:'School closes at noon',m:'End of first term'},
+  {d:[2027,0,9],t:'Question papers due',m:'Exams office'},
+  {d:[2027,0,19],t:'Mid-term exams',m:'Maths, JSS 1 to 3'}
+];
+const ANN=[['Staff meeting Wednesday, 2pm','Principal'],['Inter-house sports, 16 Jan','Sports office']];
+
+/* icons ('C x y r' = circle) */
+const P={home:['M3 10.5 12 3l9 7.5V21H3z','M9 21v-6h6v6'],users:['C9 8 4','M2 21v-1a6 6 0 0 1 12 0v1','M16 3.5a4 4 0 0 1 0 9','M22 21v-1a6 6 0 0 0-4-5.6'],
+clip:['M5 4h14v18H5z','M9 2h6v4H9z','m9 14 2 2 4-4'],check:['M20 6 9 17l-5-5'],file:['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z','M14 2v6h6'],
+cal:['M3 4h18v18H3z','M16 2v4M8 2v4M3 10h18'],menu:['M4 6h16M4 12h16M4 18h16'],up:['m6 15 6-6 6 6'],x:['M18 6 6 18M6 6l12 12'],
+mega:['M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z','M16 8a5 5 0 0 1 0 8'],book:['M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'],
+side:['M3 3h18v18H3z','M9 3v18'],cap:['M22 10 12 5 2 10l10 5z','M6 12v5c3 2 9 2 12 0v-5'],
+upl:['M12 15V3M7 8l5-5 5 5','M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2'],msg:['M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+q:['C12 12 9','M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3','M12 17h.01'],user:['C12 8 4','M4 21v-1a8 8 0 0 1 16 0v1'],plus:['M12 5v14M5 12h14']};
+function Ic({n,s=20}){return html`<svg className="ic" viewBox="0 0 24 24" aria-hidden="true" style=${{width:s,height:s}}>${P[n].map((d,i)=>{if(d[0]==='C'){const [x,y,r]=d.slice(1).split(' ');return html`<circle key=${i} cx=${x} cy=${y} r=${r}/>`}return html`<path key=${i} d=${d}/>`})}</svg>`}
+
+/* helpers */
+const int=v=>Math.round(v).toLocaleString('en-NG');
+const hm=m=>{let h=Math.floor(m/60);const mm=String(Math.round(m%60)).padStart(2,'0');const ap=h>=12?'pm':'am';h=h>12?h-12:h;return h+':'+mm+ap};
+function Num({to,fmt=int,dur=1.1}){
+  const ref=useRef(null),from=useRef(0),seen=useInView(ref,{once:true});
+  useEffect(()=>{if(!seen)return;const c=animate(from.current,to,{duration:reduce?0:dur,ease:EASE,onUpdate:v=>{from.current=v;if(ref.current)ref.current.textContent=fmt(v)}});return()=>c.stop()},[to,seen]);
+  return html`<span ref=${ref}>${fmt(0)}</span>`;
+}
+const rise={hidden:{opacity:0,y:28,scale:.98},show:i=>({opacity:1,y:0,scale:1,transition:{duration:.65,ease:EASE,delay:(i||0)*.07}})};
+function Card({i,cls='',id,children,label}){
+  const move=e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--mx',e.clientX-r.left+'px');e.currentTarget.style.setProperty('--my',e.clientY-r.top+'px')};
+  return html`<${motion.section} id=${id} aria-label=${label} className=${'card '+cls} custom=${i} variants=${rise} initial="hidden" whileInView="show" viewport=${{once:true,amount:.12}}
+    whileHover=${reduce?undefined:{y:-4,transition:{type:'spring',stiffness:320,damping:22}}} onPointerMove=${move}>${children}<//>`;
+}
+function today0(){const d=new Date();d.setHours(0,0,0,0);return d}
+function useClock(){const [n,setN]=useState(new Date());useEffect(()=>{const t=setInterval(()=>setN(new Date()),15000);return()=>clearInterval(t)},[]);return n}
+function Progress({v,of}){return html`<div className="bar"><${motion.div} initial=${{width:0}} animate=${{width:(of?Math.min(100,v/of*100):0)+'%'}} transition=${{duration:reduce?0:.8,ease:EASE}}/></div>`}
+
+/* app */
+function App({boot}){
+  const now=useClock();
+  const realMin=now.getHours()*60+now.getMinutes();
+  const inDay=now.getDay()%6!==0&&realMin>=450&&realMin<=900;
+  const [cls,setCls]=useState(CLASSES[boot.cls]?boot.cls:'all');
+  const [live,setLive]=useState(boot.live??inDay);
+  const [mins,setMins]=useState(boot.mins||590);
+  const t=live&&inDay?realMin:mins;
+  const [marks,setMarks]=useState(()=>Array.isArray(boot.marks)&&boot.marks.length===PUPILS.length?boot.marks:PUPILS.map(()=>'P'));
+  const [regDone,setRegDone]=useState(!!boot.regDone);
+  const [regOpen,setRegOpen]=useState(true);
+  const [sheets,setSheets]=useState(Array.isArray(boot.sheets)?boot.sheets:SHEETS0);
+  const [assign,setAssign]=useState(Array.isArray(boot.assign)?boot.assign:ASSIGN0);
+  const [aTitle,setATitle]=useState(boot.aTitle||'');
+  const [aCls,setACls]=useState(boot.aCls||'2A');
+  const [aDue,setADue]=useState(boot.aDue||'');
+  const [file,setFile]=useState(null);
+  const [over,setOver]=useState(false);
+  const [toast,setToast]=useState(null);
+  const [active,setActive]=useState('top');
+  const [collapsed,setCollapsed]=useState(false);
+  const [drawer,setDrawer]=useState(false);
+  const [showTop,setShowTop]=useState(false);
+  const shake=useRef(null);
+  const state=useRef({});state.current={cls,live,mins,marks,regDone,sheets,assign,aTitle,aCls,aDue};
+  useEffect(()=>{window.claude?.hot?.snapshot?.(()=>state.current)},[]);
+
+  const {scrollY,scrollYProgress}=useScroll();
+  const prog=useSpring(scrollYProgress,{stiffness:120,damping:24,mass:.3});
+  const y1=useTransform(scrollY,[0,2400],[0,reduce?0:-240]);
+  const y2=useTransform(scrollY,[0,2400],[0,reduce?0:180]);
+  const y3=useTransform(scrollY,[0,2400],[0,reduce?0:-130]);
+  const ids=['top','register','scores','assignments','practice'];
+  useMotionValueEvent(scrollY,'change',v=>{
+    setShowTop(v>600);let cur='top';
+    if(innerHeight+v>=document.documentElement.scrollHeight-4)cur=ids[ids.length-1];
+    else for(const i of ids){const el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<=innerHeight*.4)cur=i}
+    setActive(cur);
+  });
+  useEffect(()=>{if(!toast)return;const x=setTimeout(()=>setToast(null),5000);return()=>clearTimeout(x)},[toast]);
+  useEffect(()=>{if(lenis){drawer?lenis.stop():lenis.start()}},[drawer]);
+
+  /* derived */
+  const C=CLASSES[cls];
+  const cur=SLOTS.find(s=>t>=s.s&&t<s.e);
+  const next=SLOTS.find(s=>s.s>t&&!s.brk);
+  const dayPct=Math.max(0,Math.min(1,(t-SLOTS[0].s)/(SLOTS[SLOTS.length-1].e-SLOTS[0].s)));
+  const cnt={P:marks.filter(m=>m==='P').length,L:marks.filter(m=>m==='L').length,A:marks.filter(m=>m==='A').length};
+  const cycle=i=>{if(regDone)return;setMarks(ms=>ms.map((m,j)=>j===i?{P:'L',L:'A',A:'P'}[m]:m))};
+  const submitReg=()=>{setRegDone(true);setRegOpen(false);setToast({msg:'JSS 1A register sent: '+(cnt.P+cnt.L)+' of 34 in school',undo:()=>setRegDone(false)})};
+  const sheetAct=c=>{const prev=sheets;const s=sheets.find(x=>x.c===c);
+    setSheets(ss=>ss.map(x=>{if(x.c!==c)return x;if(x.done<x.total)return{...x,done:Math.min(x.total,x.done+(x.done===0?8:7))};return{...x,st:'review'}}));
+    if(s.done>=s.total)setToast({msg:'JSS '+c+' scores sent to Mrs Ajayi for approval',undo:()=>setSheets(prev)})};
+  const gradeOne=k=>setAssign(as=>as.map(a=>{if(a.k!==k)return a;const g=Math.min(a.in,a.graded+4);return{...a,graded:g,st:g>=a.in?'done':'grading'}}));
+  const addAssign=e=>{e.preventDefault();
+    if(!aTitle.trim()){if(shake.current)animate(shake.current,{x:[0,-10,10,-6,6,0]},{duration:.4});document.getElementById('a-title').focus();return}
+    const d=aDue?new Date(aDue+'T00:00'):null;
+    setAssign(as=>[{k:'n'+Date.now(),t:aTitle.trim(),c:aCls,due:d?'due '+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):'no due date',in:0,of:CLASSES[aCls].n,graded:0,st:'open'},...as]);
+    setATitle('');setADue('');setToast({msg:'Assignment set for JSS '+aCls});
+  };
+  const pick=f=>{if(!f)return;setFile({name:f.name,size:f.size,ok:/\.(docx?|pdf|xlsx)$/i.test(f.name)&&f.size<=10*1024*1024})};
+  const t0=today0();
+  const hour=now.getHours();const greet=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+  const pending=sheets.filter(s=>s.st==='draft').length;
+  const showGrid=(regOpen||cnt.L+cnt.A>0)&&!regDone;
+
+  const NAV=[['top','Overview','home'],['register','Register','clip',regDone?0:1],['scores','Scores','cap',pending],['assignments','Assignments','file'],['practice','Practice questions','q']];
+  const PAGES=[['My classes','users'],['Lesson notes','book'],['Timetable','cal'],['Messages','msg'],['Announcements','mega'],['My profile','user']];
+  const navList=inDrawer=>{const wide=!collapsed||inDrawer;return html`
+    <div className="grp">${wide?'On this page':''}</div>
+    <${LayoutGroup} id=${inDrawer?'navm':'nav'}>${NAV.map(([id,l,ic,b])=>html`
+      <button key=${id} className=${'nv'+(active===id?' on':'')} aria-current=${active===id?'true':undefined} aria-label=${l} title=${l} onClick=${()=>{inDrawer&&setDrawer(false);goTo(id)}}>
+        ${active===id&&html`<${motion.span} layoutId="navpill" className="nvpill" transition=${{type:'spring',stiffness:400,damping:34}}/>`}
+        <${Ic} n=${ic}/>${wide&&html`<span className="lab">${l}</span>`}${wide&&b>0&&html`<span className="badge">${b}</span>`}</button>`)}<//>
+    <div className="grp">${wide?'Other pages':''}</div>
+    ${PAGES.map(([l,ic])=>html`<button key=${l} className="nv" title=${l} aria-label=${l} onClick=${()=>{inDrawer&&setDrawer(false);setToast({msg:'In the full app, this opens '+l+'.'})}}><${Ic} n=${ic}/>${wide&&html`<span className="lab">${l}</span>`}</button>`)}`};
+
+  return html`<${MotionConfig} reducedMotion="user">
+  <div className="glows" aria-hidden="true">
+    <${motion.div} className="glow" style=${{y:y1,width:'58vmax',height:'58vmax',left:'-14vmax',top:'-12vmax',background:'radial-gradient(circle,var(--g1),transparent 64%)'}} animate=${reduce?{}:{x:[0,40,0],scale:[1,1.08,1]}} transition=${{duration:18,repeat:Infinity,ease:'easeInOut'}}/>
+    <${motion.div} className="glow" style=${{y:y2,width:'62vmax',height:'62vmax',right:'-18vmax',top:'6vmax',background:'radial-gradient(circle,var(--g2),transparent 62%)'}} animate=${reduce?{}:{x:[0,-50,0],scale:[1,1.06,1]}} transition=${{duration:22,repeat:Infinity,ease:'easeInOut'}}/>
+    <${motion.div} className="glow" style=${{y:y3,width:'48vmax',height:'48vmax',left:'30vw',top:'48vh',background:'radial-gradient(circle,var(--g3),transparent 62%)'}} animate=${reduce?{}:{scale:[1,1.1,1]}} transition=${{duration:16,repeat:Infinity,ease:'easeInOut'}}/>
+  </div>
+  <${motion.div} className="progress" style=${{scaleX:prog}}/>
+
+  <div className="shell">
+    <${motion.nav} className="side glass" aria-label="Teacher menu" initial=${false} animate=${{width:collapsed?84:268}} transition=${{type:'spring',stiffness:260,damping:30}}>
+      <div className="brand"><div className="logo"><${Ic} n="cap" s=${22}/></div>${!collapsed&&html`<div><div style=${{font:'700 15px Inter,sans-serif'}}>Prime Gate</div><div className="m">Teacher</div></div>`}</div>
+      ${navList(false)}
+      <button className="nv collapse" onClick=${()=>setCollapsed(c=>!c)} aria-label=${collapsed?'Expand menu':'Collapse menu'}><${Ic} n="side"/>${!collapsed&&html`<span className="lab">Collapse menu</span>`}</button>
+    <//>
+
+    <main className="main">
+      <header className="top glass">
+        <button className="iconbtn menu" aria-label="Open menu" onClick=${()=>setDrawer(true)}><${Ic} n="menu"/></button>
+        <h1>Dashboard</h1>
+        <div className="av" role="img" aria-label="Mr Adeyemi">TA</div>
+      </header>
+
+      <div className="bento" id="top">
+        <${Card} i=${0} cls="hero s2" label="Welcome">
+          <div className="m">${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · First term, week 12</div>
+          <h2 style=${{fontSize:'clamp(28px,3.4vw,40px)',lineHeight:1.08,marginTop:8}}>${greet}, Mr Adeyemi</h2>
+          <div style=${{marginTop:8,fontSize:16,color:'#E6EEEB'}}>Mathematics · Class teacher, JSS 2A</div>
+          <${LayoutGroup} id="chips"><div className="chips" role="tablist" aria-label="Class">${Object.keys(CLASSES).map(k=>html`
+            <button key=${k} role="tab" aria-selected=${cls===k} className=${cls===k?'on':''} onClick=${()=>setCls(k)}>
+              ${cls===k&&html`<${motion.span} layoutId="chip" className="pill" transition=${{type:'spring',stiffness:420,damping:34}}/>`}<span className="lab">${CLASSES[k].label}</span></button>`)}</div><//>
+        <//>
+
+        <${Card} i=${1} label="Now teaching">
+          <div className="hd" style=${{marginBottom:8}}><h2 className="t">${cur&&!cur.brk?'Teaching now':cur?'On break':t<SLOTS[0].s?'Before school':'Lessons done'}</h2><span className="tag">${hm(t)}</span></div>
+          <${AnimatePresence} mode="wait"><${motion.div} key=${cur?cur.t:next?next.t:'none'} initial=${{opacity:0,y:10}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:-10}} transition=${{duration:.3}}>
+            <div style=${{font:'700 22px/1.2 Inter,sans-serif'}}>${cur&&!cur.brk?cur.t.split(' · ')[0]:next?'Next: '+next.t.split(' · ')[0]:'See you tomorrow'}</div>
+            <div className="m" style=${{marginTop:4}}>${cur&&!cur.brk?cur.m:next?hm(next.s)+' · '+next.m:'All 5 lessons taught'}</div>
+          <//><//>
+          <div style=${{marginTop:16}}><div className="m" style=${{marginBottom:6}}>School day</div><${Progress} v=${dayPct*100} of=${100}/></div>
+        <//>
+
+        <${Card} i=${2} label="My students">
+          <div className="hd" style=${{marginBottom:0}}><h2 className="t">${cls==='all'?'My students':'JSS '+cls}</h2><span className="m">Maths</span></div>
+          <div className="big"><${Num} to=${C.n}/></div>
+          <div className="m">Class average <b style=${{color:'var(--ink)'}}><${Num} to=${C.avg}/></b> of 100 this term</div>
+          <${AnimatePresence}>${cls==='2B'&&html`<${motion.div} initial=${{opacity:0,scale:.9}} animate=${{opacity:1,scale:1}} exit=${{opacity:0}} className="tag bad" style=${{marginTop:10}}>6 students below 40<//>`}<//>
+        <//>
+
+        <${Card} i=${0} cls="s2" label="Today's timetable">
+          <div className="hd"><div><h2 className="t">Today's timetable</h2><div className="m">5 lessons · 4 classes</div></div></div>
+          <${LayoutGroup} id="tt"><div className="tt">${SLOTS.map((s,i)=>{const st=t>=s.e?'done':t>=s.s?'now':'next';const dim=cls!=='all'&&s.c&&s.c!==cls;
+            return html`<div key=${i} className=${'slot '+st+(s.brk?' brk':'')} style=${{opacity:dim?.35:undefined}}>
+              ${st==='now'&&html`<${motion.div} layoutId="nowbg" className="nowbg" transition=${{type:'spring',stiffness:300,damping:30}}/>`}
+              <span className="tm">${hm(s.s)}</span>
+              <div className="what"><div style=${{fontWeight:600}}>${s.t}</div>${s.m&&html`<div className="m">${s.m}</div>`}</div>
+              ${!s.brk&&html`<span className=${'st tag'+(st==='now'?' now':'')}>${st==='done'?'Done':st==='now'?'Now':'Later'}</span>`}</div>`})}</div><//>
+          <div className="scrub">
+            <label htmlFor="scrub" style=${{margin:0}}>${live&&inDay?'Live time':'Preview time'}</label>
+            <input id="scrub" type="range" min="450" max="900" step="5" value=${t} onChange=${e=>{setLive(false);setMins(+e.target.value)}} aria-valuetext=${hm(t)}/>
+            ${inDay&&html`<button className="btn sm" disabled=${live} onClick=${()=>setLive(true)}>Back to live</button>`}
+          </div>
+        <//>
+
+        <${Card} i=${1} id="register" cls="s2" label="Register">
+          <div className="hd"><div><h2 className="t">JSS 1A register</h2><div className="m">${regDone?'Sent to the school office':'34 students · tap a name to switch present, late, absent'}</div></div>
+            <${AnimatePresence} mode="wait"><${motion.span} key=${regDone?'y':'n'} initial=${{scale:.6,opacity:0}} animate=${{scale:1,opacity:1}} exit=${{scale:.6,opacity:0}} className=${'tag'+(regDone?' now':' soon')}>${regDone?'Taken':'Not taken'}<//><//></div>
+          <div className="counts">
+            <span className="tag P" style=${{borderColor:'transparent'}}>Present ${cnt.P}</span>
+            <span className="tag soon">Late ${cnt.L}</span><span className="tag bad">Absent ${cnt.A}</span></div>
+          <${AnimatePresence} initial=${false}>${showGrid&&html`<${motion.div} key="g" initial=${{height:0,opacity:0}} animate=${{height:'auto',opacity:1}} exit=${{height:0,opacity:0}} style=${{overflow:'hidden'}}>
+            <div className="reg">${PUPILS.map((p,i)=>html`<button key=${i} className="stu" onClick=${()=>cycle(i)} aria-label=${p+', '+{P:'present',L:'late',A:'absent'}[marks[i]]}>
+              <${motion.span} key=${marks[i]} className=${'dot '+marks[i]} initial=${{scale:.5}} animate=${{scale:1}} transition=${{type:'spring',stiffness:500,damping:20}}>${marks[i]}<//><span>${p}</span></button>`)}</div><//>`}<//>
+          <div className="row" style=${{marginTop:14,gap:8}}>
+            ${!regDone&&html`<button className="btn" onClick=${()=>setRegOpen(o=>!o)} disabled=${cnt.L+cnt.A>0}>${showGrid?'Hide names':'Show names'}</button>`}
+            ${!regDone&&html`<button className="btn pri" onClick=${submitReg}><${Ic} n="check" s=${18}/>Send register</button>`}
+            ${regDone&&html`<span className="m">${cnt.P+cnt.L} of 34 in school · JSS 2A earlier: 32 of 34 present, 2 late</span>`}
+          </div>
+        <//>
+
+        <${Card} i=${0} id="scores" cls="s2" label="Scores and results">
+          <div className="hd"><h2 className="t">Score sheets</h2><span className="tag">${pending} to finish</span></div>
+          <ul>${sheets.map(s=>{const full=s.done>=s.total;const lab=s.st==='review'?null:full?'Send for approval':s.done===0?'Start':'Continue';
+            return html`<${motion.li} layout key=${s.c} className="li" style=${{opacity:cls!=='all'&&cls!==s.c?.4:1}}>
+              <div className="tx"><b>JSS ${s.c} · Mathematics</b><span className="m">${s.done} of ${s.total} entered · ${s.st==='review'?'waiting for Mrs Ajayi':'draft'}</span></div>
+              <div className="mini"><${Progress} v=${s.done} of=${s.total}/></div>
+              ${lab?html`<button className=${'btn sm'+(full?' pri':'')} onClick=${()=>sheetAct(s.c)}>${lab}</button>`:html`<span className="tag now">Awaiting approval</span>`}<//>`})}</ul>
+          <div className="note" style=${{marginTop:8}}>Scores close on 20 December. Approved scores can only be changed with the principal's approval.</div>
+        <//>
+
+        <${Card} i=${1} cls="s2" label="Class averages">
+          <div className="hd"><div><h2 className="t">Class averages this term</h2><div className="m">Continuous assessment, out of 100 · tap a class</div></div></div>
+          <div className="avg">${CK.map((k,i)=>{const v=CLASSES[k].avg;return html`<button key=${k} className=${'avc'+(cls===k?' sel':'')} onClick=${()=>setCls(cls===k?'all':k)} aria-label=${'JSS '+k+' average '+v} aria-pressed=${cls===k}>
+            <span className="v">${v}</span><${motion.span} className="b" initial=${{height:0}} whileInView=${{height:(v-40)/40*100+'%'}} viewport=${{once:true}} transition=${{type:'spring',stiffness:110,damping:16,delay:i*.08}}/><span className="n">JSS ${k}</span></button>`})}</div>
+        <//>
+
+        <${Card} i=${0} id="assignments" cls="s3" label="Assignments">
+          <div className="hd"><h2 className="t">Assignments</h2><span className="m">${assign.filter(a=>a.st!=='done').length} open</span></div>
+          <ul><${AnimatePresence} initial=${false}>${assign.map(a=>{const lab=a.st==='open'?(a.in+' / '+a.of+' in'):a.st==='grading'?(a.in-a.graded)+' to grade':'All graded';
+            return html`<${motion.li} layout key=${a.k} className="li" initial=${{opacity:0,y:-12}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} transition=${{duration:.35,ease:EASE}}>
+              <div className="tx"><b>${a.t}</b><span className="m">JSS ${a.c} · ${a.due}</span></div>
+              <div className="mini"><${Progress} v=${a.st==='open'?a.in:a.graded} of=${a.st==='open'?a.of:a.in||1}/></div>
+              ${a.st==='grading'?html`<button className="btn sm pri" onClick=${()=>gradeOne(a.k)}>Grade next 4 · ${a.in-a.graded} left</button>`:html`<span className=${'tag'+(a.st==='done'?' now':'')}>${lab}</span>`}<//>`})}<//></ul>
+        <//>
+
+        <${Card} i=${1} label="New assignment">
+          <h2 className="t" style=${{marginBottom:12}}>New assignment</h2>
+          <form onSubmit=${addAssign} noValidate>
+            <${motion.div} ref=${shake}><label htmlFor="a-title">Title</label><input id="a-title" className="field" maxLength="60" value=${aTitle} onChange=${e=>setATitle(e.target.value)} placeholder="Algebra worksheet 2"/><//>
+            <div style=${{marginTop:10}}><label htmlFor="a-cls">Class</label><select id="a-cls" className="field" value=${aCls} onChange=${e=>setACls(e.target.value)}>${CK.map(k=>html`<option key=${k} value=${k}>JSS ${k}</option>`)}</select></div>
+            <div style=${{marginTop:10}}><label htmlFor="a-due">Due date</label><input id="a-due" className="field" type="date" value=${aDue} onChange=${e=>setADue(e.target.value)}/></div>
+            <button className="btn pri" type="submit" style=${{width:'100%',height:46,marginTop:12}}><${Ic} n="plus" s=${18}/>Set assignment</button>
+          </form>
+        <//>
+
+        <${Card} i=${0} id="practice" cls="s2" label="Practice exam questions">
+          <div className="hd"><div><h2 className="t">Practice exam questions</h2><div className="m">Mathematics, JSS 1 to JSS 3 · students use these in Practice exams</div></div></div>
+          <div className="stats">${[['Your questions',214],['Live',177],['In review',29],['Drafts',8]].map(([l,v])=>html`<div key=${l} className="stat"><b><${Num} to=${v}/></b><span className="m">${l}</span></div>`)}</div>
+          <div className="m" style=${{marginTop:12}}>Students have answered your questions <b style=${{color:'var(--ink)'}}><${Num} to=${1930}/></b> times this term.</div>
+          <div className="note" style=${{marginTop:10}}>Students only see a question after a second teacher has checked it. Answers stay hidden until they submit.</div>
+        <//>
+
+        <${Card} i=${1} cls="s2" label="Upload a practice exam">
+          <h2 className="t" style=${{marginBottom:12}}>Upload a practice exam</h2>
+          <label className=${'drop'+(over?' over':'')} htmlFor="up" onDragOver=${e=>{e.preventDefault();setOver(true)}} onDragLeave=${()=>setOver(false)} onDrop=${e=>{e.preventDefault();setOver(false);pick(e.dataTransfer.files[0])}} style=${{cursor:'pointer',margin:0}}>
+            <${Ic} n="upl" s=${28}/><b>Drop a file here, or choose one</b><span className="m">Word, PDF or the Excel template, up to 10 MB</span>
+            <input id="up" type="file" accept=".doc,.docx,.pdf,.xlsx" style=${{position:'absolute',width:1,height:1,opacity:0}} onChange=${e=>pick(e.target.files[0])}/>
+          </label>
+          <${AnimatePresence}>${file&&html`<${motion.div} key=${file.name} initial=${{opacity:0,y:8}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} className="li" style=${{borderTop:0,marginTop:8}}>
+            <div className="tx"><b>${file.name}</b><span className="m">${Math.max(1,Math.round(file.size/1024))} KB · ${file.ok?'ready for you to check, question by question':'not accepted: use Word, PDF or Excel under 10 MB'}</span></div>
+            <span className=${'tag'+(file.ok?' now':' bad')}>${file.ok?'Ready':'Not accepted'}</span><//>`}<//>
+          <div className="note" style=${{marginTop:10}}>In this prototype the file stays on your device. The real app sends it to the school file server.</div>
+        <//>
+
+        <${Card} i=${0} cls="s2" label="Coming up">
+          <h2 className="t" style=${{marginBottom:10}}>Coming up</h2>
+          ${EVENTS.map((e,i)=>{const d=new Date(...e.d);const n=Math.round((d-t0)/864e5);const tag=n<0?'Done':n===0?'Today':n===1?'Tomorrow':'In '+n+' days';
+            return html`<${motion.div} key=${i} className="ev" initial=${{opacity:0,x:-16}} whileInView=${{opacity:n<0?.5:1,x:0}} viewport=${{once:true}} transition=${{delay:i*.06,duration:.45,ease:EASE}}>
+              <div className="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-GB',{month:'short'})}</span></div>
+              <div><div style=${{fontWeight:600}}>${e.t}</div><div className="m">${e.m}</div></div>
+              <span className=${'tag'+(n===0?' now':n>0&&n<=7?' soon':'')}>${tag}</span><//>`})}
+        <//>
+
+        <${Card} i=${1} cls="s2" label="Announcements">
+          <h2 className="t" style=${{marginBottom:10}}>Announcements</h2>
+          <ul>${ANN.map(([a,b])=>html`<li key=${a} className="li"><span className="tag" style=${{width:38,height:38,padding:0,justifyContent:'center',borderRadius:12}}><${Ic} n="mega" s=${18}/></span><div className="tx"><b>${a}</b><span className="m">${b}</span></div></li>`)}</ul>
+        <//>
+      </div>
+      <p className="note">Sample data for illustration. A React prototype of the teacher dashboard; the real build will be Next.js reading from Supabase.</p>
+    </main>
+  </div>
+
+  <${AnimatePresence}>${drawer&&html`<${React.Fragment} key="d">
+    <${motion.div} className="scrim" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} onClick=${()=>setDrawer(false)}/>
+    <${motion.nav} className="drawer glass" aria-label="Teacher menu" initial=${{x:'-100%'}} animate=${{x:0}} exit=${{x:'-100%'}} transition=${{type:'spring',stiffness:300,damping:32}}>
+      <div className="brand"><div className="logo"><${Ic} n="cap" s=${22}/></div><div style=${{flex:1}}><div style=${{font:'700 15px Inter,sans-serif'}}>Prime Gate</div><div className="m">Teacher</div></div><button className="iconbtn" aria-label="Close menu" onClick=${()=>setDrawer(false)}><${Ic} n="x"/></button></div>
+      ${navList(true)}<//><//>`}<//>
+
+  <${AnimatePresence}>${showTop&&html`<${motion.button} className="totop" aria-label="Back to top" onClick=${()=>goTo('top')} initial=${{opacity:0,scale:.6,y:20}} animate=${{opacity:1,scale:1,y:0}} exit=${{opacity:0,scale:.6,y:20}} whileHover=${{y:-3}}><${Ic} n="up"/><//>`}<//>
+
+  <div aria-live="polite"><${AnimatePresence}>${toast&&html`<${motion.div} key=${toast.msg} className="toast" initial=${{opacity:0,y:30,x:'-50%'}} animate=${{opacity:1,y:0,x:'-50%'}} exit=${{opacity:0,y:30,x:'-50%'}} transition=${{type:'spring',stiffness:380,damping:30}}>
+    <span>${toast.msg}</span>${toast.undo&&html`<button onClick=${()=>{toast.undo();setToast(null)}}>Undo</button>`}<//>`}<//></div>
+  <//>`;
+}
+
+const start=boot=>ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} boot=${boot||{}}/>`);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
