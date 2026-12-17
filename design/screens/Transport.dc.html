@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Transport</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px "DM Sans",sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px "DM Sans",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px "DM Sans",sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:11px 12px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:rgba(47,62,70,0.1);margin-top:6px}
+.bar>div{height:100%;border-radius:4px}
+</style>
+
+<style>
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none;width:100%}
+textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.lb{display:block;font:600 13px 'DM Sans',sans-serif;color:#2F3E46;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:#FBEFF0;color:#8F3A41}.ne{background:rgba(47,62,70,0.07);color:#3F4D52}.inf{background:rgba(167,199,231,0.55);color:#1F3442}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:13px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1)}
+.seg span{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.seg span.on{background:#4A7366;color:#FFFFFF}
+tr.sel td{background:rgba(74,115,102,0.1)}
+tr.sel td:first-child{border-radius:12px 0 0 12px}tr.sel td:last-child{border-radius:0 12px 12px 0}
+td:first-child,th:first-child{padding-left:10px}
+</style>
+<style>
+.kc{display:block;padding:12px 13px;border-radius:15px;background:rgba(255,255,255,0.68);border:1px solid rgba(47,62,70,0.1);color:#2F3E46;box-shadow:0 4px 14px rgba(47,62,70,0.06)}
+.kc.sel{border:2px solid #4A7366;background:rgba(255,255,255,0.88)}
+.col{flex:1 1 0;min-width:190px;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:rgba(255,255,255,0.26);border:1px solid rgba(255,255,255,0.6)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 6px;font:600 14px Inter,sans-serif}
+.ct{min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:rgba(47,62,70,0.1);font:600 12px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center}
+</style></helmet>
+<div style="min-height: 1640px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav class="g" aria-label="Admin menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">School Admin</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>Students</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Staff</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Classes and subjects</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6"></path></svg>Admissions<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">7</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Exams and results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Calendar and timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg>Library</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/></svg>Transport</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v-4M12 15V8M17 15v-7"></path></svg>Reports</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>Settings</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Transport</h1><div style="font-size: 14px; margin-top: 6px">School buses, routes, drivers and the students who ride them</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="btn ghost">Transport report</button><button class="btn ghost">Add a route</button><button class="btn pri">Add a rider</button></div>
+</div>
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 18px">
+<section class="g" style="background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35)">
+<div style="font-size: 14px; color: #DDE8E4">This morning, Tuesday 15 December</div>
+<div style="font: 700 30px Inter, sans-serif; margin-top: 4px">All 6 buses arrived</div>
+<div style="font-size: 14px; margin-top: 8px; color: #E6EEF0">281 of 296 riders on board. The 15 others were marked absent by their parents or class teachers.</div>
+</section>
+<section class="g" style="background: rgba(242,215,166,0.55)"><div class="m" style="color:#5E3A0D">Needs a driver</div><div style="font: 700 26px Inter, sans-serif; margin-top: 6px">Route 3</div><div class="m" style="margin-top: 4px;color:#2F3E46">Afternoon run. Mr Bakare is absent</div></section>
+<section class="g"><div class="m">Riders</div><div style="font: 700 26px Inter, sans-serif; margin-top: 6px">296</div><div class="m" style="margin-top: 4px">24% of students · 12 on a waiting list</div></section>
+<section class="g" style="background: rgba(251,239,240,0.75)"><div class="m" style="color:#8F3A41">Buses off the road</div><div style="font: 700 26px Inter, sans-serif; margin-top: 6px">1</div><div class="m" style="margin-top: 4px;color:#2F3E46">Bus 5, spare bus covering</div></section>
+</div>
+<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+<section class="g" style="flex:999 1 560px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 class="t">Today's runs</h2><div style="display:flex;gap:8px"><span class="chip" style="background:#4A7366;color:#fff;height:32px;padding:0 14px">Morning</span><span class="chip" style="background:rgba(255,255,255,0.6);color:#2F3E46;height:32px;padding:0 14px">Afternoon, leaves 2:30pm</span></div></div>
+<div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Route</th><th>Bus</th><th>Driver</th><th>On board</th><th style="padding-right:0">Status</th></tr></thead><tbody><tr><td><div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:10px;background:rgba(74,115,102,0.15);color:#3F6358;display:inline-flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif">1</span><strong style="font-weight:600">Riverside Estate</strong></div></td><td>Bus 1</td><td>Mr Kayode Alabi</td><td>48 of 50</td><td style="padding-right:0"><span class="pill ok"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l5 5L20 7"/></svg>Arrived 7:36</span></td></tr><tr><td><div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:10px;background:rgba(74,115,102,0.15);color:#3F6358;display:inline-flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif">2</span><strong style="font-weight:600">Market Road</strong></div></td><td>Bus 2</td><td>Mr Chidi Eze</td><td>44 of 46</td><td style="padding-right:0"><span class="pill ok"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l5 5L20 7"/></svg>Arrived 7:41</span></td></tr><tr style="background:rgba(242,215,166,0.3)"><td><div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:10px;background:rgba(74,115,102,0.15);color:#3F6358;display:inline-flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif">3</span><strong style="font-weight:600">Hilltop</strong></div></td><td>Bus 3</td><td>Mr Ade Yusuf, cover</td><td>31 of 33</td><td style="padding-right:0"><span class="pill wa">Afternoon needs a driver</span></td></tr><tr><td><div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:10px;background:rgba(74,115,102,0.15);color:#3F6358;display:inline-flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif">4</span><strong style="font-weight:600">Airport Road</strong></div></td><td>Bus 4</td><td>Mr Ibrahim Bello</td><td>52 of 55</td><td style="padding-right:0"><span class="pill ok"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l5 5L20 7"/></svg>Arrived 7:44</span></td></tr><tr><td><div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:10px;background:rgba(74,115,102,0.15);color:#3F6358;display:inline-flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif">5</span><strong style="font-weight:600">New Layout</strong></div></td><td>Spare bus</td><td>Mr Femi Okoro</td><td>47 of 52</td><td style="padding-right:0"><span class="pill ok"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l5 5L20 7"/></svg>Arrived 7:52, 12 min late</span></td></tr><tr><td><div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:10px;background:rgba(74,115,102,0.15);color:#3F6358;display:inline-flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif">6</span><strong style="font-weight:600">Old Town</strong></div></td><td>Bus 6</td><td>Mr Joseph Udo</td><td>59 of 60</td><td style="padding-right:0"><span class="pill ok"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l5 5L20 7"/></svg>Arrived 7:39</span></td></tr></tbody></table></div>
+<div class="m" style="margin-top:10px">Drivers tick riders on and off with the phone app. Parents get a message if their child isn't on the bus.</div>
+</section>
+<section class="g" style="flex:1 1 320px;max-width:390px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 class="t">Route 3 · Hilltop</h2><span class="pill wa">Driver needed</span></div>
+<div class="m" style="margin-top:2px">Bus 3 · 33 riders · morning 6:55 to 7:40</div>
+<div style="background:rgba(242,215,166,0.45);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;line-height:1.45"><strong>Mr Tobi Bakare is absent today.</strong> Mr Ade Yusuf drove this morning but is on Route 1 this afternoon.
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn pri" style="height:38px;flex:1">Assign a driver</button><button class="btn ghost" style="height:38px;flex:1">Message parents</button></div></div>
+<div style="font:600 13px Inter,sans-serif;margin:16px 0 10px">Stops, morning</div>
+<div style="display:flex;gap:12px;align-items:flex-start"><div style="display:flex;flex-direction:column;align-items:center;flex:none;width:14px"><span style="width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #4A7366;box-sizing:border-box"></span><span style="width:2px;height:26px;background:rgba(74,115,102,0.35)"></span></div><div style="flex:1;display:flex;justify-content:space-between;font-size:14px;margin-top:-3px"><span><strong style="font-weight:600">6:55</strong> Hilltop Junction</span><span class="m">9 riders</span></div></div><div style="display:flex;gap:12px;align-items:flex-start"><div style="display:flex;flex-direction:column;align-items:center;flex:none;width:14px"><span style="width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #4A7366;box-sizing:border-box"></span><span style="width:2px;height:26px;background:rgba(74,115,102,0.35)"></span></div><div style="flex:1;display:flex;justify-content:space-between;font-size:14px;margin-top:-3px"><span><strong style="font-weight:600">7:05</strong> Church Street</span><span class="m">8 riders</span></div></div><div style="display:flex;gap:12px;align-items:flex-start"><div style="display:flex;flex-direction:column;align-items:center;flex:none;width:14px"><span style="width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #4A7366;box-sizing:border-box"></span><span style="width:2px;height:26px;background:rgba(74,115,102,0.35)"></span></div><div style="flex:1;display:flex;justify-content:space-between;font-size:14px;margin-top:-3px"><span><strong style="font-weight:600">7:12</strong> Ojo Close</span><span class="m">6 riders</span></div></div><div style="display:flex;gap:12px;align-items:flex-start"><div style="display:flex;flex-direction:column;align-items:center;flex:none;width:14px"><span style="width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #4A7366;box-sizing:border-box"></span><span style="width:2px;height:26px;background:rgba(74,115,102,0.35)"></span></div><div style="flex:1;display:flex;justify-content:space-between;font-size:14px;margin-top:-3px"><span><strong style="font-weight:600">7:20</strong> Water Works Road</span><span class="m">10 riders</span></div></div><div style="display:flex;gap:12px;align-items:flex-start"><div style="display:flex;flex-direction:column;align-items:center;flex:none;width:14px"><span style="width:12px;height:12px;border-radius:50%;background:#4A7366;border:2px solid #4A7366;box-sizing:border-box"></span></div><div style="flex:1;display:flex;justify-content:space-between;font-size:14px;margin-top:-3px"><span><strong style="font-weight:600">7:40</strong> Prime Gate School</span><span class="m"></span></div></div>
+<table style="margin-top:12px"><tbody>
+<tr><td class="m">Bus attendant</td><td style="padding-right:0">Mrs Grace Udoh</td></tr>
+<tr><td class="m">Fee</td><td style="padding-right:0">₦24,000 a term, set on the School fees page</td></tr>
+</tbody></table>
+<a href="#" style="display:block;font-size:14px;font-weight:600;margin-top:10px">See all 33 riders</a>
+</section>
+</div>
+<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+<section class="g" style="flex:999 1 560px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h2 class="t">Buses</h2><a href="#" style="font-size:14px;font-weight:600">Maintenance history</a></div>
+<div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Bus</th><th>Upkeep</th><th style="padding-right:0">Status</th></tr></thead><tbody><tr><td><strong style="font-weight:600">Bus 1</strong><div class="m">50 seats</div></td><td style="white-space:normal">Service due 20 Jan</td><td style="padding-right:0"><span class="pill ok"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l5 5L20 7"/></svg>Ready</span></td></tr><tr><td><strong style="font-weight:600">Bus 2</strong><div class="m">46 seats</div></td><td style="white-space:normal">Roadworthiness renews 9 Jan</td><td style="padding-right:0"><span class="pill wa">Renew soon</span></td></tr><tr><td><strong style="font-weight:600">Bus 3</strong><div class="m">33 seats</div></td><td style="white-space:normal">Serviced 28 Nov</td><td style="padding-right:0"><span class="pill ok"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l5 5L20 7"/></svg>Ready</span></td></tr><tr><td><strong style="font-weight:600">Bus 4</strong><div class="m">55 seats</div></td><td style="white-space:normal">Serviced 2 Dec</td><td style="padding-right:0"><span class="pill ok"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l5 5L20 7"/></svg>Ready</span></td></tr><tr><td><strong style="font-weight:600">Bus 5</strong><div class="m">52 seats</div></td><td style="white-space:normal">Brakes being repaired, back 18 Dec</td><td style="padding-right:0"><span class="pill er">In the garage</span></td></tr><tr><td><strong style="font-weight:600">Bus 6</strong><div class="m">60 seats</div></td><td style="white-space:normal">Service due 6 Jan</td><td style="padding-right:0"><span class="pill ok"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l5 5L20 7"/></svg>Ready</span></td></tr><tr><td><strong style="font-weight:600">Spare bus</strong><div class="m">52 seats</div></td><td style="white-space:normal">Covering Route 5</td><td style="padding-right:0"><span class="pill" style="background:rgba(47,62,70,0.08);color:#3F4D52">In use</span></td></tr></tbody></table></div>
+</section>
+<section class="g" style="flex:1 1 320px;max-width:390px;padding:18px 20px;background:rgba(167,199,231,0.4)">
+<h2 class="t" style="margin-bottom:6px">Keeping children safe</h2>
+<div style="font-size:14px;line-height:1.5">At drop-off, children are only handed to the adults listed as able to collect them. Drivers see each child's name, photo and stop, nothing else. Parents see their child's route and stop in their portal, and any change of stop is recorded in the audit log.</div>
+</section>
+</div>
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

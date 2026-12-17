@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set a practice exam</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px "DM Sans",sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px "DM Sans",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px "DM Sans",sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:11px 12px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:rgba(47,62,70,0.1);margin-top:6px}
+.bar>div{height:100%;border-radius:4px}
+</style>
+
+<style>
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none;width:100%}
+textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.lb{display:block;font:600 13px 'DM Sans',sans-serif;color:#2F3E46;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:#FBEFF0;color:#8F3A41}.ne{background:rgba(47,62,70,0.07);color:#3F4D52}.inf{background:rgba(167,199,231,0.55);color:#1F3442}
+.tg{position:relative;width:44px;height:26px;border-radius:999px;background:rgba(47,62,70,0.2);flex:none;display:inline-block}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.tg.on{background:#4A7366}.tg.on::after{left:21px}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:13px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1)}
+.seg span{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.seg span.on{background:#4A7366;color:#FFFFFF}
+</style>
+</helmet>
+<div style="min-height: 1760px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav class="g" aria-label="Teacher menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">Teacher</div></div>
+</div>
+<a href="#" class="nv" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>My classes</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">1</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h4"></path></svg>Assignments</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Lesson notes</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Scores and results</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path></svg>Practice exams</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Messages</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg>My profile</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><div class="m"><a href="#">Practice exams</a> / New exam</div><h1 style="margin: 6px 0 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Set a practice exam</h1><div style="font-size: 14px; margin-top: 6px">Built from questions that have already been checked</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="btn ghost">Save draft</button>
+<button class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Preview as a student</button>
+<button class="btn pri">Schedule exam</button>
+</div>
+</div>
+
+<div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start">
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<section class="g" aria-labelledby="s1">
+<h2 id="s1" class="t">1. About the exam</h2>
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-top: 14px">
+<div><label class="lb" for="ttl">Title students see</label><input id="ttl" class="in" value="JSS 3 Mathematics mock, Paper 1"></div>
+<div><label class="lb" for="sbj">Subject and level</label><select id="sbj" class="in"><option>Mathematics · JSS 3</option><option>Mathematics · JSS 2</option><option>Mathematics · JSS 1</option></select></div>
+</div>
+<div style="margin-top: 14px"><div class="lb">Kind of exam</div><div class="seg"><span class="on">Full mock (BECE style)</span><span>Topic drill</span><span>Class test</span></div></div>
+</section>
+
+<section class="g" aria-labelledby="s2">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h2 id="s2" class="t">2. Questions</h2><div class="seg"><span class="on">Mix by topic</span><span>Pick each question</span></div></div>
+<div class="m" style="margin-top: 8px">The system picks questions at random from each topic, so every student gets a different paper of the same difficulty.</div>
+<table style="margin-top: 12px">
+<thead><tr><th scope="col">Topic</th><th scope="col">Available</th><th scope="col">Use</th></tr></thead>
+<tbody>
+<tr><td><strong>Number and numeration</strong></td><td class="m">46 checked questions</td><td style="width:110px"><input class="in" style="height:40px;width:80px;text-align:center;font-weight:600" aria-label="Questions from Number and numeration" value="10"></td></tr>
+<tr><td><strong>Algebra</strong></td><td class="m">52 checked questions</td><td style="width:110px"><input class="in" style="height:40px;width:80px;text-align:center;font-weight:600" aria-label="Questions from Algebra" value="10"></td></tr>
+<tr><td><strong>Geometry and mensuration</strong></td><td class="m">38 checked questions</td><td style="width:110px"><input class="in" style="height:40px;width:80px;text-align:center;font-weight:600" aria-label="Questions from Geometry and mensuration" value="10"></td></tr>
+<tr><td><strong>Statistics and probability</strong></td><td class="m">21 checked questions</td><td style="width:110px"><input class="in" style="height:40px;width:80px;text-align:center;font-weight:600" aria-label="Questions from Statistics and probability" value="6"></td></tr>
+<tr><td><strong>Everyday arithmetic</strong></td><td class="m">29 checked questions</td><td style="width:110px"><input class="in" style="height:40px;width:80px;text-align:center;font-weight:600" aria-label="Questions from Everyday arithmetic" value="4"></td></tr>
+<tr><td style="border-top: 2px solid rgba(47,62,70,0.15)"><strong>Total</strong></td><td style="border-top: 2px solid rgba(47,62,70,0.15)"></td><td style="border-top: 2px solid rgba(47,62,70,0.15); font: 700 18px Inter, sans-serif; padding-left: 26px">40</td></tr>
+</tbody>
+</table>
+<div style="margin-top: 16px"><div class="lb">Difficulty mix</div>
+<div style="display: flex; height: 34px; border-radius: 10px; overflow: hidden; font: 600 13px 'DM Sans', sans-serif">
+<div style="width: 30%; background: rgba(46,125,91,0.2); color: #23664A; display: flex; align-items: center; padding-left: 12px">Easy 30%</div>
+<div style="width: 50%; background: rgba(167,199,231,0.6); color: #1F3442; display: flex; align-items: center; padding-left: 12px">Medium 50%</div>
+<div style="width: 20%; background: rgba(232,174,183,0.6); color: #7F2F37; display: flex; align-items: center; padding-left: 12px">Hard 20%</div>
+</div></div>
+</section>
+
+<section class="g" aria-labelledby="s3">
+<h2 id="s3" class="t">3. Time and rules</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 14px">
+<div><label class="lb" for="tl">Time limit</label><select id="tl" class="in"><option>1 hour</option><option>45 minutes</option><option>1 hour 30 minutes</option></select></div>
+<div><label class="lb" for="att">Attempts</label><select id="att" class="in"><option>1 attempt</option><option>Up to 3</option><option>Unlimited</option></select></div>
+<div><label class="lb" for="ans">Show answers</label><select id="ans" class="in"><option>After the exam closes</option><option>Straight after submitting</option></select></div>
+</div>
+<div style="margin-top: 10px">
+<div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(47,62,70,0.08)"><span style="flex:1"><strong style="display:block;font-size:14px">Shuffle question order</strong><span class="m">Each student gets the questions in a different order</span></span><span class="tg on" role="switch" aria-checked="true" aria-label="Shuffle question order"></span></div>
+<div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(47,62,70,0.08)"><span style="flex:1"><strong style="display:block;font-size:14px">Shuffle answer order</strong><span class="m">A, B, C and D are mixed for each student</span></span><span class="tg on" role="switch" aria-checked="true" aria-label="Shuffle answer order"></span></div>
+<div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(47,62,70,0.08)"><span style="flex:1"><strong style="display:block;font-size:14px">Allow the on-screen calculator</strong><span class="m">Turn off for mental arithmetic papers</span></span><span class="tg on" role="switch" aria-checked="true" aria-label="Allow the on-screen calculator"></span></div>
+<div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(47,62,70,0.08)"><span style="flex:1"><strong style="display:block;font-size:14px">Count towards school results</strong><span class="m">Practice exams never count. This can't be turned on.</span></span><span class="tg" role="switch" aria-checked="false" aria-disabled="true" aria-label="Count towards school results" style="opacity: 0.45"></span></div>
+</div>
+</section>
+
+<section class="g" aria-labelledby="s4">
+<h2 id="s4" class="t">4. Who and when</h2>
+<div class="lb" style="margin-top: 14px">Classes</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<span class="pill ok" style="height: 36px; padding: 0 14px; font-size: 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>JSS 3A · 32 students</span>
+<span class="m">You teach JSS 3A only. To include JSS 3B and 3C, <a href="#" style="font-weight: 600">ask the Head of Maths</a>.</span>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px">
+<div><label class="lb" for="op">Opens</label><input id="op" class="in" value="Mon 4 January 2027, 8:00"></div>
+<div><label class="lb" for="cl">Closes</label><input id="cl" class="in" value="Fri 8 January 2027, 16:00"></div>
+</div>
+<div class="m" style="margin-top: 10px">Students can take it any time while it's open, on a school or home computer.</div>
+</section>
+
+</div>
+
+<aside style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px; min-width: 0; position: sticky; top: 20px">
+<section class="g" style="background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35)">
+<div style="font-size: 14px; color: #DDE8E4">Summary</div>
+<div style="font: 700 22px/1.25 Inter, sans-serif; margin-top: 6px">JSS 3 Mathematics mock, Paper 1</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; font-size: 14px">
+<div><div style="color: #DDE8E4; font-size: 13px">Questions</div><strong style="font-size: 18px">40</strong></div>
+<div><div style="color: #DDE8E4; font-size: 13px">Time</div><strong style="font-size: 18px">1 hour</strong></div>
+<div><div style="color: #DDE8E4; font-size: 13px">Class</div><strong style="font-size: 18px">JSS 3A</strong></div>
+<div><div style="color: #DDE8E4; font-size: 13px">Open</div><strong style="font-size: 18px">4 to 8 Jan</strong></div>
+</div>
+</section>
+<section class="g">
+<h2 class="t">Ready to schedule</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px; font-size: 14px">
+<div style="display: flex; gap: 8px; color: #23664A"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg><span style="color: #2F3E46">40 questions chosen, all already checked</span></div>
+<div style="display: flex; gap: 8px; color: #23664A"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg><span style="color: #2F3E46">Enough questions in every topic to give students different papers</span></div>
+<div style="display: flex; gap: 8px; color: #23664A"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg><span style="color: #2F3E46">Doesn't clash with school exams that week</span></div>
+</div>
+<div class="m" style="margin-top: 12px">Because every question has been checked, this exam doesn't need another review.</div>
+</section>
+<section class="g" style="padding: 16px 20px; background: rgba(167,199,231,0.4)">
+<div style="font-size: 14px; line-height: 1.5">Students see it in <strong>Practice exams</strong> when it opens. You'll see each student's score and the questions the class got wrong most.</div>
+</section>
+</aside>
+</div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

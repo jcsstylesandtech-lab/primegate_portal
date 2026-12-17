@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parent messages</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px 'DM Sans',sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.75);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px 'DM Sans',sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:10px 12px 10px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.gr{display:inline-flex;align-items:center;justify-content:center;width:30px;height:26px;border-radius:8px;font:700 13px Inter,sans-serif}
+.A{background:rgba(46,125,91,0.16);color:#23664A}
+.B{background:rgba(167,199,231,0.55);color:#1F3442}
+.C{background:rgba(242,215,166,0.8);color:#5E3A0D}
+.D{background:rgba(232,174,183,0.55);color:#7F2F37}
+.q{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,0.6);font-size:14px;line-height:1.5}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:rgba(180,71,79,0.14);color:#8F3A41}.nt{background:rgba(167,199,231,0.55);color:#1F3442}
+.lb{display:block;font:600 13px 'DM Sans',sans-serif;margin-bottom:6px}
+.chip{height:44px;padding:0 16px;border-radius:13px;border:1px solid rgba(47,62,70,0.14);background:rgba(255,255,255,0.6);font:600 14px 'DM Sans',sans-serif;color:#2F3E46;display:inline-flex;align-items:center;gap:8px}
+.chip.on{border:2px solid #4A7366;background:rgba(74,115,102,0.14)}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dy{height:64px;border-radius:14px;padding:8px 10px;box-sizing:border-box;background:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.7);display:flex;flex-direction:column;justify-content:space-between;font-size:13px}
+.dy b{font:600 14px Inter,sans-serif}
+.dt{width:10px;height:10px;border-radius:50%;display:inline-block}
+.P{background:#4A7366}.L{background:#D69A3A}.AN{background:#B4474F}.AX{background:transparent;border:2px solid #B4474F;box-sizing:border-box}.NS{background:rgba(47,62,70,0.2)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;font-size:14px;margin-top:14px}
+.kv dt{color:#3F4D52}.kv dd{margin:0;font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px}
+.av{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 13px Inter,sans-serif;flex:none}
+.sw{flex:none;width:44px;height:26px;border-radius:999px;border:0;position:relative;background:#4A7366}
+.sw span{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF}
+.sw.off{background:rgba(47,62,70,0.22)}.sw.off span{right:auto;left:3px}
+.sw.dis{background:rgba(47,62,70,0.12)}.sw.dis span{right:auto;left:3px;background:rgba(255,255,255,0.7)}
+.nt2{display:grid;grid-template-columns:1fr 64px 64px 64px;align-items:center;gap:8px;padding:10px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px}
+.nt2>span:not(:first-child){display:flex;justify-content:center}
+.fi{display:flex;gap:6px;flex-wrap:wrap}
+.fi a{height:38px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;font:600 14px 'DM Sans',sans-serif;color:#44545A;background:rgba(255,255,255,0.5);border:1px solid rgba(47,62,70,0.1)}
+.fi a.on{background:#4A7366;color:#FFFFFF;border-color:#4A7366}
+.an{display:flex;gap:12px;padding:14px;border-radius:16px;color:#2F3E46}
+.an.sel{background:rgba(74,115,102,0.14);border:2px solid #4A7366}
+.an .dotu{width:9px;height:9px;border-radius:50%;background:#4A7366;flex:none;margin-top:6px}
+.an .dotr{width:9px;height:9px;flex:none}
+.src{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 12px Inter,sans-serif;flex:none}
+.dl{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px}
+.dd{width:46px;flex:none;text-align:center;border-radius:12px;background:rgba(255,255,255,0.65);padding:4px 0}
+.dd b{display:block;font:700 18px/1.1 Inter,sans-serif}.dd span{font-size:11px;color:#3F4D52;text-transform:uppercase}
+.th{display:flex;gap:12px;padding:12px;border-radius:16px;color:#2F3E46}
+.th.sel{background:rgba(74,115,102,0.14);border:2px solid #4A7366}
+.bub{max-width:72%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.5}
+.them{background:rgba(255,255,255,0.78);border-bottom-left-radius:6px;align-self:flex-start}
+.me{background:#4A7366;color:#FFFFFF;border-bottom-right-radius:6px;align-self:flex-end}
+.qr{height:36px;padding:0 12px;border-radius:11px;border:1px solid rgba(47,62,70,0.12);background:rgba(255,255,255,0.6);font:600 13px 'DM Sans',sans-serif;color:#2F3E46}
+</style>
+</helmet>
+<div style="min-height: 1120px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<nav class="g" aria-label="Parent menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">Parent</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Home</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2 20a7 7 0 0 1 14 0M15 20a5 5 0 0 1 7-4.6"></path></svg>My children</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg>Fees and payments</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Messages</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8v18L3 13z"></path><path d="M7 12v6"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>Report cards</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg>My profile</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Messages</h1><div style="font-size: 14px; margin-top: 6px">Talk to your children's teachers and the school office · 2 unread</div></div>
+<button class="btn pri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New message</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+
+<div style="flex: 1 1 340px; max-width: 400px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<section class="g" aria-label="Conversations" style="padding: 10px; display: flex; flex-direction: column; gap: 2px">
+<div class="in" style="display: flex; align-items: center; gap: 8px; margin: 4px 4px 8px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: #3F4D52"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="m">Search messages</span></div>
+<nav class="fi" aria-label="Filter" style="padding: 0 4px 8px"><a href="#" class="on" aria-current="true">All</a><a href="#">Unread · 2</a><a href="#">Adaeze</a><a href="#">Ebuka</a></nav>
+<a href="#" class="th sel"><span class="src" style="background: rgba(74,115,102,0.22)">TA</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font: 600 15px Inter, sans-serif">Mr Adeyemi</strong><span class="m" style="">9:42</span></span><span class="m" style="display: block">Adaeze's class teacher · Maths</span><span style="display: flex; justify-content: space-between; gap: 8px; margin-top: 4px"><span style="font-size: 14px; color: #3F4D52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">You: Thank you. We'll practise French…</span></span></span></a>
+<a href="#" class="th"><span class="src" style="background: rgba(167,199,231,0.6)">AN</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font: 700 15px Inter, sans-serif">Mrs Nwosu</strong><span class="m" style="color: #3F6358; font-weight: 700">11:30</span></span><span class="m" style="display: block">Ebuka's class teacher · Primary 5A</span><span style="display: flex; justify-content: space-between; gap: 8px; margin-top: 4px"><span style="font-size: 14px; color: #3F4D52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ebuka has a line to say at the carol…</span><span style="width: 9px; height: 9px; border-radius: 50%; background: #4A7366; flex: none; margin-top: 5px"></span></span></span></a>
+<a href="#" class="th"><span class="src" style="background: rgba(232,174,183,0.5)">SO</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font: 700 15px Inter, sans-serif">School office</strong><span class="m" style="color: #3F6358; font-weight: 700">Yesterday</span></span><span class="m" style="display: block">Mrs Bello and the admin team</span><span style="display: flex; justify-content: space-between; gap: 8px; margin-top: 4px"><span style="font-size: 14px; color: #3F4D52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">We've received your new address and…</span><span style="width: 9px; height: 9px; border-radius: 50%; background: #4A7366; flex: none; margin-top: 5px"></span></span></span></a>
+<a href="#" class="th"><span class="src" style="background: rgba(242,215,166,0.85)">CI</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font: 600 15px Inter, sans-serif">Bursar's office</strong><span class="m" style="">12 Dec</span></span><span class="m" style="display: block">Mrs Ibe · fees and payments</span><span style="display: flex; justify-content: space-between; gap: 8px; margin-top: 4px"><span style="font-size: 14px; color: #3F4D52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Your ₦20,000 transfer is being checked…</span></span></span></a>
+<a href="#" class="th"><span class="src" style="background: rgba(94,139,126,0.2)">KA</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font: 600 15px Inter, sans-serif">Nurse Adebayo</strong><span class="m" style="">2 Oct</span></span><span class="m" style="display: block">School nurse</span><span style="display: flex; justify-content: space-between; gap: 8px; margin-top: 4px"><span style="font-size: 14px; color: #3F4D52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Thank you for updating Adaeze's allergy…</span></span></span></a>
+</section>
+<section class="g" style="padding: 18px 20px">
+<h2 class="t">Who you can message</h2>
+<ul style="margin: 10px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.6">
+<li>Adaeze's and Ebuka's class and subject teachers</li>
+<li>The school office, bursar and school nurse</li>
+</ul>
+<div class="m" style="margin-top: 8px">Parents can't message other parents or students through Prime Gate.</div>
+</section>
+</div>
+
+<section class="g" aria-labelledby="cv-t" style="flex: 999 1 480px; padding: 0; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; gap: 12px; align-items: center; padding: 18px 22px; border-bottom: 1px solid rgba(47,62,70,0.08)">
+<span class="src" style="background: rgba(74,115,102,0.22); width: 48px; height: 48px">TA</span>
+<div style="flex: 1"><h2 id="cv-t" class="t">Mr Tunde Adeyemi</h2><div class="m">Adaeze's class teacher, JSS 2A · teaches her Mathematics</div></div>
+<span class="pill nt">About Adaeze</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 22px; background: rgba(167,199,231,0.3); font-size: 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M12 17v5M9 3h6l-1 6 4 4H6l4-4z"></path></svg><span><strong>Pinned:</strong> school closes at 12 noon on Friday 18 December</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 22px">
+<div class="m" style="text-align: center">Friday 11 December</div>
+<div class="bub me">Good afternoon Mr Adeyemi. I've seen Adaeze's report, thank you. She seems to be struggling a little with French. Is there anything we can do at home?<div style="font-size: 12px; margin-top: 6px; color: #DDE8E4; text-align: right">4:12pm · read</div></div>
+<div class="bub them">Good afternoon Mr Okafor. Thanks for checking the report. Mme Diallo has put French practice sheets in Learning materials. 15 minutes a day would really help. I'll ask her to keep an eye on Adaeze too.<div class="m" style="font-size: 12px; margin-top: 6px">4:40pm</div></div>
+<div class="m" style="text-align: center; margin-top: 6px">Today</div>
+<div class="bub me">Thank you. We'll practise French at home every evening. Also, will the PTA meeting on 23 January include class teachers?<div style="font-size: 12px; margin-top: 6px; color: #DDE8E4; text-align: right">9:42am · sent</div></div>
+<div class="m" style="align-self: flex-end">Mr Adeyemi usually replies within 2 school days</div>
+</div>
+<div style="padding: 16px 22px 22px; border-top: 1px solid rgba(47,62,70,0.08)">
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px"><button class="qr">Thank you</button><button class="qr">Can we book a meeting?</button><button class="qr">Please call me</button></div>
+<label for="rp" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Reply</label>
+<textarea id="rp" rows="3" placeholder="Write to Mr Adeyemi" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(47,62,70,0.16); background: rgba(255,255,255,0.8); font: 15px 'DM Sans', sans-serif; color: #2F3E46; resize: vertical"></textarea>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap">
+<button class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 12-8.5 8.5a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.3-8.3"></path></svg>Attach a file</button>
+<div style="display: flex; align-items: center; gap: 12px"><span class="m">Teachers read messages on school days, 7:30am to 4pm</span><button class="btn pri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"></path><path d="M22 2 11 13"></path></svg>Send</button></div>
+</div>
+</div>
+</section>
+
+</div>
+
+<div class="g" style="padding: 14px 20px; border-radius: 20px; display: flex; gap: 10px; font-size: 14px; line-height: 1.45; background: rgba(167,199,231,0.4)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>Messages are kept by the school and can be reviewed if there's a concern. For anything urgent about your child's safety, call the school office on 01 ••• 7720.</span></div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

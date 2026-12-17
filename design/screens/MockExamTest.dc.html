@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Practice exam in progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px "DM Sans",sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px "DM Sans",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px "DM Sans",sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:11px 12px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:rgba(47,62,70,0.1);margin-top:6px}
+.bar>div{height:100%;border-radius:4px}
+</style>
+<style>
+.opt{display:flex;align-items:center;gap:16px;min-height:60px;padding:0 18px;border-radius:16px;background:rgba(255,255,255,0.6);border:1px solid rgba(47,62,70,0.12);font-size:17px;cursor:pointer}
+.opt .k{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 15px Inter,sans-serif;background:rgba(47,62,70,0.07);flex:none}
+.opt.sel{background:rgba(74,115,102,0.14);border:2px solid #4A7366}
+.opt.sel .k{background:#4A7366;color:#FFFFFF}
+.tab{display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:14px;font-size:14px;min-width:130px}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.pal span{height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:600 13px 'DM Sans',sans-serif}
+.an{background:#4A7366;color:#FFFFFF}
+.na{background:rgba(255,255,255,0.7);border:1px solid rgba(47,62,70,0.16);color:#2F3E46}
+.fl{background:#F2D7A6;color:#5E3A0D;border:1px solid #C98A2E}
+.cu{background:#FFFFFF;color:#2F3E46;outline:2.5px solid #2F3E46;outline-offset:1px}
+kbd{font:600 12px 'DM Sans',sans-serif;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,0.8);border:1px solid rgba(47,62,70,0.18)}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-direction: column; gap: 18px">
+
+<header class="g" style="padding: 14px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div style="flex: 1; min-width: 220px"><div style="font: 700 17px Inter, sans-serif">UTME-style practice exam</div><div class="m">Daniel Okoro · SS 3A · started 10:02</div></div>
+<div role="timer" aria-label="Time left 1 hour 24 minutes 37 seconds" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 14px; background: rgba(255,255,255,0.7); border: 1px solid rgba(47,62,70,0.12)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg><span class="m">Time left</span><span style="font: 700 22px Inter, sans-serif; font-variant-numeric: tabular-nums">01:24:37</span></div>
+<button class="btn ghost" aria-label="Calculator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"></path></svg>Calculator</button>
+<button class="btn pri">Submit exam</button>
+</header>
+
+<nav aria-label="Subjects" class="g" style="padding: 8px; display: flex; gap: 6px; flex-wrap: wrap">
+<a href="#" class="tab"><strong>English</strong><span class="m">60 of 60 answered</span></a>
+<a href="#" class="tab"><strong>Mathematics</strong><span class="m">40 of 40 answered</span></a>
+<a href="#" class="tab" aria-current="page" style="background: #4A7366; color: #FFFFFF"><strong>Physics</strong><span style="font-size: 13px; color: #E6EEEB">13 of 40 answered</span></a>
+<a href="#" class="tab"><strong>Chemistry</strong><span class="m">0 of 40 answered</span></a>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 10px" class="m">Text size <button class="btn ghost" style="height: 36px; padding: 0 12px" aria-label="Smaller text">A−</button><button class="btn ghost" style="height: 36px; padding: 0 12px" aria-label="Larger text">A+</button></div>
+</nav>
+
+<div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start">
+<main class="g" style="flex: 999 1 600px; padding: 28px 30px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><span class="m" style="font-weight: 600">Physics · Question 14 of 40</span><span class="chip" style="background: rgba(167,199,231,0.55); color: #1F3442">1 mark</span></div>
+<p style="font: 500 21px/1.5 'DM Sans', sans-serif; margin: 16px 0 22px">A transformer has 200 turns on its primary coil and 1,000 turns on its secondary coil. If 12 V is applied to the primary coil, what is the voltage across the secondary coil? Assume the transformer is ideal.</p>
+<div role="radiogroup" aria-label="Answer options" style="display: flex; flex-direction: column; gap: 10px">
+<div class="opt" role="radio" aria-checked="false"><span class="k">A</span>2.4 V</div>
+<div class="opt sel" role="radio" aria-checked="true"><span class="k">B</span>60 V<span style="margin-left: auto; font-size: 13px; font-weight: 600; color: #23664A">Your answer</span></div>
+<div class="opt" role="radio" aria-checked="false"><span class="k">C</span>120 V</div>
+<div class="opt" role="radio" aria-checked="false"><span class="k">D</span>240 V</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 26px; flex-wrap: wrap">
+<button class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Previous</button>
+<button class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4h12l-1.5 4L16 12H4"></path></svg>Flag for review</button>
+<button class="btn pri">Next<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+<div class="m" style="margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center">Keyboard: <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> to answer · <kbd>N</kbd> next · <kbd>P</kbd> previous · <kbd>F</kbd> flag</div>
+</main>
+
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<section class="g" aria-labelledby="pl-t">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px"><h2 id="pl-t" class="t">Physics questions</h2><span class="m">Tap to jump</span></div>
+<div class="pal">
+<span class="an">1</span><span class="an">2</span><span class="an">3</span><span class="fl">4</span><span class="an">5</span><span class="an">6</span><span class="an">7</span><span class="an">8</span>
+<span class="na">9</span><span class="an">10</span><span class="an">11</span><span class="fl">12</span><span class="an">13</span><span class="cu">14</span><span class="na">15</span><span class="na">16</span>
+<span class="na">17</span><span class="na">18</span><span class="na">19</span><span class="na">20</span><span class="na">21</span><span class="na">22</span><span class="na">23</span><span class="na">24</span>
+<span class="na">25</span><span class="na">26</span><span class="na">27</span><span class="fl">28</span><span class="na">29</span><span class="na">30</span><span class="na">31</span><span class="na">32</span>
+<span class="na">33</span><span class="na">34</span><span class="na">35</span><span class="na">36</span><span class="na">37</span><span class="na">38</span><span class="na">39</span><span class="na">40</span>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 16px; font-size: 13px">
+<span style="display: flex; align-items: center; gap: 8px"><span class="an" style="width: 18px; height: 18px; border-radius: 5px; display: inline-block"></span>Answered</span>
+<span style="display: flex; align-items: center; gap: 8px"><span class="fl" style="width: 16px; height: 16px; border-radius: 5px; display: inline-block"></span>Flagged</span>
+<span style="display: flex; align-items: center; gap: 8px"><span class="na" style="width: 16px; height: 16px; border-radius: 5px; display: inline-block"></span>Not answered</span>
+<span style="display: flex; align-items: center; gap: 8px"><span class="cu" style="width: 16px; height: 16px; border-radius: 5px; display: inline-block"></span>This question</span>
+</div>
+</section>
+<section class="g" style="padding: 18px 20px">
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; text-align: center">
+<div><div style="font: 700 22px Inter, sans-serif">113</div><div class="m">answered of 180</div></div>
+<div><div style="font: 700 22px Inter, sans-serif">3</div><div class="m">flagged</div></div>
+<div><div style="font: 700 22px Inter, sans-serif">67</div><div class="m">left</div></div>
+</div>
+</section>
+<section class="g" style="padding: 16px 20px; background: rgba(167,199,231,0.4)">
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg><span>Answers save every few seconds. If the internet drops, keep going: they'll upload when you're back online. Last saved 10:37:21.</span></div>
+</section>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

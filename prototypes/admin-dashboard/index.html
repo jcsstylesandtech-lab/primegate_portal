@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Gate admin dashboard</title>
+<meta name="claude:search" content="An interactive School Admin dashboard prototype for a school management system, built in React with smooth scrolling and motion. Switch between Nursery, Primary and Secondary to update attendance, students and fees, approve items from a queue with undo, post an announcement and search recent registrations. Frosted glass cards in a bento grid over soft sage, blue and pink glows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg1:light-dark(#D9E6EA,#0D1517);--bg2:light-dark(#E8EFED,#111D20);--bg3:light-dark(#D6E3DC,#0C1714);
+--ink:light-dark(#2F3E46,#E4ECE9);--mute:light-dark(#46565C,#A6B8B2);
+--glass:light-dark(rgba(255,255,255,.42),rgba(28,42,46,.58));--glass2:light-dark(rgba(255,255,255,.66),rgba(40,56,60,.7));
+--edge:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.1));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));
+--shadow:light-dark(rgba(47,62,70,.14),rgba(0,0,0,.4));--shine:light-dark(rgba(255,255,255,.55),rgba(167,199,231,.13));
+--pri:light-dark(#4A7366,#86BBAA);--on-pri:light-dark(#FFFFFF,#0D1517);--link:light-dark(#3F6358,#9CCBBB);
+--track:light-dark(rgba(47,62,70,.1),rgba(255,255,255,.1));--line:light-dark(rgba(47,62,70,.09),rgba(255,255,255,.08));
+--rose:light-dark(rgba(232,174,183,.45),rgba(232,174,183,.18));--amber:light-dark(#F2D7A6,#4D3B1C);--amber-ink:light-dark(#5E3A0D,#F2D7A6);
+--mist:light-dark(rgba(167,199,231,.6),rgba(167,199,231,.2));--err:light-dark(#8F3A41,#EBA3AA);
+--g1:light-dark(rgba(94,139,126,.62),rgba(94,139,126,.34));--g2:light-dark(rgba(167,199,231,.95),rgba(80,120,160,.32));--g3:light-dark(rgba(232,174,183,.78),rgba(160,90,105,.24))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:linear-gradient(180deg,var(--bg1),var(--bg2) 45%,var(--bg3));background-attachment:fixed;color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:10px}
+.boot{padding:40px 24px;font:600 18px Inter,sans-serif}
+.glows{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(40px)}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--pri);transform-origin:0 50%;z-index:60}
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);min-height:100vh}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 14px 44px var(--shadow)}
+.side{position:sticky;top:0;height:100vh;padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-radius:0 26px 26px 0;overflow:hidden;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 16px;white-space:nowrap}
+.logo{width:40px;height:40px;border-radius:13px;background:#4A7366;color:#F1F5F4;display:grid;place-items:center;flex:none}
+.grp{font-size:12px;font-weight:600;color:var(--mute);padding:12px 12px 4px;white-space:nowrap;min-height:30px}
+.nv{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:14px;background:none;color:var(--ink);font-weight:500;font-size:15px;text-align:left;white-space:nowrap;width:100%}
+.nv .lab,.nv svg{position:relative;z-index:1}
+.nv.on{color:var(--on-pri)}
+.nvpill{position:absolute;inset:0;border-radius:14px;background:var(--pri)}
+.nv:hover:not(.on){background:var(--shine)}
+.badge{margin-left:auto;position:relative;z-index:1;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#E8AEB7;color:#2F3E46;font:600 12px Inter,sans-serif;display:inline-grid;place-items:center}
+.collapse{margin-top:auto}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.main{padding:16px clamp(14px,2.4vw,28px) 40px;display:flex;flex-direction:column;gap:18px}
+.top{position:sticky;top:10px;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:20px}
+.top h1{font-size:20px;flex:1}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--edge);background:var(--glass2);display:grid;place-items:center;position:relative;flex:none}
+.dot{position:absolute;top:4px;right:4px;min-width:18px;height:18px;border-radius:999px;background:#B4474F;color:#fff;font:700 11px Inter,sans-serif;display:grid;place-items:center;padding:0 4px}
+.search{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:14px;border:1px solid var(--edge);background:var(--glass2);width:min(320px,38vw)}
+.search input{border:0;background:none;outline:none;font-size:16px;width:100%}
+.av{width:44px;height:44px;border-radius:14px;background:var(--mist);display:grid;place-items:center;font:700 14px Inter,sans-serif;flex:none}
+.menu{display:none}
+.pop{position:absolute;right:0;top:54px;width:min(340px,86vw);border-radius:20px;padding:14px;z-index:30;background:var(--glass2)}
+.pop h3{font-size:15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pop li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.pop li.un b::after{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#B4474F;margin-left:6px;vertical-align:middle}
+ul{list-style:none;margin:0;padding:0}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.s2{grid-column:span 2}.s4{grid-column:1/-1}
+.card{position:relative;border-radius:24px;padding:22px;overflow:hidden;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 14px 44px var(--shadow);scroll-margin-top:90px}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,-30%),var(--shine),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.hero{background:linear-gradient(155deg,rgba(74,115,102,.94),rgba(47,62,70,.92));color:#F1F5F4;border-color:rgba(255,255,255,.3)}
+.hero .m{color:#DCE8E4}
+.m{font-size:14px;color:var(--mute)}
+.t{font-size:16px;font-weight:600;font-family:Inter,sans-serif}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.big{font:700 clamp(30px,3.4vw,40px)/1.05 Inter,sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:4px;padding:5px;border-radius:16px;background:rgba(255,255,255,.14);flex-wrap:wrap;margin-top:18px;width:fit-content;max-width:100%}
+.chips button{position:relative;height:40px;padding:0 14px;border:0;border-radius:12px;background:none;color:#F1F5F4;font-weight:600;font-size:14px}
+.chips button.on{color:#2F3E46}
+.chips .pill{position:absolute;inset:0;border-radius:12px;background:#F1F5F4}
+.chips .lab{position:relative}
+.ring{position:relative;display:grid;place-items:center;width:132px;height:132px;flex:none}
+.ring b{position:absolute;font:700 24px Inter,sans-serif}
+.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar{height:10px;border-radius:6px;background:var(--track);overflow:hidden}
+.bar>div{height:100%;border-radius:6px;background:var(--pri)}
+.btn{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:var(--glass2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.pri{background:var(--pri);color:var(--on-pri);border-color:transparent}
+.btn.sm{height:36px;padding:0 12px;font-size:13px}
+.tl{display:flex;align-items:center;gap:10px}
+.tic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--mist)}
+.fill{display:flex;flex-direction:column}.fill .bars{flex:1}
+.bars{position:relative;height:auto;min-height:240px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;align-items:end;padding:22px 0 26px}
+.target{position:absolute;left:0;right:0;border-top:2px dashed var(--pri);opacity:.65;pointer-events:none}
+.target span{position:absolute;right:0;top:-20px;font-size:12px;font-weight:600;color:var(--link)}
+.bcol{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;outline:none}
+.bcol:focus-visible .b{outline:3px solid var(--pri);outline-offset:2px}
+.bcol .b{width:100%;max-width:42px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,rgba(167,199,231,.95),rgba(167,199,231,.5))}
+.bcol .b.hit{background:linear-gradient(180deg,#5E8B7E,rgba(94,139,126,.55))}
+.bcol .b.today{box-shadow:0 0 0 2px var(--glass2),0 0 0 4px var(--pri)}
+.bcol .bl{position:absolute;bottom:-24px;font-size:12px;color:var(--mute);white-space:nowrap}
+.tip{position:absolute;margin-bottom:6px;padding:4px 8px;border-radius:8px;background:#2F3E46;color:#fff;font:600 12px Inter,sans-serif;white-space:nowrap;z-index:2}
+.ap{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);overflow:hidden}
+.ap:first-child{border-top:0}
+.ap .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ap .tx{flex:1}
+.ap .tx b{display:block;font-size:15px}
+.ap .acts{display:flex;gap:6px}
+.empty{display:grid;place-items:center;text-align:center;padding:30px 10px;gap:8px}
+.ev{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.date{border-radius:12px;background:var(--glass2);border:1px solid var(--edge);text-align:center;padding:4px 0;line-height:1.15}
+.date b{display:block;font:700 18px Inter,sans-serif}.date span{font-size:12px;color:var(--mute)}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap;background:var(--glass2);border:1px solid var(--edge)}
+.tag.now{background:var(--pri);color:var(--on-pri);border-color:transparent}
+.tag.soon{background:var(--amber);color:var(--amber-ink);border-color:transparent}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.field{width:100%;height:46px;padding:0 14px;border-radius:13px;border:1px solid var(--edge);background:var(--glass2);font-size:16px;outline:none}
+.field:focus{border-color:var(--pri)}
+.feed li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.feed li:first-child{border-top:0}
+.feed .who{width:34px;height:34px;border-radius:11px;background:var(--mist);display:grid;place-items:center;font:700 12px Inter,sans-serif;flex:none}
+.feed .new .who{background:var(--pri);color:var(--on-pri)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--mute);padding:0 10px 10px 0;white-space:nowrap}
+td{padding:12px 10px 12px 0;border-top:1px solid var(--line)}
+.st{display:inline-flex;height:24px;padding:0 9px;border-radius:999px;align-items:center;font-size:12px;font-weight:600;white-space:nowrap}
+.st.ok{background:rgba(94,139,126,.2);color:var(--link)}.st.wa{background:var(--amber);color:var(--amber-ink)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:70;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-radius:16px;background:#2F3E46;color:#F1F5F4;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:14px;max-width:calc(100vw - 24px);width:max-content}
+.toast button{border:0;background:rgba(255,255,255,.16);color:#fff;height:36px;padding:0 12px;border-radius:10px;font-weight:700}
+.totop{position:fixed;right:20px;bottom:22px;z-index:40;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;border:1px solid var(--edge);background:var(--glass2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.scrim{position:fixed;inset:0;background:rgba(20,30,34,.35);z-index:49}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);z-index:50;padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-radius:0 24px 24px 0;background:var(--glass2);overflow-y:auto}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.menu{display:grid}.top .search{display:none}}
+@media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.s2{grid-column:auto}.bars{gap:4px}.bcol .bl{font-size:11px;transform:rotate(-40deg);transform-origin:center}.hide-sm{display:none}.ap{flex-wrap:wrap}.ap .acts{width:100%;padding-left:50px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"><div class="boot">Loading the School Admin dashboard…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const {motion,AnimatePresence,useScroll,useSpring,useTransform,useMotionValueEvent,animate,useInView,MotionConfig,LayoutGroup}=Motion;
+const {useState,useEffect,useRef}=React;
+const html=htm.bind(React.createElement);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE=[.22,1,.36,1];
+
+/* smooth scroll */
+let lenis=null;
+if(!reduce&&window.Lenis){
+  lenis=new Lenis({lerp:.09,smoothWheel:true});
+  const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+}
+const goTo=id=>{
+  if(id==='top'){if(lenis)lenis.scrollTo(0,{duration:1.3});else scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+  const el=document.getElementById(id);if(!el)return;
+  if(lenis)lenis.scrollTo(el,{offset:-90,duration:1.3});else el.scrollIntoView({behavior:reduce?'auto':'smooth'});
+};
+
+/* sample data */
+const SEC={
+  all:{label:'Whole school',students:1248,present:1173,classes:42,invoiced:226.4,collected:206.8,days:[92.1,93.4,94.8,91.9,93.0,94.2,95.1,93.6,92.8,94.0]},
+  nursery:{label:'Nursery',students:150,present:137,classes:6,invoiced:19.8,collected:18.4,days:[89.3,90.7,92.0,88.7,90.0,91.3,93.3,90.0,89.3,91.3]},
+  primary:{label:'Primary',students:560,present:530,classes:18,invoiced:81.2,collected:74.6,days:[92.9,93.8,95.2,92.3,93.4,94.6,95.5,94.1,93.2,94.6]},
+  secondary:{label:'Secondary',students:538,present:506,classes:18,invoiced:125.4,collected:113.8,days:[92.0,93.3,94.8,91.8,92.9,94.1,95.0,93.5,92.6,94.1]}
+};
+const KEYS=Object.keys(SEC);
+const APPROVALS=[
+  {id:'res',t:'JSS 2A Maths results',m:'Mr Adeyemi · 34 students · sent 8:40',a:'Approve',done:'Approved',ic:'check',bg:'rgba(94,139,126,.25)'},
+  {id:'adm',t:'7 admission applications',m:'Primary 1 and JSS 1 · documents checked',a:'Review',done:'Marked as reviewed',ic:'file',bg:'var(--mist)'},
+  {id:'fees',t:'Second term fees',m:'Draft · publish before invoices go out on 4 Jan',a:'Publish',done:'Published',ic:'naira',bg:'var(--amber)'},
+  {id:'jss3c',t:'JSS 3C needs a class teacher',m:'Mrs Okon is on leave · Civic Education has no teacher',a:'Assign',done:'Teacher assigned',ic:'user',bg:'var(--rose)'},
+  {id:'leave',t:'3 leave requests',m:'Mr Adeyemi, Ms Okon, Mr Ojo',a:'Review',done:'Marked as reviewed',ic:'cal',bg:'var(--mist)'},
+  {id:'corr',t:'3 attendance corrections',m:'Hauwa Musa, Ola Bello, Ruth Etim',a:'Review',done:'Marked as reviewed',ic:'clip',bg:'var(--mist)'}
+];
+const EVENTS=[
+  {d:[2026,11,17],t:'Sports heats',m:'After break · all houses'},
+  {d:[2026,11,18],t:'School closes at noon',m:'End of first term'},
+  {d:[2027,0,4],t:'Second term invoices go out',m:'From the published fee list'},
+  {d:[2027,0,11],t:'Second term begins',m:'SS 3 mock on 8 Jan'},
+  {d:[2027,0,19],t:'Mid-term tests begin',m:'Timetable out on 5 Jan'},
+  {d:[2027,0,23],t:'PTA meeting',m:'Saturday 10am · school hall'}
+];
+const FEED0=[
+  {k:'a1',w:'TA',t:'Mr Adeyemi sent JSS 2A Maths results for approval',h:'8:40'},
+  {k:'a2',w:'CI',t:'Mrs Ibe verified 12 bank transfers',h:'8:15'},
+  {k:'a3',w:'FB',t:'You registered Chidera Nwosu in Primary 3',h:'Yesterday'},
+  {k:'a4',w:'LB',t:'Library sent 38 overdue-book reminders',h:'Yesterday'}
+];
+const REGS=[
+  {n:'Chidera Nwosu',no:'PGS/2026/1241',c:'Primary 3A',g:'Mrs Nwosu',s:'Verified'},
+  {n:'Tobi Adeleke',no:'PGS/2026/1240',c:'JSS 1B',g:'Mr Adeleke',s:'Verified'},
+  {n:'Zara Ahmed',no:'PGS/2026/1239',c:'Nursery 2A',g:'Mrs Ahmed',s:'Guardian to verify'},
+  {n:'Kosi Adewale',no:'PGS/2026/1238',c:'Primary 1C',g:'Mr Adewale',s:'Verified'},
+  {n:'Ifeoma Chukwu',no:'PGS/2026/1237',c:'SS 1A',g:'Mrs Chukwu',s:'Guardian to verify'},
+  {n:'Daniel Etim',no:'PGS/2026/1236',c:'Primary 5A',g:'Mr Etim',s:'Verified'}
+];
+const NOTES0=[
+  {id:1,t:'Results waiting',m:'JSS 2A Maths, from Mr Adeyemi',un:true},
+  {id:2,t:'Fees draft not published',m:'Invoices go out on 4 January',un:true},
+  {id:3,t:'Register late',m:'SS 2B register not submitted',un:true}
+];
+
+/* icons: 'C x y r' draws a circle */
+const P={home:['M3 10.5 12 3l9 7.5V21H3z','M9 21v-6h6v6'],users:['C9 8 4','M2 21v-1a6 6 0 0 1 12 0v1','M16 3.5a4 4 0 0 1 0 9','M22 21v-1a6 6 0 0 0-4-5.6'],
+clip:['M5 4h14v18H5z','M9 2h6v4H9z','m9 14 2 2 4-4'],naira:['M7 20V4l10 16V4','M4 10h16M4 14h16'],check:['M20 6 9 17l-5-5'],
+file:['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z','M14 2v6h6'],user:['C12 8 4','M4 21v-1a8 8 0 0 1 16 0v1'],
+cal:['M3 4h18v18H3z','M16 2v4M8 2v4M3 10h18'],bell:['M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9','M13.7 21a2 2 0 0 1-3.4 0'],
+search:['C11 11 7','m20 20-4-4'],menu:['M4 6h16M4 12h16M4 18h16'],up:['m6 15 6-6 6 6'],x:['M18 6 6 18M6 6l12 12'],
+mega:['M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z','M16 8a5 5 0 0 1 0 8'],book:['M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'],
+chart:['M3 3v18h18','M7 15v-4M12 15V8M17 15v-7'],side:['M3 3h18v18H3z','M9 3v18'],brief:['M3 7h18v14H3z','M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'],
+cap:['M22 10 12 5 2 10l10 5z','M6 12v5c3 2 9 2 12 0v-5'],gear:['C12 12 3','M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1']};
+function Ic({n,s=20}){return html`<svg className="ic" viewBox="0 0 24 24" aria-hidden="true" style=${{width:s,height:s}}>${P[n].map((d,i)=>{if(d[0]==='C'){const [x,y,r]=d.slice(1).split(' ');return html`<circle key=${i} cx=${x} cy=${y} r=${r}/>`}return html`<path key=${i} d=${d}/>`})}</svg>`}
+
+/* helpers */
+const int=v=>Math.round(v).toLocaleString('en-NG');
+const naira=v=>'₦'+v.toFixed(1)+'m';
+const pct=v=>v.toFixed(1)+'%';
+function Num({to,fmt=int,dur=1.1}){
+  const ref=useRef(null),from=useRef(0),seen=useInView(ref,{once:true});
+  useEffect(()=>{if(!seen)return;const c=animate(from.current,to,{duration:reduce?0:dur,ease:EASE,onUpdate:v=>{from.current=v;if(ref.current)ref.current.textContent=fmt(v)}});return()=>c.stop()},[to,seen]);
+  return html`<span ref=${ref}>${fmt(0)}</span>`;
+}
+const rise={hidden:{opacity:0,y:28,scale:.98},show:i=>({opacity:1,y:0,scale:1,transition:{duration:.65,ease:EASE,delay:(i||0)*.07}})};
+function Card({i,cls='',id,children,label}){
+  const move=e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--mx',e.clientX-r.left+'px');e.currentTarget.style.setProperty('--my',e.clientY-r.top+'px')};
+  return html`<${motion.section} id=${id} aria-label=${label} className=${'card '+cls} custom=${i} variants=${rise} initial="hidden" whileInView="show" viewport=${{once:true,amount:.15}}
+    whileHover=${reduce?undefined:{y:-4,transition:{type:'spring',stiffness:320,damping:22}}} onPointerMove=${move}>${children}<//>`;
+}
+function today0(){const d=new Date();d.setHours(0,0,0,0);return d}
+function schoolDays(n){const out=[];const d=today0();while(out.length<n){if(d.getDay()%6)out.unshift(new Date(d));d.setDate(d.getDate()-1)}return out}
+function useClock(){const [n,setN]=useState(new Date());useEffect(()=>{const t=setInterval(()=>setN(new Date()),15000);return()=>clearInterval(t)},[]);return n}
+
+/* pieces */
+function Ring({value}){
+  return html`<div className="ring"><svg viewBox="0 0 132 132" width="132" height="132" role="img" aria-label=${pct(value)+' present today'}>
+    <circle cx="66" cy="66" r="54" fill="none" stroke="var(--track)" strokeWidth="12"/>
+    <${motion.circle} cx="66" cy="66" r="54" fill="none" stroke="var(--pri)" strokeWidth="12" strokeLinecap="round" transform="rotate(-90 66 66)"
+      initial=${{pathLength:0}} animate=${{pathLength:value/100}} transition=${{duration:reduce?0:1.3,ease:EASE}}/></svg>
+    <b><${Num} to=${value} fmt=${pct}/></b></div>`;
+}
+function Chips({value,set}){
+  return html`<${LayoutGroup} id="chips"><div className="chips" role="tablist" aria-label="School section">${KEYS.map(k=>html`
+    <button key=${k} role="tab" aria-selected=${value===k} className=${value===k?'on':''} onClick=${()=>set(k)}>
+      ${value===k&&html`<${motion.span} layoutId="chip" className="pill" transition=${{type:'spring',stiffness:420,damping:34}}/>`}
+      <span className="lab">${SEC[k].label}</span></button>`)}</div><//>`;
+}
+function Bars({days}){
+  const ref=useRef(null),seen=useInView(ref,{once:true,amount:.3});const [hov,setHov]=useState(null);
+  const lab=schoolDays(10).map((d,i)=>i===9?'Today':d.toLocaleDateString('en-GB',{weekday:'short'})+' '+d.getDate());
+  const h=v=>Math.max(4,(v-85)/15*100);
+  return html`<div className="bars" ref=${ref} onPointerLeave=${()=>setHov(null)}>
+    <div className="target" style=${{bottom:'calc(26px + (100% - 48px) * '+(10/15)+')'}}><span>Target 95%</span></div>
+    ${days.map((v,i)=>html`<div key=${i} className="bcol" tabIndex="0" aria-label=${lab[i]+', '+pct(v)} onPointerEnter=${()=>setHov(i)} onFocus=${()=>setHov(i)} onBlur=${()=>setHov(null)}>
+      <${AnimatePresence}>${hov===i&&html`<${motion.div} className="tip" style=${{bottom:h(v)+'%'}} initial=${{opacity:0,y:6}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:6}}>${pct(v)}<//>`}<//>
+      <${motion.div} className=${'b'+(v>=95?' hit':'')+(i===9?' today':'')} initial=${{height:'0%'}} animate=${{height:seen?h(v)+'%':'0%'}}
+        transition=${reduce?{duration:0}:{type:'spring',stiffness:110,damping:16,delay:i*.04}}/>
+      <span className="bl">${lab[i]}</span></div>`)}
+  </div>`;
+}
+
+/* app */
+function App({boot}){
+  const [sec,setSec]=useState(SEC[boot.sec]?boot.sec:'all');
+  const [items,setItems]=useState(()=>Array.isArray(boot.items)?APPROVALS.filter(a=>boot.items.includes(a.id)):APPROVALS);
+  const [toast,setToast]=useState(null);
+  const [feed,setFeed]=useState(Array.isArray(boot.feed)?boot.feed:FEED0);
+  const [q,setQ]=useState(boot.q||'');
+  const [title,setTitle]=useState(boot.title||'');
+  const [aud,setAud]=useState(boot.aud||'Whole school');
+  const [notes,setNotes]=useState(NOTES0);
+  const [bell,setBell]=useState(false);
+  const [active,setActive]=useState('top');
+  const [collapsed,setCollapsed]=useState(false);
+  const [drawer,setDrawer]=useState(false);
+  const [showTop,setShowTop]=useState(false);
+  const shake=useRef(null);
+  const now=useClock();
+  const S=SEC[sec];
+  const state=useRef({});state.current={sec,items:items.map(i=>i.id),feed,q,title,aud};
+  useEffect(()=>{window.claude?.hot?.snapshot?.(()=>state.current)},[]);
+
+  /* scroll-linked motion */
+  const {scrollY,scrollYProgress}=useScroll();
+  const prog=useSpring(scrollYProgress,{stiffness:120,damping:24,mass:.3});
+  const y1=useTransform(scrollY,[0,2000],[0,reduce?0:-220]);
+  const y2=useTransform(scrollY,[0,2000],[0,reduce?0:160]);
+  const y3=useTransform(scrollY,[0,2000],[0,reduce?0:-120]);
+  useMotionValueEvent(scrollY,'change',v=>setShowTop(v>600));
+
+  /* highlight the section on screen */
+  useMotionValueEvent(scrollY,'change',v=>{
+    const ids=['top','attendance','approvals','calendar','registrations'];let cur='top';
+    if(innerHeight+v>=document.documentElement.scrollHeight-4)cur=ids[ids.length-1];
+    else for(const i of ids){const el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<=innerHeight*.4)cur=i}
+    setActive(cur);
+  });
+  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(null),5000);return()=>clearTimeout(t)},[toast]);
+  useEffect(()=>{if(lenis){drawer?lenis.stop():lenis.start()}},[drawer]);
+  useEffect(()=>{if(!bell)return;const k=e=>{if(e.key==='Escape')setBell(false)};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[bell]);
+
+  const act=(it,verb)=>{const idx=items.findIndex(x=>x.id===it.id);setItems(xs=>xs.filter(x=>x.id!==it.id));setToast({it,idx,msg:verb==='later'?'Moved to tomorrow: '+it.t:it.done+': '+it.t})};
+  const undo=()=>{const {it,idx}=toast;setItems(xs=>{const c=xs.filter(x=>x.id!==it.id);c.splice(Math.min(idx,c.length),0,it);return c});setToast(null)};
+  const post=e=>{e.preventDefault();
+    if(!title.trim()){if(shake.current)animate(shake.current,{x:[0,-10,10,-6,6,0]},{duration:.4});document.getElementById('ann-title').focus();return}
+    setFeed(f=>[{k:'n'+Date.now(),w:'FB',t:'You posted "'+title.trim()+'" to '+aud,h:'Just now',fresh:true},...f].slice(0,6));
+    setTitle('');setToast({msg:'Announcement posted to '+aud});
+  };
+  const searchTop=e=>{if(e.key==='Enter'){setQ(e.currentTarget.value);goTo('registrations')}};
+  const rows=REGS.filter(r=>(r.n+' '+r.no+' '+r.c+' '+r.g).toLowerCase().includes(q.trim().toLowerCase()));
+  const unread=notes.filter(n=>n.un).length;
+  const hour=now.getHours();
+  const greet=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+  const t0=today0();
+
+  const NAV=[['top','Overview','home'],['attendance','Attendance','clip'],['approvals','Approvals','check',items.length],['calendar','Calendar','cal'],['registrations','New students','users']];
+  const PAGES=[['Students','users'],['Staff','brief'],['Classes and subjects','book'],['Exams and results','cap'],['Announcements','mega'],['Reports','chart'],['Settings','gear']];
+  const navList=inDrawer=>{const wide=!collapsed||inDrawer;return html`
+    <div className="grp">${wide?'On this page':''}</div>
+    <${LayoutGroup} id=${inDrawer?'navm':'nav'}>${NAV.map(([id,l,ic,b])=>html`
+      <button key=${id} className=${'nv'+(active===id?' on':'')} aria-current=${active===id?'true':undefined} aria-label=${l} onClick=${()=>{inDrawer&&setDrawer(false);goTo(id)}} title=${l}>
+        ${active===id&&html`<${motion.span} layoutId="navpill" className="nvpill" transition=${{type:'spring',stiffness:400,damping:34}}/>`}
+        <${Ic} n=${ic}/>${wide&&html`<span className="lab">${l}</span>`}
+        ${wide&&b>0&&html`<span className="badge">${b}</span>`}</button>`)}<//>
+    <div className="grp">${wide?'Other pages':''}</div>
+    ${PAGES.map(([l,ic])=>html`<button key=${l} className="nv" title=${l} aria-label=${l} onClick=${()=>{inDrawer&&setDrawer(false);setToast({msg:'In the full app, this opens '+l+'.'})}}><${Ic} n=${ic}/>${wide&&html`<span className="lab">${l}</span>`}</button>`)}`};
+
+  return html`<${MotionConfig} reducedMotion="user">
+  <div className="glows" aria-hidden="true">
+    <${motion.div} className="glow" style=${{y:y1,width:'58vmax',height:'58vmax',left:'-14vmax',top:'-12vmax',background:'radial-gradient(circle,var(--g1),transparent 64%)'}} animate=${reduce?{}:{x:[0,40,0],scale:[1,1.08,1]}} transition=${{duration:18,repeat:Infinity,ease:'easeInOut'}}/>
+    <${motion.div} className="glow" style=${{y:y2,width:'62vmax',height:'62vmax',right:'-18vmax',top:'6vmax',background:'radial-gradient(circle,var(--g2),transparent 62%)'}} animate=${reduce?{}:{x:[0,-50,0],scale:[1,1.06,1]}} transition=${{duration:22,repeat:Infinity,ease:'easeInOut'}}/>
+    <${motion.div} className="glow" style=${{y:y3,width:'48vmax',height:'48vmax',left:'30vw',top:'48vh',background:'radial-gradient(circle,var(--g3),transparent 62%)'}} animate=${reduce?{}:{scale:[1,1.1,1]}} transition=${{duration:16,repeat:Infinity,ease:'easeInOut'}}/>
+  </div>
+  <${motion.div} className="progress" style=${{scaleX:prog}}/>
+
+  <div className="shell">
+    <${motion.nav} className="side glass" aria-label="Admin menu" initial=${false} animate=${{width:collapsed?84:268}} transition=${{type:'spring',stiffness:260,damping:30}}>
+      <div className="brand"><div className="logo"><${Ic} n="cap" s=${22}/></div>${!collapsed&&html`<div><div style=${{font:'700 15px Inter,sans-serif'}}>Prime Gate</div><div className="m">School Admin</div></div>`}</div>
+      ${navList(false)}
+      <button className="nv collapse" onClick=${()=>setCollapsed(c=>!c)} aria-label=${collapsed?'Expand menu':'Collapse menu'}><${Ic} n="side"/>${!collapsed&&html`<span className="lab">Collapse menu</span>`}</button>
+    <//>
+
+    <main className="main">
+      <header className="top glass">
+        <button className="iconbtn menu" aria-label="Open menu" onClick=${()=>setDrawer(true)}><${Ic} n="menu"/></button>
+        <h1>Dashboard</h1>
+        <div className="search"><${Ic} n="search" s=${18}/><input id="top-q" type="search" placeholder="Find a new student, press Enter" aria-label="Find a new student" onKeyDown=${searchTop}/></div>
+        <div style=${{position:'relative'}}>
+          <button className="iconbtn" aria-label=${unread+' unread notifications'} aria-expanded=${bell} onClick=${()=>setBell(b=>!b)}><${Ic} n="bell"/>
+            <${AnimatePresence}>${unread>0&&html`<${motion.span} key=${unread} className="dot" initial=${{scale:0}} animate=${{scale:1}} exit=${{scale:0}}>${unread}<//>`}<//></button>
+          <${AnimatePresence}>${bell&&html`<${motion.div} className="pop glass" initial=${{opacity:0,y:-8,scale:.97}} animate=${{opacity:1,y:0,scale:1}} exit=${{opacity:0,y:-8,scale:.97}} transition=${{duration:.2}}>
+            <h3>Notifications <button className="btn sm" onClick=${()=>setNotes(n=>n.map(x=>({...x,un:false})))}>Mark all read</button></h3>
+            <ul>${notes.map(n=>html`<li key=${n.id} className=${n.un?'un':''} onClick=${()=>setNotes(ns=>ns.map(x=>x.id===n.id?{...x,un:false}:x))}><div><b>${n.t}</b><div className="m">${n.m}</div></div></li>`)}</ul><//>`}<//>
+        </div>
+        <div className="av" role="img" aria-label="Mrs Bello">FB</div>
+      </header>
+
+      <div className="bento" id="top">
+        <${Card} i=${0} cls="hero s2" label="Welcome">
+          <div className="m">${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</div>
+          <h2 style=${{fontSize:'clamp(28px,3.4vw,40px)',lineHeight:1.08,marginTop:8}}>${greet}, Mrs Bello</h2>
+          <div style=${{marginTop:8,fontSize:16,color:'#E6EEEB'}}>First term 2026/2027 · ${items.length?items.length+' things waiting for you':'nothing waiting for you'}</div>
+          <${Chips} value=${sec} set=${setSec}/>
+        <//>
+        <${Card} i=${1} label="Attendance today">
+          <div className="hd" style=${{marginBottom:6}}><h2 className="t">In school today</h2><span className="m">${S.label}</span></div>
+          <div className="row"><${Ring} value=${S.present/S.students*100}/><div><div className="big" style=${{fontSize:26}}><${Num} to=${S.present}/></div><div className="m">of ${int(S.students)} students</div></div></div>
+        <//>
+        <${Card} i=${2} label="Fees">
+          <div className="hd" style=${{marginBottom:0}}><h2 className="t">Fees collected</h2><span className="m">${S.label}</span></div>
+          <div className="big"><${Num} to=${S.collected} fmt=${naira}/></div>
+          <div className="m" style=${{margin:'4px 0 12px'}}>of ${naira(S.invoiced)} invoiced this term · verified only</div>
+          <div className="bar"><${motion.div} initial=${{width:0}} animate=${{width:S.collected/S.invoiced*100+'%'}} transition=${{duration:reduce?0:1.1,ease:EASE}}/></div>
+          <div className="row" style=${{justifyContent:'space-between',marginTop:10,fontSize:14}}><span><b>${Math.round(S.collected/S.invoiced*100)}%</b> collected</span><span style=${{color:'var(--err)',fontWeight:600}}>${naira(S.invoiced-S.collected)} owed</span></div>
+        <//>
+
+        ${[['Students',S.students,'users','In '+S.classes+' classes'],['Staff present',114,'brief','of 120 · whole school'],['Classes',S.classes,'book',S.label],['New applications',7,'file','September 2027 intake']].map(([l,v,ic,m],i)=>html`
+          <${Card} key=${l} i=${3+i} label=${l}>
+            <div className="tl"><span className="tic"><${Ic} n=${ic}/></span><span className="m" style=${{fontWeight:600}}>${l}</span></div>
+            <div className="big"><${Num} to=${v}/></div><div className="m">${m}</div><//>`)}
+
+        <${Card} i=${0} id="attendance" cls="s2 fill" label="Attendance, last 10 school days">
+          <div className="hd"><div><h2 className="t">Attendance, last 10 school days</h2><div className="m">${S.label} · hover or tab to a day</div></div><span className="tag">${S.days.filter(v=>v>=95).length} of 10 days on target</span></div>
+          <${Bars} days=${S.days}/>
+        <//>
+
+        <${Card} i=${1} id="approvals" cls="s2" label="Waiting for you">
+          <div className="hd"><h2 className="t">Waiting for you</h2>
+            <${AnimatePresence} mode="popLayout"><${motion.span} key=${items.length} className="tag now" initial=${{scale:.6,opacity:0}} animate=${{scale:1,opacity:1}} exit=${{scale:.6,opacity:0}}>${items.length} left<//><//></div>
+          <ul><${AnimatePresence} initial=${false}>${items.map(it=>html`
+            <${motion.li} key=${it.id} className="ap" layout initial=${{opacity:0,x:-30}} animate=${{opacity:1,x:0}} exit=${{opacity:0,x:60,height:0,paddingTop:0,paddingBottom:0}} transition=${{duration:.35,ease:EASE}}>
+              <span className="ico" style=${{background:it.bg}}><${Ic} n=${it.ic}/></span>
+              <div className="tx"><b>${it.t}</b><span className="m">${it.m}</span></div>
+              <div className="acts"><button className="btn sm" onClick=${()=>act(it,'later')}>Later</button><button className="btn sm pri" onClick=${()=>act(it,'do')}>${it.a}</button></div>
+            <//>`)}<//></ul>
+          <${AnimatePresence}>${items.length===0&&html`<${motion.div} className="empty" initial=${{opacity:0,scale:.9}} animate=${{opacity:1,scale:1}}>
+            <svg viewBox="0 0 52 52" width="56" height="56" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="var(--pri)" strokeWidth="3" opacity=".3"/><${motion.path} d="M15 27l7 7 15-16" fill="none" stroke="var(--pri)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" initial=${{pathLength:0}} animate=${{pathLength:1}} transition=${{duration:.6,delay:.2}}/></svg>
+            <b>All caught up</b><span className="m">New approvals will appear here.</span><//>`}<//>
+        <//>
+
+        <${Card} i=${0} id="calendar" cls="s2" label="Coming up">
+          <div className="hd"><h2 className="t">Coming up</h2><button className="btn sm" onClick=${()=>setToast({msg:'In the full app, this opens the school calendar.'})}>Full calendar</button></div>
+          ${EVENTS.map((e,i)=>{const d=new Date(...e.d);const n=Math.round((d-t0)/864e5);
+            const tag=n<0?'Done':n===0?'Today':n===1?'Tomorrow':'In '+n+' days';
+            return html`<${motion.div} key=${i} className="ev" initial=${{opacity:0,x:-16}} whileInView=${{opacity:n<0?.5:1,x:0}} viewport=${{once:true}} transition=${{delay:i*.06,duration:.45,ease:EASE}}>
+              <div className="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-GB',{month:'short'})}</span></div>
+              <div><div style=${{fontWeight:600}}>${e.t}</div><div className="m">${e.m}</div></div>
+              <span className=${'tag'+(n===0?' now':n>0&&n<=7?' soon':'')}>${tag}</span><//>`})}
+        <//>
+
+        <${Card} i=${1} cls="s2" label="Post an announcement">
+          <h2 className="t" style=${{marginBottom:14}}>Post an announcement</h2>
+          <form onSubmit=${post} noValidate>
+            <${motion.div} ref=${shake}><label htmlFor="ann-title">Title</label>
+              <input id="ann-title" className="field" maxLength="80" value=${title} onChange=${e=>setTitle(e.target.value)} placeholder="For example: Carol service on Thursday"/><//>
+            <div className="row" style=${{marginTop:10,alignItems:'flex-end'}}>
+              <div style=${{flex:'1 1 180px'}}><label htmlFor="ann-aud">Send to</label>
+                <select id="ann-aud" className="field" value=${aud} onChange=${e=>setAud(e.target.value)}>${['Whole school','Parents','Staff','Secondary students','JSS 2A'].map(o=>html`<option key=${o}>${o}</option>`)}</select></div>
+              <span className="m">${title.length}/80</span>
+              <button className="btn pri" type="submit" style=${{height:46}}><${Ic} n="mega" s=${18}/>Post</button>
+            </div>
+          </form>
+          <h3 className="t" style=${{margin:'20px 0 6px',fontSize:15}}>Recent activity</h3>
+          <ul className="feed"><${AnimatePresence} initial=${false}>${feed.map(f=>html`
+            <${motion.li} key=${f.k} layout className=${f.fresh?'new':''} initial=${{opacity:0,y:-14}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} transition=${{duration:.35,ease:EASE}}>
+              <span className="who">${f.w}</span><div style=${{flex:1}}>${f.t}<div className="m">${f.h}</div></div><//>`)}<//></ul>
+        <//>
+
+        <${Card} i=${0} id="registrations" cls="s4" label="New students">
+          <div className="hd"><div><h2 className="t">New students this week</h2><div className="m">${rows.length} of ${REGS.length} shown</div></div>
+            <div className="search" style=${{width:'min(320px,100%)'}}><${Ic} n="search" s=${18}/><input id="reg-q" type="search" value=${q} onChange=${e=>setQ(e.target.value)} placeholder="Search name, class or number" aria-label="Search new students"/></div></div>
+          <div style=${{overflowX:'auto'}}><table><thead><tr><th>Student</th><th>Admission no.</th><th>Class</th><th className="hide-sm">Guardian</th><th>Status</th></tr></thead>
+            <tbody><${AnimatePresence} initial=${false}>${rows.map(r=>html`<${motion.tr} key=${r.no} layout initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.25}}>
+              <td><b>${r.n}</b></td><td>${r.no}</td><td>${r.c}</td><td className="hide-sm">${r.g}</td><td><span className=${'st '+(r.s==='Verified'?'ok':'wa')}>${r.s}</span></td><//>`)}<//></tbody></table></div>
+          ${rows.length===0&&html`<div className="empty"><b>No new students match “${q}”</b><button className="btn sm" onClick=${()=>setQ('')}>Clear search</button></div>`}
+        <//>
+      </div>
+      <p className="note">Sample data for illustration. A React prototype of the School Admin dashboard; the real build will be Next.js reading from Supabase.</p>
+    </main>
+  </div>
+
+  <${AnimatePresence}>${drawer&&html`<${React.Fragment} key="d">
+    <${motion.div} className="scrim" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} onClick=${()=>setDrawer(false)}/>
+    <${motion.nav} className="drawer glass" aria-label="Admin menu" initial=${{x:'-100%'}} animate=${{x:0}} exit=${{x:'-100%'}} transition=${{type:'spring',stiffness:300,damping:32}}>
+      <div className="brand"><div className="logo"><${Ic} n="cap" s=${22}/></div><div style=${{flex:1}}><div style=${{font:'700 15px Inter,sans-serif'}}>Prime Gate</div><div className="m">School Admin</div></div><button className="iconbtn" aria-label="Close menu" onClick=${()=>setDrawer(false)}><${Ic} n="x"/></button></div>
+      ${navList(true)}<//><//>`}<//>
+
+  <${AnimatePresence}>${showTop&&html`<${motion.button} className="totop" aria-label="Back to top" onClick=${()=>goTo('top')} initial=${{opacity:0,scale:.6,y:20}} animate=${{opacity:1,scale:1,y:0}} exit=${{opacity:0,scale:.6,y:20}} whileHover=${{y:-3}}><${Ic} n="up"/><//>`}<//>
+
+  <div aria-live="polite"><${AnimatePresence}>${toast&&html`<${motion.div} key=${toast.msg} className="toast" initial=${{opacity:0,y:30,x:'-50%'}} animate=${{opacity:1,y:0,x:'-50%'}} exit=${{opacity:0,y:30,x:'-50%'}} transition=${{type:'spring',stiffness:380,damping:30}}>
+    <span>${toast.msg}</span>${toast.it&&html`<button onClick=${undo}>Undo</button>`}<//>`}<//></div>
+  <//>`;
+}
+
+const start=boot=>ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} boot=${boot||{}}/>`);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

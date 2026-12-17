@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student profile on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:22px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:14px 16px;box-sizing:border-box}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tab{height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(47,62,70,0.12);background:rgba(255,255,255,0.6);font:600 13px 'DM Sans',sans-serif;color:#2F3E46;white-space:nowrap;flex:none}
+.tab.on{background:#4A7366;border-color:#4A7366;color:#FFFFFF}
+.pill{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.14);color:#23664A}
+.st{display:flex;flex-direction:column;gap:2px;padding:12px 8px;text-align:center}
+.gd{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08)}
+.av{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:600 12px Inter,sans-serif;flex:none}
+.call{width:40px;height:40px;border-radius:12px;background:rgba(74,115,102,0.14);color:#3F6358;display:flex;align-items:center;justify-content:center;flex:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 20px 18px 0; overflow: hidden; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 80% 0%, rgba(255,255,255,0.95), rgba(255,255,255,0) 50%), linear-gradient(180deg, #D7E5EA 0%, #E8EFED 50%, #D3E1D9 100%); display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="#" aria-label="Back to students" style="width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; color: #2F3E46"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></a>
+<span style="font: 600 15px Inter, sans-serif">Student profile</span>
+<a href="#" aria-label="Edit details" style="width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; color: #2F3E46"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></a>
+</div>
+
+<section style="border-radius: 22px; padding: 18px; background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 16px 44px rgba(47,62,70,0.28); color: #F1F5F4; display: flex; gap: 14px; align-items: center">
+<div style="width: 72px; height: 72px; border-radius: 22px; background: #E8AEB7; color: #2F3E46; display: flex; align-items: center; justify-content: center; font: 700 24px Inter, sans-serif; border: 2px solid rgba(255,255,255,0.6); flex: none">AO</div>
+<div style="min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px"><h1 style="margin: 0; font: 700 21px/1.15 Inter, sans-serif">Adaeze Okafor</h1></div>
+<div style="font-size: 13px; margin-top: 4px">JSS 2A · PGS/2024/0718</div>
+<span class="pill" style="display: inline-block; margin-top: 8px; background: #9FD3BC; color: #1D4A3A">Active</span>
+</div>
+</section>
+
+<div role="tablist" aria-label="Profile sections" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -18px; padding: 0 18px">
+<button role="tab" aria-selected="true" class="tab on">Overview</button>
+<button role="tab" aria-selected="false" class="tab">Results</button>
+<button role="tab" aria-selected="false" class="tab">Attendance</button>
+<button role="tab" aria-selected="false" class="tab">Fees</button>
+<button role="tab" aria-selected="false" class="tab">Documents</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div class="g st"><span style="font: 700 20px Inter, sans-serif">96%</span><span class="m">Attendance</span></div>
+<div class="g st"><span style="font: 700 20px Inter, sans-serif">71.4</span><span class="m">Average</span></div>
+<div class="g st" style="background: rgba(167,199,231,0.42)"><span style="font: 700 18px Inter, sans-serif">₦42.5k</span><span class="m" style="color: #2F3E46">Fees owed</span></div>
+</div>
+
+<section class="g">
+<h2 style="margin: 0 0 4px; font: 600 15px Inter, sans-serif">Guardians</h2>
+<div class="gd" style="border-top: 0"><span class="av" style="background: #A7C7E7">EO</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">Mr Emeka Okafor</span><span class="m">Father · verified</span></span><a href="#" class="call" aria-label="Call Mr Emeka Okafor"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></a></div>
+<div class="gd" style="padding-bottom: 0"><span class="av" style="background: #E8AEB7">NO</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">Mrs Ngozi Okafor</span><span class="m">Mother · emergency contact</span></span><a href="#" class="call" aria-label="Call Mrs Ngozi Okafor"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></a></div>
+</section>
+
+<section class="g" style="background: rgba(232,174,183,0.28)">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font: 600 15px Inter, sans-serif; display: flex; align-items: center; gap: 6px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Medical</h2><span class="pill" style="background: rgba(255,255,255,0.7)">Restricted</span></div>
+<div style="font-size: 14px; margin-top: 8px"><strong>Allergy:</strong> peanuts · <strong>Asthma:</strong> inhaler at sick bay</div>
+<div class="m" style="color: #2F3E46; margin-top: 6px">Every view is recorded.</div>
+</section>
+
+<section class="g">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font: 600 15px Inter, sans-serif">Personal details</h2><a href="#" style="font-size: 14px; font-weight: 600">All</a></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-top: 8px; font-size: 14px">
+<div><div class="m">Date of birth</div><div style="font-weight: 600">3 Mar 2014</div></div>
+<div><div class="m">Admitted</div><div style="font-weight: 600">Sep 2024</div></div>
+</div>
+</section>
+
+<div style="font-size: 12px; color: #3F4D52">Sample data for illustration</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

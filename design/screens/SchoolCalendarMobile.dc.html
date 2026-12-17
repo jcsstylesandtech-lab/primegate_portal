@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>School calendar, phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:22px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 14px 44px rgba(47,62,70,0.13);box-sizing:border-box}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.m{font-size:13px;color:#3F4D52}
+.h{margin:0;font:600 15px Inter,sans-serif}
+.lr{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid rgba(47,62,70,0.08)}
+.lr:last-child{border-bottom:0}
+.sm{height:36px;padding:0 12px;border-radius:11px;font:600 13px 'DM Sans',sans-serif;background:rgba(255,255,255,0.7);border:1px solid rgba(47,62,70,0.12);color:#2F3E46;min-width:44px}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.nb a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 11px 'DM Sans',sans-serif;color:#44545A;min-height:52px;border-radius:16px}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; padding: 22px 18px 0; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%)">
+
+<header style="display: flex; align-items: center; gap: 12px">
+<a href="#" class="g" aria-label="Back" style="width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #2F3E46"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+<div style="flex: 1; min-width: 0"><h1 style="margin: 0; font: 700 20px Inter, sans-serif">School calendar</h1><div class="m">Coming up</div></div>
+<a href="#" class="g" aria-label="Add an event" style="width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #2F3E46"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+</header>
+
+<section class="g" style="margin-top: 14px; padding: 14px 16px; background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35)">
+<div style="font-size: 12px; color: #DDE8E4">This week</div>
+<div style="font: 700 18px Inter, sans-serif; margin-top: 2px">Term ends Friday at noon</div>
+<div style="font-size: 13px; margin-top: 4px">Carol service Thu 10am · sports heats Thu after break</div>
+</section>
+
+<section class="g" style="margin-top: 12px; padding: 6px 16px">
+<div class="m" style="padding: 8px 0 2px; font-weight: 600">January 2027</div>
+<div style="display: flex; gap: 12px; padding: 10px 0;"><div style="width: 42px; text-align: center; flex: none"><div style="font: 700 18px/1 Inter, sans-serif">1</div><div class="m" style="font-size: 11px">Fri</div></div><div style="flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 3px 0"><span style="width: 8px; height: 8px; border-radius: 2px; background: #8A9499; flex: none"></span>New Year's Day</div></div></div>
+<div style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(47,62,70,0.08);"><div style="width: 42px; text-align: center; flex: none"><div style="font: 700 18px/1 Inter, sans-serif">5</div><div class="m" style="font-size: 11px">Tue</div></div><div style="flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 3px 0"><span style="width: 8px; height: 8px; border-radius: 2px; background: #3B6EA8; flex: none"></span>Exam timetable out</div></div></div>
+<div style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(47,62,70,0.08);"><div style="width: 42px; text-align: center; flex: none"><div style="font: 700 18px/1 Inter, sans-serif">7</div><div class="m" style="font-size: 11px">Thu</div></div><div style="flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 3px 0"><span style="width: 8px; height: 8px; border-radius: 2px; background: #B07A1E; flex: none"></span>Staff in-service day</div></div></div>
+<div style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(47,62,70,0.08);"><div style="width: 42px; text-align: center; flex: none"><div style="font: 700 18px/1 Inter, sans-serif">8</div><div class="m" style="font-size: 11px">Fri</div></div><div style="flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 3px 0"><span style="width: 8px; height: 8px; border-radius: 2px; background: #3B6EA8; flex: none"></span>SS 3 school mock, 9am</div></div></div>
+<div style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(47,62,70,0.08);"><div style="width: 42px; text-align: center; flex: none"><div style="font: 700 18px/1 Inter, sans-serif">11</div><div class="m" style="font-size: 11px">Mon</div></div><div style="flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 3px 0"><span style="width: 8px; height: 8px; border-radius: 2px; background: #4A7366; flex: none"></span>Second term begins</div></div></div>
+<div style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(47,62,70,0.08);"><div style="width: 42px; text-align: center; flex: none"><div style="font: 700 18px/1 Inter, sans-serif">16</div><div class="m" style="font-size: 11px">Sat</div></div><div style="flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 3px 0"><span style="width: 8px; height: 8px; border-radius: 2px; background: #2E8B6A; flex: none"></span>Inter-house sports</div></div></div>
+<div style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(47,62,70,0.08);"><div style="width: 42px; text-align: center; flex: none"><div style="font: 700 18px/1 Inter, sans-serif">19</div><div class="m" style="font-size: 11px">Tue</div></div><div style="flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 3px 0"><span style="width: 8px; height: 8px; border-radius: 2px; background: #3B6EA8; flex: none"></span>Mid-term tests begin</div></div></div>
+<div style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(47,62,70,0.08);"><div style="width: 42px; text-align: center; flex: none"><div style="font: 700 18px/1 Inter, sans-serif">23</div><div class="m" style="font-size: 11px">Sat</div></div><div style="flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 3px 0"><span style="width: 8px; height: 8px; border-radius: 2px; background: #B07A1E; flex: none"></span>PTA meeting, 10am</div></div></div>
+</section>
+
+<nav class="g nb" aria-label="Main" style="position: absolute; left: 12px; right: 12px; bottom: 16px; padding: 8px; display: flex; gap: 4px; border-radius: 24px">
+<a href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>Home</a>
+<a href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path></svg>Students</a>
+<a href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Approvals</a>
+<a href="#" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>More</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Announcements on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:16px;box-sizing:border-box}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip{height:40px;padding:0 13px;border-radius:12px;border:1px solid rgba(47,62,70,0.14);background:rgba(255,255,255,0.6);font:600 13px 'DM Sans',sans-serif;color:#2F3E46;flex:none}
+.chip.on{border:2px solid #4A7366;background:rgba(74,115,102,0.14)}
+.in{height:44px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:14px 'DM Sans',sans-serif;color:#2F3E46;width:100%}
+.lb{display:block;font:600 12px 'DM Sans',sans-serif;margin-bottom:5px}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 22px 18px 0; overflow: hidden; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 80% 0%, rgba(255,255,255,0.95), rgba(255,255,255,0) 50%), linear-gradient(180deg, #D7E5EA 0%, #E8EFED 50%, #D3E1D9 100%); display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="#" aria-label="Back" class="g" style="width: 44px; height: 44px; padding: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #2F3E46; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+<div><div class="m">3 unread</div><h1 style="margin: 1px 0 0; font: 700 22px/1.15 Inter, sans-serif">Announcements</h1></div>
+</div>
+</div>
+
+<nav aria-label="Filter" style="display: flex; gap: 6px; overflow: hidden">
+<a href="#" aria-current="true" style="flex: none; height: 36px; padding: 0 12px; border-radius: 11px; display: inline-flex; align-items: center; font: 600 13px 'DM Sans', sans-serif; background: #4A7366; color: #FFFFFF">All</a><a href="#" style="flex: none; height: 36px; padding: 0 12px; border-radius: 11px; display: inline-flex; align-items: center; font: 600 13px 'DM Sans', sans-serif; background: rgba(255,255,255,0.6); color: #2F3E46">Unread</a><a href="#" style="flex: none; height: 36px; padding: 0 12px; border-radius: 11px; display: inline-flex; align-items: center; font: 600 13px 'DM Sans', sans-serif; background: rgba(255,255,255,0.6); color: #2F3E46">Adaeze</a><a href="#" style="flex: none; height: 36px; padding: 0 12px; border-radius: 11px; display: inline-flex; align-items: center; font: 600 13px 'DM Sans', sans-serif; background: rgba(255,255,255,0.6); color: #2F3E46">Ebuka</a><a href="#" style="flex: none; height: 36px; padding: 0 12px; border-radius: 11px; display: inline-flex; align-items: center; font: 600 13px 'DM Sans', sans-serif; background: rgba(255,255,255,0.6); color: #2F3E46">Bus</a>
+</nav>
+
+<section style="border-radius: 22px; padding: 16px 18px; background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 16px 44px rgba(47,62,70,0.28); color: #F1F5F4; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M12 17v5M9 3h6l-1 6 4 4H6l4-4z"></path></svg>Pinned · today 9:20am</div>
+<div style="font: 700 18px/1.25 Inter, sans-serif">School closes at noon on Friday 18 December</div>
+<div style="font-size: 13px; line-height: 1.45">Collect children at 12:00. Buses leave at 12:15. Second term begins Monday 11 January.</div>
+<a href="#" style="align-self: flex-start; margin-top: 4px; height: 40px; padding: 0 14px; border-radius: 12px; background: #FFFFFF; color: #2F3E46; font: 600 13px 'DM Sans', sans-serif; display: flex; align-items: center; gap: 6px">Add to calendar</a>
+</section>
+
+<section class="g" style="padding: 4px 16px">
+<a href="#" style="display: flex; gap: 10px; padding: 11px 0; color: #2F3E46"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4A7366; flex: none; margin-top: 6px"></span><span style="flex: 1; min-width: 0"><strong style="display: block; font: 700 14px/1.3 Inter, sans-serif">Route 3 bus may be late this afternoon</strong><span class="m" style="font-size: 12px">Transport office · 11:05am</span></span><span style="font-size: 11px; font-weight: 600; color: #7F4C12">Ebuka</span></a>
+<a href="#" style="display: flex; gap: 10px; padding: 11px 0; border-top: 1px solid rgba(47,62,70,0.08); color: #2F3E46"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4A7366; flex: none; margin-top: 6px"></span><span style="flex: 1; min-width: 0"><strong style="display: block; font: 700 14px/1.3 Inter, sans-serif">Carol service on Thursday 17 December</strong><span class="m" style="font-size: 12px">Mrs Nwosu · 14 Dec</span></span><span style="font-size: 11px; font-weight: 600; color: #1F3442">Ebuka</span></a>
+<a href="#" style="display: flex; gap: 10px; padding: 11px 0; border-top: 1px solid rgba(47,62,70,0.08); color: #2F3E46"><span style="width: 8px; flex: none"></span><span style="flex: 1; min-width: 0"><strong style="display: block; font: 600 14px/1.3 Inter, sans-serif">PTA meeting, Saturday 23 January</strong><span class="m" style="font-size: 12px">Mrs Bello · 12 Dec</span></span><span style="font-size: 11px; font-weight: 600; color: #1F3442">Adaeze</span></a>
+<a href="#" style="display: flex; gap: 10px; padding: 11px 0; border-top: 1px solid rgba(47,62,70,0.08); color: #2F3E46"><span style="width: 8px; flex: none"></span><span style="flex: 1; min-width: 0"><strong style="display: block; font: 600 14px/1.3 Inter, sans-serif">Inter-house sports, 16 January</strong><span class="m" style="font-size: 12px">Sports office · 11 Dec</span></span></a>
+<a href="#" style="display: flex; gap: 10px; padding: 11px 0; border-top: 1px solid rgba(47,62,70,0.08); color: #2F3E46"><span style="width: 8px; flex: none"></span><span style="flex: 1; min-width: 0"><strong style="display: block; font: 600 14px/1.3 Inter, sans-serif">Second-term fee invoices from 4 January</strong><span class="m" style="font-size: 12px">Bursar · 9 Dec</span></span></a>
+</section>
+
+<nav aria-label="Main" style="position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; justify-content: space-between; padding: 8px 14px; border-radius: 22px; background: linear-gradient(135deg, rgba(255,255,255,0.62), rgba(255,255,255,0.3)); border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(28px) saturate(170%); -webkit-backdrop-filter: blur(28px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 10px 32px rgba(47,62,70,0.16)">
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: #44545A; min-width: 56px"><span style="padding: 5px; display: flex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg></span>Home</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: #44545A; min-width: 56px"><span style="padding: 5px; display: flex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg></span>Results</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: #44545A; min-width: 56px"><span style="padding: 5px; display: flex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"></rect><path d="M16 13h2M2 10h20"></path></svg></span>Fees</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: #44545A; min-width: 56px"><span style="padding: 5px; display: flex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>Messages</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

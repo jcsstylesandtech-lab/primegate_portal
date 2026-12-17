@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>School fees</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px 'DM Sans',sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0}
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.75);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none}
+.chips{display:flex;gap:6px;padding:5px;border-radius:15px;flex-wrap:wrap}
+.chips a{height:36px;padding:0 14px;border-radius:11px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.chips a.on{background:#4A7366;color:#FFFFFF}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}
+.big{font:700 34px Inter,sans-serif;margin-top:6px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.lr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(47,62,70,0.08)}
+.lr:last-child{border-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px 'DM Sans',sans-serif;color:#3F4D52;padding:0 10px 10px 0;white-space:nowrap}
+td{padding:11px 10px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:rgba(47,62,70,0.1);overflow:hidden;min-width:90px}
+.bar span{display:block;height:100%;border-radius:4px}
+.av{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font:700 12px Inter,sans-serif;flex:none;background:rgba(167,199,231,0.55)}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s3{grid-column:span 2}}
+@media(max-width:620px){.bento{grid-template-columns:minmax(0,1fr)}.s2,.s3{grid-column:auto}}
+tr.sel td{background:rgba(74,115,102,0.12)}
+tr.sel td:first-child{border-radius:10px 0 0 10px}tr.sel td:last-child{border-radius:0 10px 10px 0}
+.cmb{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,0.6)}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:13px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1)}
+.seg span{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.seg span.on{background:#4A7366;color:#FFFFFF}
+.amt{display:inline-flex;align-items:center;justify-content:flex-end;min-width:80px;height:34px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,0.72);border:1px solid rgba(47,62,70,0.14);font:500 14px 'DM Sans',sans-serif;box-sizing:border-box}
+.amt.chg{background:rgba(242,215,166,0.6);border-color:#D9A35A;font-weight:600}
+.amt.off{background:transparent;border-color:transparent;color:#6A777C}
+.fr td{vertical-align:middle}
+</style>
+</helmet>
+<div style="min-height: 1720px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<nav class="g" aria-label="Admin menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">School Admin</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>Students</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Staff</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Classes and subjects</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6"></path></svg>Admissions</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 12h.01M18 12h.01"></path></svg>School fees</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Exams and results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Calendar and timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v-4M12 15V8M17 15v-7"></path></svg>Reports</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>Settings</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">School fees</h1><div style="font-size: 14px; margin-top: 6px">Set what each class pays, and what the money is for</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="btn ghost">Preview a parent's invoice</button>
+<button class="btn pri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Publish second term fees</button>
+</div></div>
+<div class="seg" role="tablist" aria-label="Term" style="align-self:flex-start"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>First term · published</span><span class="on">Second term · draft</span><span>Third term · not started</span></div>
+<div class="bento">
+<section class="g s2" style="background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35)">
+<div style="font-size:14px;color:#DDE8E4">Second term would bring in</div>
+<div style="font:700 34px Inter,sans-serif;margin-top:4px">₦190.2m</div>
+<div style="font-size:14px;margin-top:6px;color:#E6EEF0">From the 1,248 students enrolled now, before bus fees and discounts.</div></section>
+<section class="g" style="background: rgba(242,215,166,0.55)"><div class="m" style="font-weight:600;color:#5E3A0D">Changes not published</div><div class="big">1</div><div class="m" style="color:#2F3E46">SS tuition +₦7,000</div></section>
+<section class="g"><div class="m" style="font-weight:600">Invoices go out</div><div style="font:700 22px Inter,sans-serif;margin-top:10px">Mon 4 Jan</div><div class="m">Publish before then</div></section>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<section class="g" aria-labelledby="ft-t" style="flex: 999 1 640px; padding: 18px 20px">
+<div class="hd"><div><h2 id="ft-t" class="t">Fees per student · second term 2026/2027</h2><div class="m" style="margin-top:3px">Click any amount to change it. Changes stay in this draft until you publish.</div></div><button class="btn ghost sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"></path></svg>Add a fee item</button></div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th scope="col">Fee item</th><th scope="col" style="text-align:right">Nursery 1–3<div style="font-weight:400;font-size:11px">150 students</div></th><th scope="col" style="text-align:right">Primary 1–3<div style="font-weight:400;font-size:11px">280 students</div></th><th scope="col" style="text-align:right">Primary 4–6<div style="font-weight:400;font-size:11px">280 students</div></th><th scope="col" style="text-align:right">JSS 1–3<div style="font-weight:400;font-size:11px">289 students</div></th><th scope="col" style="text-align:right">SS 1–3<div style="font-weight:400;font-size:11px">249 students</div></th></tr></thead>
+<tbody><tr class="fr"><td><strong style="font-weight:600">Tuition</strong><div class="m" style="font-size:12px">Every term</div></td><td style="text-align:right"><span class="amt">₦95,000</span></td><td style="text-align:right"><span class="amt">₦110,000</span></td><td style="text-align:right"><span class="amt">₦120,000</span></td><td style="text-align:right"><span class="amt">₦145,000</span></td><td style="text-align:right"><span class="amt chg">₦172,000</span><div style="font-size:11px;color:#7F4C12;margin-top:2px">was ₦165,000</div></td></tr><tr class="fr"><td><strong style="font-weight:600">Development levy</strong><div class="m" style="font-size:12px">First term only</div></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td></tr><tr class="fr"><td><strong style="font-weight:600">Exam fee</strong><div class="m" style="font-size:12px">Every term</div></td><td style="text-align:right"><span class="amt">₦4,000</span></td><td style="text-align:right"><span class="amt">₦5,000</span></td><td style="text-align:right"><span class="amt">₦6,000</span></td><td style="text-align:right"><span class="amt">₦8,000</span></td><td style="text-align:right"><span class="amt">₦10,000</span></td></tr><tr class="fr"><td><strong style="font-weight:600">Books and materials</strong><div class="m" style="font-size:12px">Every term</div></td><td style="text-align:right"><span class="amt">₦8,000</span></td><td style="text-align:right"><span class="amt">₦9,000</span></td><td style="text-align:right"><span class="amt">₦10,000</span></td><td style="text-align:right"><span class="amt">₦12,500</span></td><td style="text-align:right"><span class="amt">₦14,000</span></td></tr><tr class="fr"><td><strong style="font-weight:600">ICT</strong><div class="m" style="font-size:12px">Every term</div></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt">₦6,000</span></td><td style="text-align:right"><span class="amt">₦6,000</span></td></tr><tr class="fr"><td><strong style="font-weight:600">Meals</strong><div class="m" style="font-size:12px">Every term</div></td><td style="text-align:right"><span class="amt">₦10,000</span></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td></tr><tr class="fr"><td><strong style="font-weight:600">WAEC and NECO registration</strong><div class="m" style="font-size:12px">SS 3, first term only</div></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td><td style="text-align:right"><span class="amt off">—</span></td></tr><tr><td style="font:700 15px Inter,sans-serif;border-top:2px solid rgba(47,62,70,0.18);padding-top:12px">Term total</td><td style="text-align:right;font:700 15px Inter,sans-serif;border-top:2px solid rgba(47,62,70,0.18);padding-top:12px">₦117,000</td><td style="text-align:right;font:700 15px Inter,sans-serif;border-top:2px solid rgba(47,62,70,0.18);padding-top:12px">₦124,000</td><td style="text-align:right;font:700 15px Inter,sans-serif;border-top:2px solid rgba(47,62,70,0.18);padding-top:12px">₦136,000</td><td style="text-align:right;font:700 15px Inter,sans-serif;border-top:2px solid rgba(47,62,70,0.18);padding-top:12px">₦171,500</td><td style="text-align:right;font:700 15px Inter,sans-serif;border-top:2px solid rgba(47,62,70,0.18);padding-top:12px">₦202,000</td></tr></tbody></table></div>
+<div class="m" style="margin-top:12px;line-height:1.5">First term totals were ₦132,000, ₦139,000, ₦151,000, ₦186,500 and ₦210,000 (₦245,000 in SS 3 with exam registration). Second term is lower because the development levy and exam registration are charged once a year.</div>
+</section>
+<aside style="flex: 1 1 340px; max-width: 420px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<section class="g"><div class="hd" style="margin-bottom:4px"><h2 class="t">Optional charges</h2><a href="#" style="font-size:14px;font-weight:600">Edit</a></div>
+<div class="lr" style="font-size:14px"><span style="flex:1"><strong style="font-weight:600">School bus, Routes 1 and 2</strong><span class="m" style="display:block;font-size:12px">Per term · nearest routes</span></span><span style="font-weight:600">₦20,000</span></div><div class="lr" style="font-size:14px"><span style="flex:1"><strong style="font-weight:600">School bus, Routes 3 and 4</strong><span class="m" style="display:block;font-size:12px">Per term · Hilltop and Airport Road</span></span><span style="font-weight:600">₦24,000</span></div><div class="lr" style="font-size:14px"><span style="flex:1"><strong style="font-weight:600">School bus, Routes 5 and 6</strong><span class="m" style="display:block;font-size:12px">Per term · furthest routes</span></span><span style="font-weight:600">₦28,000</span></div><div class="lr" style="font-size:14px"><span style="flex:1"><strong style="font-weight:600">Uniform pack</strong><span class="m" style="display:block;font-size:12px">Once, for new students</span></span><span style="font-weight:600">₦18,500</span></div><div class="lr" style="font-size:14px"><span style="flex:1"><strong style="font-weight:600">Application form</strong><span class="m" style="display:block;font-size:12px">Paid when applying</span></span><span style="font-weight:600">₦5,000</span></div>
+</section>
+<section class="g"><div class="hd" style="margin-bottom:4px"><h2 class="t">Discounts and scholarships</h2><a href="#" style="font-size:14px;font-weight:600">Edit</a></div>
+<div class="lr" style="font-size:14px"><span style="flex:1"><strong style="font-weight:600">Brothers and sisters</strong><span class="m" style="display:block;font-size:12px">Second child onwards · 214 students</span></span><span style="font-weight:600">5% of tuition</span></div><div class="lr" style="font-size:14px"><span style="flex:1"><strong style="font-weight:600">Children of staff</strong><span class="m" style="display:block;font-size:12px">31 students</span></span><span style="font-weight:600">50% of tuition</span></div><div class="lr" style="font-size:14px"><span style="flex:1"><strong style="font-weight:600">Full scholarship</strong><span class="m" style="display:block;font-size:12px">12 students · chosen by the principal</span></span><span style="font-weight:600">100% of tuition</span></div>
+<div class="m" style="margin-top:8px">Applied automatically when invoices are made, as their own lines on the invoice.</div>
+</section>
+<section class="g"><h2 class="t">Paying in parts</h2>
+<div style="display:flex;gap:10px;margin-top:10px">
+<div class="cmb" style="flex:1;padding:12px"><div style="font:700 20px Inter,sans-serif">60%</div><div class="m">by Mon 11 Jan, first day of term</div></div>
+<div class="cmb" style="flex:1;padding:12px"><div style="font:700 20px Inter,sans-serif">40%</div><div class="m">by Thu 18 Feb, mid-term break</div></div></div>
+<div class="m" style="margin-top:10px">A balance becomes overdue 30 days after its due date.</div>
+</section>
+</aside>
+</div>
+<section class="g"><div class="hd"><h2 class="t">Fee changes</h2><a href="#" style="font-size:14px;font-weight:600">Full history</a></div><div class="lr" style="font-size:14px"><span class="av">FB</span><span style="flex:1"><strong style="font-weight:600">Raised SS tuition from ₦165,000 to ₦172,000 (draft)</strong><span class="m" style="display:block;font-size:12px">Mrs Funke Bello</span></span><span class="m">Today, 9:14am</span></div><div class="lr" style="font-size:14px"><span class="av">FB</span><span style="flex:1"><strong style="font-weight:600">Copied first term fees into a second term draft</strong><span class="m" style="display:block;font-size:12px">Mrs Funke Bello</span></span><span class="m">Wed 16 Dec, 3:40pm</span></div><div class="lr" style="font-size:14px"><span class="av">FB</span><span style="flex:1"><strong style="font-weight:600">Published first term fees</strong><span class="m" style="display:block;font-size:12px">Mrs Funke Bello</span></span><span class="m">Tue 18 Aug, 11:02am</span></div></section>
+<div class="g" style="padding: 14px 20px; border-radius: 20px; display: flex; gap: 10px; font-size: 14px; line-height: 1.45; background: rgba(167,199,231,0.4)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>The School Admin sets fees. Published fees apply to invoices made after publishing. Invoices already sent never change: corrections go through the finance office as new lines. The finance office and parents see the published fees but can't change them. Every change is logged with the old and new amount.</span></div>
+<div class="m">Sample data for illustration</div>
+</main></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

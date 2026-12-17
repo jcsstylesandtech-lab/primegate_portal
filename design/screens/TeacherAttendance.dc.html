@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attendance register</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:24px;box-sizing:border-box;min-width:0}
+.t{margin:0 0 4px;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px 'DM Sans',sans-serif}
+.btn{height:46px;padding:0 18px;border-radius:14px;font:600 15px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.75);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none}
+.tab{height:40px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.tab.on{background:rgba(255,255,255,0.85);color:#2F3E46;box-shadow:0 2px 8px rgba(47,62,70,0.1)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tile{padding:16px 18px;border-radius:20px}
+.tn{font:700 28px Inter,sans-serif;margin-top:4px}
+.row{display:flex;align-items:center;gap:14px;padding:10px 4px;border-bottom:1px solid rgba(47,62,70,0.08);flex-wrap:wrap}
+.av{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 13px Inter,sans-serif;flex:none;background:rgba(167,199,231,0.55)}
+.who{flex:1 1 200px;min-width:0}
+.nm{font-weight:600;font-size:15px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:13px;background:rgba(255,255,255,0.5);border:1px solid rgba(47,62,70,0.08)}
+.seg button{height:34px;min-width:78px;padding:0 10px;border-radius:10px;border:0;background:none;font:600 13px 'DM Sans',sans-serif;color:#44545A;cursor:pointer}
+.seg .p{background:#2E7D5B;color:#FFFFFF}
+.seg .l{background:#F2D7A6;color:#5E3A0D}
+.seg .a{background:#B4474F;color:#FFFFFF}
+.seg .e{background:#A7C7E7;color:#1F3442}
+.note{flex:1 1 100%;margin:2px 0 0 52px;font-size:13px;line-height:1.4}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.note{margin-left:0}}
+</style>
+</helmet>
+<div style="min-height: 1400px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<nav class="g" aria-label="Teacher menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">Teacher</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>My classes</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15l2 2 4-4"></path></svg>Assignments</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Lesson notes</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Scores and results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Messages</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8v18L3 13z"></path><path d="M7 12v6"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg>My profile</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Attendance</h1><div style="font-size: 14px; margin-top: 6px">Morning register · you're class teacher of JSS 2A</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<label class="sr" for="cls">Class</label><select id="cls" class="in"><option>JSS 2A (your class)</option><option>JSS 2B · Mathematics</option></select>
+<label class="sr" for="dt">Date</label><input id="dt" class="in" type="date" value="2026-12-14">
+</div>
+</div>
+
+<div class="g" role="tablist" aria-label="Attendance views" style="padding: 6px; border-radius: 16px; display: flex; gap: 4px; align-self: flex-start; flex-wrap: wrap">
+<a href="#" class="tab on" role="tab" aria-selected="true">Take register</a><a href="#" class="tab" role="tab" aria-selected="false">History</a><a href="#" class="tab" role="tab" aria-selected="false">Reports</a><a href="#" class="tab" role="tab" aria-selected="false">Correction requests <span class="chip" style="background: rgba(167,199,231,0.6); margin-left: 6px; height: 20px">1</span></a>
+</div>
+
+<div class="tiles" aria-label="Today's count, 34 pupils">
+<div class="g tile"><div class="m">Present</div><div class="tn" style="color: #23664A">28</div></div>
+<div class="g tile"><div class="m">Late</div><div class="tn" style="color: #7F4C12">2</div></div>
+<div class="g tile"><div class="m">Absent</div><div class="tn" style="color: #8F3A41">1</div></div>
+<div class="g tile"><div class="m">Excused</div><div class="tn">1</div></div>
+<div class="g tile" style="border: 2px solid rgba(74,115,102,0.55)"><div class="m">Not marked yet</div><div class="tn">2</div></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+
+<section class="g" aria-labelledby="rg-t" style="flex: 999 1 560px; padding: 20px 22px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px">
+<div><h2 id="rg-t" class="t">JSS 2A · Monday 14 December</h2><div class="m">34 pupils · register closes at 9:00</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<div style="position: relative"><label class="sr" for="q">Find a pupil</label><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 12px; top: 12px; width: 18px; height: 18px; color: #3F4D52"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="q" class="in" placeholder="Find a pupil" style="padding-left: 38px; width: 200px"></div>
+<button class="btn ghost" style="height: 44px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Mark the rest present</button>
+</div>
+</div>
+
+<div role="list">
+<div class="row" role="listitem"><span class="av">AO</span><div class="who"><div class="nm">Adaeze Okafor</div><div class="m">PGS/2024/0718</div></div><div class="seg" role="radiogroup" aria-label="Adaeze Okafor"><button class="p" role="radio" aria-checked="true">Present</button><button role="radio" aria-checked="false">Late</button><button role="radio" aria-checked="false">Absent</button><button role="radio" aria-checked="false">Excused</button></div></div>
+<div class="row" role="listitem"><span class="av" style="background: rgba(94,139,126,0.3)">BA</span><div class="who"><div class="nm">Bashir Abdullahi</div><div class="m">PGS/2024/0702</div></div><div class="seg" role="radiogroup" aria-label="Bashir Abdullahi"><button class="p" role="radio" aria-checked="true">Present</button><button role="radio" aria-checked="false">Late</button><button role="radio" aria-checked="false">Absent</button><button role="radio" aria-checked="false">Excused</button></div></div>
+<div class="row" role="listitem"><span class="av" style="background: rgba(232,174,183,0.5)">CE</span><div class="who"><div class="nm">Chiamaka Eze</div><div class="m">PGS/2024/0709</div></div><div class="seg" role="radiogroup" aria-label="Chiamaka Eze"><button role="radio" aria-checked="false">Present</button><button class="l" role="radio" aria-checked="true">Late</button><button role="radio" aria-checked="false">Absent</button><button role="radio" aria-checked="false">Excused</button></div><div class="note m" style="color: #5E3A0D">Arrived 8:05</div></div>
+<div class="row" role="listitem"><span class="av">DA</span><div class="who"><div class="nm">Daniel Adewale</div><div class="m">PGS/2024/0711</div></div><div class="seg" role="radiogroup" aria-label="Daniel Adewale"><button class="p" role="radio" aria-checked="true">Present</button><button role="radio" aria-checked="false">Late</button><button role="radio" aria-checked="false">Absent</button><button role="radio" aria-checked="false">Excused</button></div></div>
+<div class="row" role="listitem"><span class="av" style="background: rgba(232,174,183,0.5)">EJ</span><div class="who"><div class="nm">Esther Johnson</div><div class="m">PGS/2024/0714</div></div><div class="seg" role="radiogroup" aria-label="Esther Johnson"><button role="radio" aria-checked="false">Present</button><button role="radio" aria-checked="false">Late</button><button class="a" role="radio" aria-checked="true">Absent</button><button role="radio" aria-checked="false">Excused</button></div><div class="note" style="color: #8F3A41; display: flex; gap: 6px; align-items: center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 15px; height: 15px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Her parents get a text at 9:00 if she's still marked absent</div></div>
+<div class="row" role="listitem"><span class="av" style="background: rgba(94,139,126,0.3)">FO</span><div class="who"><div class="nm">Femi Ogunleye</div><div class="m">PGS/2024/0721</div></div><div class="seg" role="radiogroup" aria-label="Femi Ogunleye"><button class="p" role="radio" aria-checked="true">Present</button><button role="radio" aria-checked="false">Late</button><button role="radio" aria-checked="false">Absent</button><button role="radio" aria-checked="false">Excused</button></div></div>
+<div class="row" role="listitem"><span class="av">GI</span><div class="who"><div class="nm">Grace Ibekwe</div><div class="m">PGS/2024/0726</div></div><div class="seg" role="radiogroup" aria-label="Grace Ibekwe"><button role="radio" aria-checked="false">Present</button><button role="radio" aria-checked="false">Late</button><button role="radio" aria-checked="false">Absent</button><button class="e" role="radio" aria-checked="true">Excused</button></div><div class="note m" style="color: #2F3E46">Parent's note: hospital appointment, back tomorrow</div></div>
+<div class="row" role="listitem" style="background: rgba(255,255,255,0.4); border-radius: 14px"><span class="av" style="background: rgba(232,174,183,0.5)">HM</span><div class="who"><div class="nm">Hauwa Musa</div><div class="m">Not marked yet</div></div><div class="seg" role="radiogroup" aria-label="Hauwa Musa"><button role="radio" aria-checked="false">Present</button><button role="radio" aria-checked="false">Late</button><button role="radio" aria-checked="false">Absent</button><button role="radio" aria-checked="false">Excused</button></div></div>
+<div class="row" role="listitem"><span class="av" style="background: rgba(94,139,126,0.3)">IN</span><div class="who"><div class="nm">Ifeanyi Nnamdi</div><div class="m">PGS/2024/0730</div></div><div class="seg" role="radiogroup" aria-label="Ifeanyi Nnamdi"><button class="p" role="radio" aria-checked="true">Present</button><button role="radio" aria-checked="false">Late</button><button role="radio" aria-checked="false">Absent</button><button role="radio" aria-checked="false">Excused</button></div></div>
+<div class="row" role="listitem"><span class="av">JA</span><div class="who"><div class="nm">Joy Akpan</div><div class="m">PGS/2024/0733</div></div><div class="seg" role="radiogroup" aria-label="Joy Akpan"><button role="radio" aria-checked="false">Present</button><button class="l" role="radio" aria-checked="true">Late</button><button role="radio" aria-checked="false">Absent</button><button role="radio" aria-checked="false">Excused</button></div><div class="note m" style="color: #5E3A0D">Arrived 8:12</div></div>
+<div class="row" role="listitem" style="background: rgba(255,255,255,0.4); border-radius: 14px"><span class="av" style="background: rgba(94,139,126,0.3)">KB</span><div class="who"><div class="nm">Kunle Bakare</div><div class="m">Not marked yet</div></div><div class="seg" role="radiogroup" aria-label="Kunle Bakare"><button role="radio" aria-checked="false">Present</button><button role="radio" aria-checked="false">Late</button><button role="radio" aria-checked="false">Absent</button><button role="radio" aria-checked="false">Excused</button></div></div>
+<div class="row" role="listitem" style="border-bottom: 0"><span class="av" style="background: rgba(232,174,183,0.5)">LD</span><div class="who"><div class="nm">Lami Danjuma</div><div class="m">PGS/2024/0738</div></div><div class="seg" role="radiogroup" aria-label="Lami Danjuma"><button class="p" role="radio" aria-checked="true">Present</button><button role="radio" aria-checked="false">Late</button><button role="radio" aria-checked="false">Absent</button><button role="radio" aria-checked="false">Excused</button></div></div>
+</div>
+<div class="m" style="text-align: center; padding-top: 10px; border-top: 1px solid rgba(47,62,70,0.08)">12 of 34 shown · scroll for the rest</div>
+</section>
+
+<aside style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+
+<section class="g" style="padding: 20px; background: rgba(167,199,231,0.4)" aria-labelledby="pn-t">
+<h2 id="pn-t" class="t">Notes from parents</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+<div style="padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.45"><strong>Grace Ibekwe</strong> · today<br>Hospital appointment, back tomorrow.<div class="m" style="margin-top: 6px">Marked as excused</div></div>
+<div style="padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.45"><strong>Tobi Adeyemi</strong> · 15–16 Dec<br>Family wedding in Ibadan.<div style="display: flex; gap: 8px; margin-top: 10px"><button class="btn ghost" style="height: 36px; padding: 0 12px; font-size: 13px">Accept</button><button class="btn" style="height: 36px; padding: 0 12px; font-size: 13px; background: none; color: #3F6358">Ask the office</button></div></div>
+</div>
+</section>
+
+<section class="g" style="padding: 20px" aria-labelledby="tr-t">
+<h2 id="tr-t" class="t">JSS 2A this term</h2>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px"><span style="font: 700 30px Inter, sans-serif">95.8%</span><span class="m">attendance</span></div>
+<svg viewBox="0 0 240 64" role="img" aria-label="Weekly attendance over 12 weeks, between 93 and 98 percent" style="width: 100%; height: 64px; margin-top: 8px"><polyline fill="none" stroke="#4A7366" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="4,30 24,22 44,26 64,14 84,18 104,34 124,24 144,20 164,28 184,16 204,22 236,26"></polyline><circle cx="236" cy="26" r="4" fill="#4A7366"></circle></svg>
+<div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(47,62,70,0.1)">
+<div class="li" style="align-items: center"><span class="chip" style="background: rgba(232,174,183,0.45); color: #7F4C12">2 pupils</span><span>below 90% this term</span></div>
+<a href="#" style="display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600">See who</a>
+</div>
+</section>
+
+<section class="g" style="padding: 20px" aria-labelledby="rl-t">
+<h2 id="rl-t" class="t">Good to know</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px">
+<div class="li"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-top: 2px; color: #4A7366"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Pupils arriving after 8:00 count as late.</span></div>
+<div class="li"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-top: 2px; color: #4A7366"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Once submitted, changes need a correction request that the school admin approves.</span></div>
+</div>
+</section>
+
+</aside>
+</div>
+
+<div class="g" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-radius: 20px; position: sticky; bottom: 16px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span class="chip" style="background: rgba(232,174,183,0.45); color: #7F4C12; height: 28px">2 not marked</span>Hauwa Musa and Kunle Bakare</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="btn ghost">Save for now</button>
+<button class="btn pri" disabled aria-disabled="true" style="opacity: 0.55; cursor: not-allowed; box-shadow: none">Submit register</button>
+</div>
+</div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

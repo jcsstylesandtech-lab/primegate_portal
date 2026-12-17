@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px "DM Sans",sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px "DM Sans",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px "DM Sans",sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:11px 12px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:rgba(47,62,70,0.1);margin-top:6px}
+.bar>div{height:100%;border-radius:4px}
+</style>
+
+<style>
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none;width:100%}
+textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.lb{display:block;font:600 13px 'DM Sans',sans-serif;color:#2F3E46;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:#FBEFF0;color:#8F3A41}.ne{background:rgba(47,62,70,0.07);color:#3F4D52}.inf{background:rgba(167,199,231,0.55);color:#1F3442}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:13px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1)}
+.seg span{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.seg span.on{background:#4A7366;color:#FFFFFF}
+tr.sel td{background:rgba(74,115,102,0.1)}
+tr.sel td:first-child{border-radius:12px 0 0 12px}tr.sel td:last-child{border-radius:0 12px 12px 0}
+td:first-child,th:first-child{padding-left:10px}
+</style>
+</helmet>
+<div style="min-height: 1500px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav class="g" aria-label="Finance menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">Finance office</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Fee structures</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h4"></path></svg>Invoices</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg>Payments<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">5</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20l3-2 2 2 2-2 2 2 2-2 3 2V2l-3 2-2-2-2 2-2-2-2 2z"></path><path d="M9 9h6M9 13h6"></path></svg>Receipts</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>Expenses</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Payroll</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>Scholarships and discounts</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v-4M12 15V8M17 15v-7"></path></svg>Reports</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg>My profile</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Payments</h1><div style="font-size: 14px; margin-top: 6px">Every naira received this term, with its receipt and who checked it</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Export</button><button class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Upload bank statement</button><button class="btn pri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Record a payment</button></div>
+</div>
+<div class="seg" role="tablist" aria-label="Payments" style="align-self: flex-start"><span class="on">All payments</span><span>To verify · 5</span><span>Online</span><span>Cash</span><span>Reversals · 1</span></div>
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 18px">
+<section class="g" style="background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35)">
+<div style="font-size: 14px; color: #DDE8E4">Received today</div>
+<div style="display: flex; align-items: baseline; gap: 12px; margin-top: 4px"><span style="font: 700 40px Inter, sans-serif; line-height: 1">₦640,000</span><span style="font-size: 14px; color: #E6EEF0">9 payments</span></div>
+<div style="font-size: 14px; margin-top: 10px; color: #E6EEF0">5 online, 3 cash at the bursary, 1 transfer still to verify. Cash box counted at 1pm.</div></section>
+<section class="g"><div class="m">This week</div><div style="font: 700 28px Inter, sans-serif; margin-top: 4px">₦3.9m</div><div class="m" style="margin-top: 4px">Since Monday 14 Dec</div></section>
+<section class="g"><div class="m">This term</div><div style="font: 700 28px Inter, sans-serif; margin-top: 4px">₦206.8m</div><div class="m" style="margin-top: 4px">1,962 payments, verified</div></section>
+<section class="g" style="background: rgba(242,215,166,0.55)"><div class="m" style="color:#5E3A0D">To verify</div><div style="font: 700 28px Inter, sans-serif; margin-top: 4px">₦285,000</div><div class="m" style="margin-top: 4px;color:#2F3E46"><a href="#" style="font-weight:600">5 transfers</a> · not counted yet</div></section>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start">
+<section class="g" style="flex: 999 1 640px; padding: 18px">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:0 4px 12px">
+<h2 class="t" style="margin-right:auto">Recent payments</h2>
+<input class="in" style="width:240px;height:40px" placeholder="Student, reference or receipt" aria-label="Search payments">
+<span class="btn ghost" style="height:40px">All methods</span><span class="btn ghost" style="height:40px">All classes</span></div>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col">When</th><th scope="col">Student</th><th scope="col">How and reference</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Receipt</th></tr></thead><tbody><tr><td style="font-size:13px">15 Dec · 10:42</td><td><strong style="font-weight:600">Musa Ibrahim</strong><span class="m" style="display:block;font-size:12px">JSS 2B</span></td><td>Bank transfer<span class="m" style="display:block;font-size:12px">PGS/2024/0655</span></td><td style="font-weight:600">₦50,000</td><td><span class="pill wa">To verify</span></td><td><span class="m">—</span></td></tr><tr><td style="font-size:13px">15 Dec · 10:05</td><td><strong style="font-weight:600">Chidera Nwosu</strong><span class="m" style="display:block;font-size:12px">SS 1B</span></td><td>Online, card<span class="m" style="display:block;font-size:12px">PAY-26-08815</span></td><td style="font-weight:600">₦120,000</td><td><span class="pill ok">Verified</span></td><td><a href="#" style="font-weight:600">R-2291</a></td></tr><tr><td style="font-size:13px">15 Dec · 9:31</td><td><strong style="font-weight:600">Tobi Adebayo</strong><span class="m" style="display:block;font-size:12px">Primary 6B</span></td><td>Bank transfer<span class="m" style="display:block;font-size:12px">PAY-26-08812</span></td><td style="font-weight:600">₦85,000</td><td><span class="pill ok">Verified</span></td><td><a href="#" style="font-weight:600">R-2290</a></td></tr><tr><td style="font-size:13px">15 Dec · 8:50</td><td><strong style="font-weight:600">Amina Yusuf</strong><span class="m" style="display:block;font-size:12px">Nursery 2</span></td><td>Cash<span class="m" style="display:block;font-size:12px">PAY-26-08809</span></td><td style="font-weight:600">₦45,000</td><td><span class="pill ok">Verified</span></td><td><a href="#" style="font-weight:600">R-2289</a></td></tr><tr><td style="font-size:13px">14 Dec · 16:20</td><td><strong style="font-weight:600">Chioma Obi</strong><span class="m" style="display:block;font-size:12px">Primary 5A</span></td><td>Bank transfer<span class="m" style="display:block;font-size:12px">PGS/2026/1244</span></td><td style="font-weight:600">₦95,000</td><td><span class="pill wa">To verify</span></td><td><span class="m">—</span></td></tr><tr><td style="font-size:13px">14 Dec · 11:08</td><td><strong style="font-weight:600">Femi Ogunleye</strong><span class="m" style="display:block;font-size:12px">JSS 2A</span></td><td>Bank transfer<span class="m" style="display:block;font-size:12px">school fees femi</span></td><td style="font-weight:600">₦70,000</td><td><span class="pill wa">To verify</span></td><td><span class="m">—</span></td></tr><tr><td style="font-size:13px">13 Dec · 14:51</td><td><strong style="font-weight:600">Lami Danjuma</strong><span class="m" style="display:block;font-size:12px">JSS 2A</span></td><td>Bank transfer<span class="m" style="display:block;font-size:12px">PGS/2023/0412</span></td><td style="font-weight:600">₦50,000</td><td><span class="pill wa">To verify</span></td><td><span class="m">—</span></td></tr><tr><td style="font-size:13px">12 Dec · 19:03</td><td><strong style="font-weight:600">Adaeze Okafor</strong><span class="m" style="display:block;font-size:12px">JSS 2A</span></td><td>Bank transfer<span class="m" style="display:block;font-size:12px">PGS/2024/0718</span></td><td style="font-weight:600">₦20,000</td><td><span class="pill wa">To verify</span></td><td><span class="m">—</span></td></tr><tr><td style="font-size:13px">11 Dec · 13:37</td><td><strong style="font-weight:600">Chidera Nwosu</strong><span class="m" style="display:block;font-size:12px">SS 1B</span></td><td>Online, card<span class="m" style="display:block;font-size:12px">PAY-26-08791</span></td><td style="font-weight:600">₦45,000</td><td><span class="pill er">Reversal asked</span></td><td><a href="#" style="font-weight:600">R-2264</a></td></tr></tbody></table></div>
+<div class="m" style="display:flex;justify-content:space-between;padding:12px 4px 0"><span>Showing 1 to 9 of 1,962 this term</span><span>‹ 1 2 3 … 218 ›</span></div>
+</section>
+<div style="flex: 1 1 340px; min-width: 0; display:flex; flex-direction:column; gap:18px">
+<section class="g">
+<h2 class="t">Record a cash payment</h2><div class="m" style="margin-top:4px">For money handed in at the bursary</div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+<div><label class="lb" for="pc-s">Student</label><input id="pc-s" class="in" value="Ebuka Okafor · Primary 5A"></div>
+<div style="padding:10px 14px;border-radius:13px;background:rgba(167,199,231,0.32);font-size:14px;display:flex;justify-content:space-between"><span>Balance this term</span><strong>₦35,500</strong></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label class="lb" for="pc-a">Amount</label><input id="pc-a" class="in" value="₦35,500"></div><div><label class="lb" for="pc-m">Method</label><input id="pc-m" class="in" value="Cash"></div></div>
+<div><label class="lb" for="pc-p">Paid by</label><input id="pc-p" class="in" value="Mr Emeka Okafor"></div>
+<div><label class="lb" for="pc-r">Received by</label><input id="pc-r" class="in" value="Mrs Chinwe Ibe"></div>
+</div>
+<div style="margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(46,125,91,0.1); font-size: 14px; line-height: 1.5">Receipt <strong>R-2293</strong> is created, printed and emailed to Mr Okafor. Ebuka's balance goes to <strong>₦0</strong>.</div>
+<button class="btn pri" style="width:100%;margin-top:14px">Save and print receipt</button>
+<div class="m" style="margin-top:10px">A saved payment can't be edited. Mistakes are fixed with a reversal.</div>
+</section>
+<section class="g" style="background: rgba(251,239,240,0.75)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 class="t">Reversal waiting</h2><span class="pill er">Needs Mr Oke</span></div>
+<div style="font-size:14px;margin-top:8px;line-height:1.5"><strong>₦45,000 card payment taken twice</strong> for Chidera Nwosu on 11 December (PAY-26-08791). You asked for it to be reversed at 8:30 this morning.</div>
+<div class="m" style="margin-top:8px">The original payment stays on record. The reversal is added as its own line once a second person approves it, and the parent is refunded through the card provider.</div>
+</section>
+</div></div>
+<section class="g" style="background:rgba(167,199,231,0.32);display:flex;gap:12px;align-items:flex-start"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+<div style="font-size:14px">Online payments count only when the payment provider confirms them to the school's server with a signed message, never because a parent's browser says "paid". Transfers count once they're matched to the bank statement. Each payment gets one receipt number, and the same reference can't be used twice.</div></section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

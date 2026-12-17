@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Super Administrator dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0 0 4px;font:600 15px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px 'DM Sans',sans-serif}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.gi{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,0.55),rgba(255,255,255,0.16));border:1px solid rgba(255,255,255,0.75);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.9);color:#2F3E46;font-weight:600;font-size:14px}
+.btn{height:40px;padding:0 16px;border-radius:12px;font:600 14px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.pill{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.14);color:#23664A}
+.wait{background:rgba(168,102,27,0.14);color:#7F4C12}
+.off{background:rgba(47,62,70,0.08);color:#3F4D52}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(241,245,244,0.1);border:1px solid rgba(255,255,255,0.18)}
+.hp{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0}
+td,th{padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.bento{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:auto !important;grid-row:auto !important}}
+</style>
+</helmet>
+<div style="min-height: 1340px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<nav class="g" aria-label="Super Administrator menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #2F3E46; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">Super Administrator</div></div>
+</div>
+<a href="#" class="nv" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Overview</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>Users and accounts</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m10.8 12.2 9.2-9.2M17 6l3 3M15 8l2 2"></path></svg>Roles and permissions</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Security centre<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">2</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h6"></path></svg>Audit log</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg>Backups</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg>File server</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V2M15 7V2M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"></path></svg>Integrations</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"></path><path d="M4 21h16"></path></svg>Data migration</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>System settings</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between">
+<div>
+<div class="m">Monday 14 December 2026 · 9:30am</div>
+<h1 style="margin: 4px 0 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">System overview</h1>
+<div style="font-size: 14px; margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap">Mr Bassey <span class="pill ok">Signed in with two-step verification</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<label class="g" style="display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 46px; border-radius: 14px; width: 260px; max-width: 100%"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: #3F4D52"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg><input aria-label="Search users and audit log" placeholder="Search users, audit log…" style="border: 0; background: none; font: 15px 'DM Sans', sans-serif; color: #2F3E46; outline: none; flex: 1; min-width: 0"></label>
+<button aria-label="Notifications" class="g" style="width: 46px; height: 46px; padding: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #2F3E46; cursor: pointer; position: relative"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #B4474F"></span></button>
+<div style="width: 46px; height: 46px; border-radius: 14px; background: #2F3E46; color: #F1F5F4; display: flex; align-items: center; justify-content: center; font: 600 15px Inter, sans-serif">EB</div>
+</div>
+</div>
+
+<div class="bento">
+
+<section class="g" style="grid-column: span 2; grid-row: span 2; background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 16px 44px rgba(47,62,70,0.28); color: #F1F5F4; border-color: rgba(255,255,255,0.35); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start"><div><h2 class="t" style="color: #F1F5F4">System health</h2><div style="font-size: 13px">4 of 5 services working normally · online payments not set up yet</div></div><div style="text-align: right"><div style="font: 700 26px/1 Inter, sans-serif">99.96%</div><div style="font-size: 13px; margin-top: 4px">uptime, last 30 days</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="sv"><div><div style="font-weight: 600; font-size: 15px">Web portals</div><div style="font-size: 13px">Hosting · 6 portals</div></div><span class="hp" style="background: rgba(241,245,244,0.18)"><span style="width: 8px; height: 8px; border-radius: 50%; background: #9FD3BC"></span>Working</span></div>
+<div class="sv"><div><div style="font-weight: 600; font-size: 15px">Database</div><div style="font-size: 13px">Average response 38 ms</div></div><span class="hp" style="background: rgba(241,245,244,0.18)"><span style="width: 8px; height: 8px; border-radius: 50%; background: #9FD3BC"></span>Working</span></div>
+<div class="sv"><div><div style="font-weight: 600; font-size: 15px">Sign-in service</div><div style="font-size: 13px">846 sign-ins today</div></div><span class="hp" style="background: rgba(241,245,244,0.18)"><span style="width: 8px; height: 8px; border-radius: 50%; background: #9FD3BC"></span>Working</span></div>
+<div class="sv"><div><div style="font-weight: 600; font-size: 15px">School file server</div><div style="font-size: 13px">Last check 1 minute ago</div></div><span class="hp" style="background: rgba(241,245,244,0.18)"><span style="width: 8px; height: 8px; border-radius: 50%; background: #9FD3BC"></span>Working</span></div>
+<div class="sv"><div><div style="font-weight: 600; font-size: 15px">Online payments</div><div style="font-size: 13px">Paystack and Flutterwave · test payments must pass first</div></div><span class="hp" style="background: rgba(241,245,244,0.18)">Not set up</span></div>
+<div class="sv" style="background: rgba(232,174,183,0.22); border-color: rgba(232,174,183,0.5)"><div><div style="font-weight: 600; font-size: 15px">Email delivery</div><div style="font-size: 13px">14 emails queued for 25 minutes</div></div><span class="hp" style="background: #E8AEB7; color: #2F3E46"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>Delayed</span></div>
+</div>
+</section>
+
+<section class="g" style="background: rgba(232,174,183,0.3); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 class="t">Security alerts</h2><span class="pill" style="background: #8F3A41; color: #FFFFFF">2 open</span></div>
+<div style="padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.55)"><div style="font-size: 14px; font-weight: 600">6 failed sign-ins, 10 minutes</div><div class="m" style="color: #2F3E46">Finance account · locked for 30 min</div></div>
+<div style="padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.55)"><div style="font-size: 14px; font-weight: 600">Sign-in from a new device</div><div class="m" style="color: #2F3E46">School Admin · Lagos</div></div>
+<a href="#" class="btn" style="background: #4A7366; color: #FFFFFF; margin-top: auto">Open security centre</a>
+</section>
+
+<section class="g">
+<h2 class="t">Backups</h2>
+<div style="display: flex; flex-direction: column; margin-top: 6px">
+<div class="kv" style="border-bottom: 1px solid rgba(47,62,70,0.08)"><span>Database</span><span class="pill ok">2:00am</span></div>
+<div class="kv" style="border-bottom: 1px solid rgba(47,62,70,0.08)"><span>Files, off-site</span><span class="pill ok">3:15am</span></div>
+<div class="kv"><span>Restore test</span><span class="pill ok">Passed 30 Nov</span></div>
+</div>
+<div class="m" style="margin-top: 8px">Next restore test due 30 Dec</div>
+</section>
+
+<section class="g">
+<h2 class="t">Accounts</h2>
+<div style="font: 700 34px Inter, sans-serif; margin: 6px 0 10px">2,312</div>
+<div style="display: flex; flex-direction: column; font-size: 13px">
+<div class="kv" style="padding: 3px 0"><span>Students</span><span style="font-weight: 600">1,248</span></div>
+<div class="kv" style="padding: 3px 0"><span>Parents</span><span style="font-weight: 600">944</span></div>
+<div class="kv" style="padding: 3px 0"><span>Staff</span><span style="font-weight: 600">120</span></div>
+</div>
+</section>
+
+<section class="g">
+<h2 class="t">Two-step verification</h2>
+<div style="font: 700 34px Inter, sans-serif; margin: 6px 0 4px">18 / 19</div>
+<div class="m">privileged accounts protected</div>
+<div style="font-size: 13px; color: #7F4C12; font-weight: 600; margin-top: 12px">1 accountant hasn't set it up</div>
+<a href="#" style="display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600">Send reminder</a>
+</section>
+
+<section class="g" style="grid-column: span 2">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="t">Audit log: sensitive actions</h2><a href="#" style="font-size: 14px; font-weight: 600">Full audit log</a></div>
+<div style="overflow-x: auto; margin-top: 6px">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 440px">
+<thead><tr style="color: #3F4D52; font-size: 13px"><th style="font-weight: 500; width: 64px">Time</th><th style="font-weight: 500">Who</th><th style="font-weight: 500; padding-right: 0">Action</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid rgba(47,62,70,0.08)"><td>9:12</td><td><div style="font-weight: 600">Mrs Bello</div><div class="m">School Admin</div></td><td style="padding-right: 0">Approved JSS 2A Mathematics results</td></tr>
+<tr style="border-top: 1px solid rgba(47,62,70,0.08)"><td>8:47</td><td><div style="font-weight: 600">You</div><div class="m">Super Admin</div></td><td style="padding-right: 0">Gave Mr Musa the lesson notes permission</td></tr>
+<tr style="border-top: 1px solid rgba(47,62,70,0.08)"><td>8:30</td><td><div style="font-weight: 600">Mrs Ibe</div><div class="m">Accountant</div></td><td style="padding-right: 0">Requested reversal of ₦45,000</td></tr>
+<tr style="border-top: 1px solid rgba(47,62,70,0.08)"><td>7:58</td><td><div style="font-weight: 600">System</div><div class="m">Data import</div></td><td style="padding-right: 0">Student import dry run passed, 412 rows</td></tr>
+</tbody>
+</table>
+</div>
+<div class="m" style="margin-top: 8px">The audit log can't be edited or deleted by anyone.</div>
+</section>
+
+<section class="g">
+<h2 class="t">File storage</h2>
+<div style="display: flex; align-items: baseline; gap: 6px; margin: 6px 0 10px"><span style="font: 700 28px Inter, sans-serif">2.4 TB</span><span class="m">of 4 TB</span></div>
+<div style="height: 10px; border-radius: 999px; background: rgba(47,62,70,0.08)"><div style="width: 61%; height: 100%; border-radius: 999px; background: #4A7366"></div></div>
+<div style="display: flex; flex-direction: column; margin-top: 10px">
+<div class="kv" style="padding: 3px 0"><span>Photos</span><span style="font-weight: 600">0.9 TB</span></div>
+<div class="kv" style="padding: 3px 0"><span>Documents</span><span style="font-weight: 600">1.1 TB</span></div>
+<div class="kv" style="padding: 3px 0"><span>Assignments</span><span style="font-weight: 600">0.4 TB</span></div>
+</div>
+<div class="m" style="margin-top: 8px">Virus scan: no threats this week</div>
+</section>
+
+<section class="g">
+<h2 class="t">Integrations</h2>
+<div style="display: flex; flex-direction: column; margin-top: 6px">
+<div class="kv" style="border-bottom: 1px solid rgba(47,62,70,0.08)"><span>Paystack</span><span class="pill off">Not set up</span></div>
+<div class="kv" style="border-bottom: 1px solid rgba(47,62,70,0.08)"><span>Flutterwave</span><span class="pill off">Not set up</span></div>
+<div class="kv" style="border-bottom: 1px solid rgba(47,62,70,0.08)"><span>Email</span><span class="pill wait">Delayed</span></div>
+<div class="kv"><span>SMS</span><span class="pill off">Not set up</span></div>
+</div>
+<a href="#" style="display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600">Manage integrations</a>
+</section>
+
+<section class="g" style="grid-column: span 2; background: rgba(167,199,231,0.42)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h2 class="t">Data migration</h2><a href="#" style="font-size: 14px; font-weight: 600">All migrations</a></div>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 12px; flex-wrap: wrap">
+<div style="flex: 1; min-width: 200px"><div style="font-size: 15px; font-weight: 600">Student records from old Excel register</div><div class="m" style="color: #2F3E46">Batch IMP-2026-014 · 412 rows · 9 need review · waiting for Dr Okonkwo to approve</div></div>
+<span class="pill wait">Awaiting approval</span>
+</div>
+<div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; font-size: 13px">
+<span class="pill ok" style="font-size: 13px">395 ready</span><span class="pill wait" style="font-size: 13px">9 possible duplicates</span><span class="pill" style="font-size: 13px; background: rgba(180,71,79,0.14); color: #8F3A41">8 rejected</span>
+</div>
+<div class="m" style="margin-top: 12px; color: #2F3E46">Only the 2 Super Admins can run imports · one runs it, the other approves · rollback for 30 days</div>
+</section>
+
+<section class="g" style="grid-column: span 2">
+<h2 class="t">Quick actions</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px">
+<a href="#" class="gi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: #4A7366"><circle cx="10" cy="8" r="4"></circle><path d="M3 21v-1a7 7 0 0 1 10-6.3M18 15v6M15 18h6"></path></svg>Invite an administrator</a>
+<a href="#" class="gi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: #4A7366"><circle cx="8" cy="15" r="4"></circle><path d="m10.8 12.2 9.2-9.2M17 6l3 3M15 8l2 2"></path></svg>Edit roles</a>
+<a href="#" class="gi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: #4A7366"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Run a restore test</a>
+<a href="#" class="gi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: #4A7366"><path d="M12 3v12M7 10l5 5 5-5"></path><path d="M4 21h16"></path></svg>Export audit log</a>
+</div>
+</section>
+
+</div>
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

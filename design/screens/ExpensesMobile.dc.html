@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expenses, phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:22px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:16px;box-sizing:border-box}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{border-radius:22px;padding:18px;background:linear-gradient(155deg,rgba(74,115,102,0.92),rgba(47,62,70,0.9));backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 16px 44px rgba(47,62,70,0.28);color:#F1F5F4}
+.nb{position:absolute;left:14px;right:14px;bottom:16px;display:flex;justify-content:space-between;padding:8px 10px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,0.62),rgba(255,255,255,0.3));border:1px solid rgba(255,255,255,0.8);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 10px 32px rgba(47,62,70,0.16)}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#44545A;min-width:56px}
+.ni span{padding:5px;display:flex}
+.on{color:#3F6358;font-weight:600}.on span{padding:5px 14px;border-radius:999px;background:rgba(94,139,126,0.18)}
+.tile{display:flex;flex-direction:column;gap:4px;color:#2F3E46}
+.big{font:700 24px/1.1 Inter,sans-serif}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(47,62,70,0.08)}
+.pill{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.chp{flex:none;height:36px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;font:600 13px 'DM Sans',sans-serif;background:rgba(255,255,255,0.6);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.chp.sel{background:#4A7366;color:#FFFFFF;border-color:#4A7366}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 22px 18px 0; overflow: hidden; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 80% 0%, rgba(255,255,255,0.95), rgba(255,255,255,0) 50%), linear-gradient(180deg, #D7E5EA 0%, #E8EFED 50%, #D3E1D9 100%); display: flex; flex-direction: column; gap: 14px">
+<div><div class="m">Finance office</div><h1 style="margin: 2px 0 0; font: 700 24px/1.15 Inter, sans-serif">Expenses</h1></div>
+<button class="btn pri" style="height:64px;border-radius:18px;font-size:16px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Snap a receipt</button>
+<div class="m" style="margin-top:-6px">Take a photo, then add the amount and category.</div>
+<section class="hero">
+<div style="font-size: 13px; color: #DDE8E4">December so far</div>
+<div style="font: 700 26px Inter, sans-serif; margin-top: 2px">₦6.18m of ₦9.5m</div>
+<div style="height:7px;border-radius:4px;background:rgba(241,245,244,0.2);margin-top:10px"><div style="width:65%;height:100%;border-radius:4px;background:#9FD3BC"></div></div>
+</section>
+<section class="g" style="padding: 12px 18px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px"><span style="font: 600 14px Inter, sans-serif">Waiting for approval · 5</span><a href="#" style="font-size:13px;font-weight:600">See all</a></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><span><strong style="font-weight:600">Bus 5 brake repair</strong><span class="m" style="display:block;font-size:12px">Principal approves</span></span><span style="font-weight:600">₦186,000</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><span><strong style="font-weight:600">Exam answer booklets, 3,600</strong><span class="m" style="display:block;font-size:12px">Principal approves</span></span><span style="font-weight:600">₦432,000</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><span><strong style="font-weight:600">Generator service</strong><span class="m" style="display:block;font-size:12px">You can approve</span></span><span style="font-weight:600">₦68,000</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><span><strong style="font-weight:600">Projector lamp, JSS 2A</strong><span class="m" style="display:block;font-size:12px">You can approve</span></span><span style="font-weight:600">₦45,000</span></div>
+</section>
+<nav aria-label="Main" class="nb">
+<a href="#" class="ni"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg></span>Home</a>
+<a href="#" class="ni"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span>Payments</a>
+<a href="#" class="ni"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg></span>Invoices</a>
+<a href="#" class="ni"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v-4M12 15V8M17 15v-7"></path></svg></span>Reports</a>
+<a href="#" class="ni on" aria-current="page"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span>More</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

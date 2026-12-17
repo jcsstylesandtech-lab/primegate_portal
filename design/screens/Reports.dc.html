@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reports</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px "DM Sans",sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px "DM Sans",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px "DM Sans",sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:11px 12px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:rgba(47,62,70,0.1);margin-top:6px}
+.bar>div{height:100%;border-radius:4px}
+</style>
+
+<style>
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none;width:100%}
+textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.lb{display:block;font:600 13px 'DM Sans',sans-serif;color:#2F3E46;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:#FBEFF0;color:#8F3A41}.ne{background:rgba(47,62,70,0.07);color:#3F4D52}.inf{background:rgba(167,199,231,0.55);color:#1F3442}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:13px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1)}
+.seg span{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.seg span.on{background:#4A7366;color:#FFFFFF}
+tr.sel td{background:rgba(74,115,102,0.1)}
+tr.sel td:first-child{border-radius:12px 0 0 12px}tr.sel td:last-child{border-radius:0 12px 12px 0}
+td:first-child,th:first-child{padding-left:10px}
+</style>
+<style>
+.kc{display:block;padding:12px 13px;border-radius:15px;background:rgba(255,255,255,0.68);border:1px solid rgba(47,62,70,0.1);color:#2F3E46;box-shadow:0 4px 14px rgba(47,62,70,0.06)}
+.kc.sel{border:2px solid #4A7366;background:rgba(255,255,255,0.88)}
+.col{flex:1 1 0;min-width:190px;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:rgba(255,255,255,0.26);border:1px solid rgba(255,255,255,0.6)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 6px;font:600 14px Inter,sans-serif}
+.ct{min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:rgba(47,62,70,0.1);font:600 12px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center}
+</style><style>
+.rp{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;font-size:14px;color:#2F3E46}
+.rp.on{background:rgba(74,115,102,0.14);font-weight:600;box-shadow:inset 3px 0 0 #4A7366}
+.gh{font:600 12px 'DM Sans',sans-serif;color:#3F4D52;text-transform:uppercase;letter-spacing:0.04em;padding:12px 10px 4px}
+.lk{margin-left:auto;color:#3F4D52}
+</style>
+</helmet>
+<div style="min-height: 1240px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav class="g" aria-label="Admin menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">School Admin</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>Students</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Staff</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Classes and subjects</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6"></path></svg>Admissions<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">7</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Exams and results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Calendar and timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Announcements</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v-4M12 15V8M17 15v-7"></path></svg>Reports</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>Settings</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Reports</h1><div style="font-size: 14px; margin-top: 6px">Built from live school records. Choose a report, filter it, then export.</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="btn ghost">Schedule this report</button><button class="btn ghost">Export Excel</button><button class="btn pri">Export PDF</button></div>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start">
+<nav class="g" aria-label="Reports" style="flex: 1 1 220px; max-width: 250px; padding: 8px 10px 12px; display: flex; flex-direction: column"><div class="gh">Students</div><a href="#" class="rp">Enrolment by class</a><a href="#" class="rp on" aria-current="page">Student attendance</a><a href="#" class="rp">Admissions</a><a href="#" class="rp">Promotions and transfers</a><div class="gh">Academic</div><a href="#" class="rp">Exam results</a><a href="#" class="rp">Class performance</a><a href="#" class="rp">Subject performance</a><div class="gh">Staff</div><a href="#" class="rp">Staff attendance</a><a href="#" class="rp">Leave taken</a><div class="gh">Finance</div><a href="#" class="rp">Fees collected</a><a href="#" class="rp">Outstanding fees</a><a href="#" class="rp">Expenses<svg class="ic lk" viewBox="0 0 24 24" aria-label="Finance office only" style="width:14px;height:14px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></a><a href="#" class="rp">Payroll<svg class="ic lk" viewBox="0 0 24 24" aria-label="Finance office only" style="width:14px;height:14px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></a><div class="gh">Other</div><a href="#" class="rp">Library loans</a><a href="#" class="rp">Transport routes</a><a href="#" class="rp">Inventory</a>
+<div class="m" style="padding: 12px 10px 0; display: flex; gap: 6px; align-items: center"><svg class="ic" viewBox="0 0 24 24" aria-label="Finance office only" style="width:14px;height:14px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg> Finance office only</div></nav>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<section class="g" style="padding: 16px 18px">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<div><label class="lb" for="f1">Session</label><select id="f1" class="in"><option>2026/2027</option></select></div>
+<div><label class="lb" for="f2">Term</label><select id="f2" class="in"><option>First term</option></select></div>
+<div><label class="lb" for="f3">Section</label><select id="f3" class="in"><option>All sections</option><option>Nursery</option><option>Primary</option><option>Secondary</option></select></div>
+<div><label class="lb" for="f4">Class</label><select id="f4" class="in"><option>All classes</option></select></div>
+<div><label class="lb" for="f5">Dates</label><select id="f5" class="in"><option>Whole term so far</option><option>This week</option><option>Custom dates</option></select></div>
+</div>
+</section>
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 18px">
+<section class="g" style="background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35)">
+<div style="font-size: 14px; color: #DDE8E4">Student attendance, first term</div>
+<div style="display: flex; align-items: baseline; gap: 12px; margin-top: 4px"><span style="font: 700 42px Inter, sans-serif; line-height: 1">95.1%</span><span style="font-size: 14px; color: #E6EEF0">1,248 students · 58 school days</span></div>
+<div style="font-size: 14px; margin-top: 10px; color: #E6EEF0">Down 0.6 points on last term's 95.7%</div>
+</section>
+<section class="g"><div class="m">Nursery</div><div style="font: 700 28px Inter, sans-serif; margin-top: 4px">93.2%</div></section>
+<section class="g"><div class="m">Primary</div><div style="font: 700 28px Inter, sans-serif; margin-top: 4px">95.4%</div></section>
+<section class="g"><div class="m">Secondary</div><div style="font: 700 28px Inter, sans-serif; margin-top: 4px">95.8%</div></section>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px">
+<section class="g" aria-labelledby="tr-t"><div style="display: flex; justify-content: space-between; align-items: baseline"><h2 id="tr-t" class="t">Week by week</h2><span class="m">Whole school</span></div><div style="margin-top: 12px"><svg viewBox="0 0 500 190" role="img" aria-label="Weekly attendance stayed between 94 and 96 per cent over 12 weeks, dipping to 94.0 in week 12" style="width:100%;height:auto;display:block">
+<line x1="34" y1="30" x2="490" y2="30" stroke="rgba(47,62,70,0.08)"></line><line x1="34" y1="90" x2="490" y2="90" stroke="rgba(47,62,70,0.08)"></line><line x1="34" y1="150" x2="490" y2="150" stroke="rgba(47,62,70,0.08)"></line>
+<g font-family="DM Sans" font-size="11" fill="#3F4D52"><text x="0" y="34">96%</text><text x="0" y="94">94%</text><text x="0" y="154">92%</text></g>
+<polyline fill="none" stroke="#4A7366" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="40,42 80,33 120,54 160,66 200,48 240,60 280,72 320,51 360,45 400,63 440,69 480,90"></polyline>
+<circle cx="480" cy="90" r="5" fill="#FFFFFF" stroke="#4A7366" stroke-width="2.5"></circle>
+<text x="480" y="78" text-anchor="end" font-family="DM Sans" font-size="12" font-weight="700" fill="#2F3E46">94.0%</text>
+<g font-family="DM Sans" font-size="11" fill="#3F4D52" text-anchor="middle"><text x="40" y="176">Wk 1</text><text x="200" y="176">Wk 5</text><text x="360" y="176">Wk 9</text><text x="480" y="176">Wk 12</text></g>
+</svg></div></section>
+<section class="g" aria-labelledby="bc-t"><div style="display: flex; justify-content: space-between; align-items: baseline"><h2 id="bc-t" class="t">Highest and lowest classes</h2><a href="#" style="font-size: 14px; font-weight: 600">All 42</a></div><div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px"><div style="display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13px"><span>JSS 1A</span><span style="height:14px;border-radius:7px;background:rgba(47,62,70,0.08)"><span style="display:block;height:100%;width:80%;border-radius:7px;background:#4A7366"></span></span><strong style="text-align:right">96.1%</strong></div><div style="display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13px"><span>JSS 2A</span><span style="height:14px;border-radius:7px;background:rgba(47,62,70,0.08)"><span style="display:block;height:100%;width:79%;border-radius:7px;background:#4A7366"></span></span><strong style="text-align:right">95.8%</strong></div><div style="display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13px"><span>Primary 4B</span><span style="height:14px;border-radius:7px;background:rgba(47,62,70,0.08)"><span style="display:block;height:100%;width:75%;border-radius:7px;background:#4A7366"></span></span><strong style="text-align:right">94.9%</strong></div><div style="display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13px"><span>JSS 3A</span><span style="height:14px;border-radius:7px;background:rgba(47,62,70,0.08)"><span style="display:block;height:100%;width:72%;border-radius:7px;background:#4A7366"></span></span><strong style="text-align:right">94.4%</strong></div><div style="display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13px"><span>JSS 2B</span><span style="height:14px;border-radius:7px;background:rgba(47,62,70,0.08)"><span style="display:block;height:100%;width:65%;border-radius:7px;background:#4A7366"></span></span><strong style="text-align:right">93.0%</strong></div><div style="display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13px"><span>JSS 3C</span><span style="height:14px;border-radius:7px;background:rgba(47,62,70,0.08)"><span style="display:block;height:100%;width:49%;border-radius:7px;background:#B4474F"></span></span><strong style="text-align:right">89.7%</strong></div><div style="display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13px"><span>Nursery 1A</span><span style="height:14px;border-radius:7px;background:rgba(47,62,70,0.08)"><span style="display:block;height:100%;width:42%;border-radius:7px;background:#B4474F"></span></span><strong style="text-align:right">88.5%</strong></div></div>
+<div class="m" style="margin-top: 12px; display: flex; gap: 14px; flex-wrap: wrap"><span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #4A7366"></span> 93% and above</span><span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #C98A2E"></span> 90 to 93%</span><span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #B4474F"></span> below 90%</span></div></section>
+</div>
+<section class="g" aria-labelledby="sch-t">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 id="sch-t" class="t">Scheduled reports</h2><a href="#" style="font-size: 14px; font-weight: 600">Manage</a></div>
+<div style="margin-top: 8px">
+<div style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(47,62,70,0.08); font-size: 14px"><span style="flex: 1"><strong>Weekly attendance</strong><div class="m">Every Friday, 3:00 pm · PDF to the Principal and Mrs Bello</div></span><span class="pill ok">On</span></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(47,62,70,0.08); font-size: 14px"><span style="flex: 1"><strong>Admissions this month</strong><div class="m">1st of each month · Excel to the Principal</div></span><span class="pill ok">On</span></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(47,62,70,0.08); font-size: 14px"><span style="flex: 1"><strong>End-of-term results summary</strong><div class="m">When results are published · PDF to all Heads of Department</div></span><span class="pill ne">Waiting</span></div>
+</div>
+<div class="m" style="margin-top: 10px">Reports only include what the person receiving them is allowed to see. Every export is recorded.</div>
+</section>
+</div>
+</div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

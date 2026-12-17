@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timetable, phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:22px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:16px;box-sizing:border-box}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{border-radius:22px;padding:18px;background:linear-gradient(155deg,rgba(74,115,102,0.92),rgba(47,62,70,0.9));backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 16px 44px rgba(47,62,70,0.28);color:#F1F5F4}
+.nb{position:absolute;left:14px;right:14px;bottom:16px;display:flex;justify-content:space-between;padding:8px 10px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,0.62),rgba(255,255,255,0.3));border:1px solid rgba(255,255,255,0.8);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 10px 32px rgba(47,62,70,0.16)}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#44545A;min-width:56px}
+.ni span{padding:5px;display:flex}
+.on{color:#3F6358;font-weight:600}.on span{padding:5px 14px;border-radius:999px;background:rgba(94,139,126,0.18)}
+.st{display:flex;flex-direction:column;gap:2px;padding:12px;text-align:center}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(47,62,70,0.08)}
+.dy{flex:1;height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 13px 'DM Sans',sans-serif;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1);color:#2F3E46}
+.dy span{font-size:11px;font-weight:500;color:#3F4D52}
+.dy.sel{background:#4A7366;color:#FFFFFF;border-color:#4A7366}.dy.sel span{color:#E6EEF0}
+.tl{display:flex;gap:12px;align-items:stretch}
+.tl .t{width:44px;flex:none;font:600 12px 'DM Sans',sans-serif;color:#3F4D52;padding-top:12px}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 22px 18px 0; overflow: hidden; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 80% 0%, rgba(255,255,255,0.95), rgba(255,255,255,0) 50%), linear-gradient(180deg, #D7E5EA 0%, #E8EFED 50%, #D3E1D9 100%); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div><div class="m">JSS 2A · week 12</div><h1 style="margin: 2px 0 0; font: 700 24px/1.15 Inter, sans-serif">Timetable</h1></div>
+<div style="display: flex; padding: 3px; border-radius: 12px; background: rgba(255,255,255,0.55); border: 1px solid rgba(47,62,70,0.1); font: 600 12px 'DM Sans', sans-serif"><span style="padding: 7px 10px; border-radius: 9px; background: #4A7366; color: #FFFFFF">Classes</span><span style="padding: 7px 10px">Exams</span></div>
+</div>
+<div role="tablist" aria-label="Day" style="display: flex; gap: 6px">
+<button class="dy sel" role="tab" aria-selected="true">Mon<span>14</span></button><button class="dy" role="tab">Tue<span>15</span></button><button class="dy" role="tab">Wed<span>16</span></button><button class="dy" role="tab">Thu<span>17</span></button><button class="dy" role="tab">Fri<span>18</span></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="tl"><span class="t">8:00</span><div class="g" style="flex:1;padding:12px 14px;opacity:0.6;"><div style="display:flex;justify-content:space-between"><strong style="font-family:Inter,sans-serif;font-size:14px">Mathematics</strong><span class="m">Done</span></div><div class="m" style="margin-top:2px">Mr Adeyemi · Room B4</div></div></div>
+<div class="tl"><span class="t">9:20</span><div class="hero" style="flex:1;padding:12px 14px"><div style="display:flex;justify-content:space-between"><strong style="font-family:Inter,sans-serif">English Language</strong><span style="padding:2px 9px;border-radius:999px;background:#E8AEB7;color:#2F3E46;font-size:12px;font-weight:600">Now</span></div><div style="font-size:13px;margin-top:2px">Mrs Eze · Room B4</div></div></div>
+<div class="tl"><span class="t" style="padding-top:6px">10:40</span><div style="flex:1;height:30px;border-radius:11px;border:1px dashed rgba(47,62,70,0.2);font-size:12px;color:#3F4D52;display:flex;align-items:center;justify-content:center">Break</div></div>
+<div class="tl"><span class="t">11:10</span><div class="g" style="flex:1;padding:12px 14px;"><div style="display:flex;justify-content:space-between"><strong style="font-family:Inter,sans-serif;font-size:14px">Basic Science</strong></div><div class="m" style="margin-top:2px">Mr Musa · Science lab 1</div></div></div>
+<div class="tl"><span class="t">12:30</span><div class="g" style="flex:1;padding:12px 14px;"><div style="display:flex;justify-content:space-between"><strong style="font-family:Inter,sans-serif;font-size:14px">Social Studies</strong></div><div class="m" style="margin-top:2px">Ms Okon · Room B4</div></div></div>
+<div class="tl"><span class="t" style="padding-top:6px">1:30</span><div style="flex:1;height:30px;border-radius:11px;border:1px dashed rgba(47,62,70,0.2);font-size:12px;color:#3F4D52;display:flex;align-items:center;justify-content:center">Lunch</div></div>
+<div class="tl"><span class="t">2:00</span><div class="g" style="flex:1;padding:12px 14px;"><div style="display:flex;justify-content:space-between"><strong style="font-family:Inter,sans-serif;font-size:14px">Form period</strong></div><div class="m" style="margin-top:2px">Mr Adeyemi · Room B4</div></div></div>
+</div>
+<div style="font-size: 12px; color: #3F4D52">Sample data for illustration</div>
+<nav aria-label="Main" class="nb">
+<a href="#" class="ni"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg></span>Home</a>
+<a href="#" class="ni on" aria-current="page"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span>Timetable</a>
+<a href="#" class="ni"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg></span>Work</a>
+<a href="#" class="ni"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg></span>Results</a>
+<a href="#" class="ni"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span>More</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

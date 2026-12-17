@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px "DM Sans",sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px "DM Sans",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px "DM Sans",sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:11px 12px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:rgba(47,62,70,0.1);margin-top:6px}
+.bar>div{height:100%;border-radius:4px}
+.tg{position:relative;width:44px;height:26px;border-radius:999px;background:rgba(47,62,70,0.2);flex:none;display:inline-block}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.tg.on{background:#4A7366}.tg.on::after{left:21px}
+.tg.lk{opacity:.55}
+.fl{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px}
+.fl:first-of-type{border-top:0}
+.fv{height:40px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid rgba(47,62,70,0.14);background:rgba(255,255,255,0.7);display:flex;align-items:center;gap:8px;min-width:0}
+.lk2{font-size:12px;color:#3F4D52;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.sw{width:22px;height:22px;border-radius:7px;border:1px solid rgba(255,255,255,0.8);display:inline-block}
+.ne{background:rgba(47,62,70,0.07);color:#3F4D52}
+.er{background:rgba(232,174,183,0.5);color:#7A2E35}
+</style>
+
+<style>
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none;width:100%}
+textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.lb{display:block;font:600 13px 'DM Sans',sans-serif;color:#2F3E46;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:#FBEFF0;color:#8F3A41}.ne{background:rgba(47,62,70,0.07);color:#3F4D52}.inf{background:rgba(167,199,231,0.55);color:#1F3442}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:13px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1)}
+.seg span{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.seg span.on{background:#4A7366;color:#FFFFFF}
+tr.sel td{background:rgba(74,115,102,0.1)}
+tr.sel td:first-child{border-radius:12px 0 0 12px}tr.sel td:last-child{border-radius:0 12px 12px 0}
+td:first-child,th:first-child{padding-left:10px}
+</style>
+<style>
+.kc{display:block;padding:12px 13px;border-radius:15px;background:rgba(255,255,255,0.68);border:1px solid rgba(47,62,70,0.1);color:#2F3E46;box-shadow:0 4px 14px rgba(47,62,70,0.06)}
+.kc.sel{border:2px solid #4A7366;background:rgba(255,255,255,0.88)}
+.col{flex:1 1 0;min-width:190px;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:rgba(255,255,255,0.26);border:1px solid rgba(255,255,255,0.6)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 6px;font:600 14px Inter,sans-serif}
+.ct{min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:rgba(47,62,70,0.1);font:600 12px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center}
+</style><style>
+td{white-space:normal}
+.mx td,.mx th{text-align:center}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.yes{color:#23664A}.no{color:rgba(47,62,70,0.35)}
+.lockc{color:#8F3A41}
+code{font:12px ui-monospace,Menlo,monospace;background:rgba(47,62,70,0.06);padding:2px 6px;border-radius:6px}
+.dif{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.dif div{padding:10px 12px;border-radius:12px;font-size:13px}
+</style>
+</helmet>
+<div style="min-height: 2040px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav class="g" aria-label="Super Administrator menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #2F3E46; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">Super Administrator</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Overview</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>Users and accounts</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m10.8 12.2 9.2-9.2M17 6l3 3M15 8l2 2"></path></svg>Roles and permissions</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Security centre<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">2</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h6"></path></svg>Audit log</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg>Backups</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg>File server</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V2M15 7V2M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"></path></svg>Integrations</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"></path><path d="M4 21h16"></path></svg>Data migration</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>System settings</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">System settings</h1><div style="font-size: 14px; margin-top: 6px">Settings for the whole platform. Grading, fees and term dates are set by the School Admin.</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="btn ghost">Change history</button><button class="btn pri">Save changes</button></div>
+</div>
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 18px">
+<section class="g" style="background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35)"><div style="font-size: 14px; color: #DDE8E4">Live system</div><div style="font: 700 30px Inter, sans-serif; margin-top: 4px">All settings saved</div><div style="font-size: 14px; margin-top: 8px; color: #E6EEF0">Last approved change on 2 December. Nothing is unsaved on this page.</div></section>
+<section class="g" style="background: rgba(242,215,166,0.55)"><div class="m" style="color:#5E3A0D">Waiting for approval</div><div style="font: 700 26px Inter, sans-serif; margin-top: 6px">1</div><div class="m" style="margin-top: 4px;color:#2F3E46">Shorter sign-out time for School Admin</div></section>
+<section class="g"><div class="m">Maintenance mode</div><div style="font: 700 26px Inter, sans-serif; margin-top: 6px">Off</div><div class="m" style="margin-top: 4px">Everyone can sign in</div></section>
+</div>
+<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap"><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px"><section class="g"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px"><h2 class="t" style="font-size:18px">School identity</h2><span class="m">Shown on every portal, report card and receipt</span></div><div class="fl"><span><strong style="font-weight:600">School name</strong><span class="m" style="display:block;font-size:12px;margin-top:2px">Needs both Super Admins to change</span></span><span class="fv">Prime Gate School</span><span><span class="lk2"><svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Two to change</span></span></div><div class="fl"><span><strong style="font-weight:600">Short name</strong><span class="m" style="display:block;font-size:12px;margin-top:2px">Used on ID cards and receipt numbers</span></span><span class="fv">PGS</span><span></span></div><div class="fl"><span><strong style="font-weight:600">Logo</strong><span class="m" style="display:block;font-size:12px;margin-top:2px">PNG or SVG, square</span></span><span class="fv"><span style="width:26px;height:26px;border-radius:8px;background:#2F3E46;color:#F1F5F4;display:flex;align-items:center;justify-content:center;font:700 12px Inter,sans-serif">P</span>Current logo · uploaded 2 Sep</span><span><button class="btn ghost" style="height:38px">Replace</button></span></div><div class="fl"><span><strong style="font-weight:600">Colour theme</strong><span class="m" style="display:block;font-size:12px;margin-top:2px">Approved palette</span></span><span class="fv"><span style="display:flex;gap:4px"><span class="sw" style="background:#4A7366"></span><span class="sw" style="background:#2F3E46"></span><span class="sw" style="background:#A7C7E7"></span><span class="sw" style="background:#E8AEB7"></span><span class="sw" style="background:#F2D7A6"></span></span>Modern Institutional</span><span><span class="lk2"><svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Branding change needs approval</span></span></div><div class="fl"><span><strong style="font-weight:600">Light or dark</strong><span class="m" style="display:block;font-size:12px;margin-top:2px">Each person can change this for themselves</span></span><span class="fv">Follow the device setting</span><span></span></div><div class="fl"><span><strong style="font-weight:600">Web address</strong><span class="m" style="display:block;font-size:12px;margin-top:2px">Chosen with the school</span></span><span class="fv"><span class="m">Not chosen yet</span></span><span><span class="pill wa">To decide</span></span></div><div class="fl"><span><strong style="font-weight:600">Money, time and dates</strong></span><span class="fv">Naira (₦) · West Africa Time (Lagos) · 14 Dec 2026</span><span></span></div></section><section class="g"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px"><h2 class="t" style="font-size:18px">Sign-in and sessions</h2><span class="m">Per role</span></div><table><thead><tr><th>Who</th><th>Two-step sign-in</th><th>Signed out after</th><th>Status</th></tr></thead><tbody><tr><td><strong style="font-weight:600">Super Admin</strong></td><td><span class="pill ok">Required</span></td><td style="white-space:normal">15 min idle</td><td><span class="m">Can't be relaxed</span></td></tr><tr><td><strong style="font-weight:600">School Admin</strong></td><td><span class="pill ok">Required</span></td><td style="white-space:normal">30 min → <strong>20 min</strong></td><td><span class="pill wa">Waiting approval</span></td></tr><tr><td><strong style="font-weight:600">Accountant</strong></td><td><span class="pill ok">Required</span></td><td style="white-space:normal">20 min idle</td><td></td></tr><tr><td><strong style="font-weight:600">Teacher</strong></td><td><span class="pill ne">Optional</span></td><td style="white-space:normal">60 min idle</td><td></td></tr><tr><td><strong style="font-weight:600">Parent</strong></td><td><span class="pill ne">Optional</span></td><td style="white-space:normal">7 days on the phone app, 60 min on the web</td><td></td></tr><tr><td><strong style="font-weight:600">Student</strong></td><td><span class="pill ne">Not offered</span></td><td style="white-space:normal">60 min idle</td><td></td></tr></tbody></table><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px"><div class="fv" style="height:auto;padding:10px 12px;display:block"><span class="m" style="font-size:12px">Passwords</span><div style="font-weight:600;margin-top:2px">At least 10 characters</div></div><div class="fv" style="height:auto;padding:10px 12px;display:block"><span class="m" style="font-size:12px">Account locks after</span><div style="font-weight:600;margin-top:2px">6 failed sign-ins</div></div><div class="fv" style="height:auto;padding:10px 12px;display:block"><span class="m" style="font-size:12px">Unlocked by</span><div style="font-weight:600;margin-top:2px">A Super Admin, with a reset link</div></div></div></section><section class="g"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px"><h2 class="t" style="font-size:18px">File uploads</h2><span class="m">Applies to the school file server</span></div><div class="fl"><span><strong style="font-weight:600">Allowed files</strong></span><span class="fv">PDF, Word, JPG, PNG</span><span></span></div><div class="fl"><span><strong style="font-weight:600">Largest file</strong><span class="m" style="display:block;font-size:12px;margin-top:2px">Assignments and documents</span></span><span class="fv">25 MB</span><span></span></div><div class="fl"><span><strong style="font-weight:600">Largest photo</strong><span class="m" style="display:block;font-size:12px;margin-top:2px">Passport photos, doctor's notes</span></span><span class="fv">5 MB</span><span></span></div><div class="fl"><span><strong style="font-weight:600">Download links last</strong><span class="m" style="display:block;font-size:12px;margin-top:2px">Then a new link is needed</span></span><span class="fv">5 minutes</span><span></span></div><div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(47,62,70,0.08)"><span style="flex:1"><strong style="display:block;font-size:14px;font-weight:600">Check every upload for viruses</strong><span class="m">Files that fail are blocked and the Super Admins are told</span></span><span class="lk2" style="margin-right:8px"><svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Always on</span><span class="tg on lk" role="switch" aria-checked="true" aria-label="Check every upload for viruses" aria-disabled="true"></span></div></section><section class="g"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px"><h2 class="t" style="font-size:18px">Data and privacy</h2><span class="m">Placeholders until the school's policy is agreed</span></div><div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(47,62,70,0.08)"><span style="flex:1"><strong style="display:block;font-size:14px;font-weight:600">Keep the audit log for 7 years</strong><span class="m">Covers sign-ins, record changes and every payment</span></span><span class="lk2" style="margin-right:8px"><svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Always on</span><span class="tg on lk" role="switch" aria-checked="true" aria-label="Keep the audit log for 7 years" aria-disabled="true"></span></div><div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(47,62,70,0.08)"><span style="flex:1"><strong style="display:block;font-size:14px;font-weight:600">Archive former students instead of deleting them</strong><span class="m">Their results and receipts stay on record</span></span><span class="lk2" style="margin-right:8px"><svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Always on</span><span class="tg on lk" role="switch" aria-checked="true" aria-label="Archive former students instead of deleting them" aria-disabled="true"></span></div><div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(47,62,70,0.08)"><span style="flex:1"><strong style="display:block;font-size:14px;font-weight:600">Let parents download a copy of their data</strong><span class="m">From My profile in the parent portal</span></span><span class="tg on" role="switch" aria-checked="true" aria-label="Let parents download a copy of their data"></span></div><div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(47,62,70,0.08)"><span style="flex:1"><strong style="display:block;font-size:14px;font-weight:600">Hide medical details from everyone except the nurse and parents</strong><span class="m">School Admin can see that a note exists, not what it says</span></span><span class="tg on" role="switch" aria-checked="true" aria-label="Hide medical details from everyone except the nurse and parents"></span></div></section></div><aside style="flex:1 1 340px;max-width:400px;display:flex;flex-direction:column;gap:18px">
+<section class="g" style="background:rgba(242,215,166,0.5)"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="t">Waiting for approval</h2><span class="pill wa">1</span></div>
+<div style="font-size:15px;font-weight:600;margin-top:10px">School Admin sign-out time: 30 → 20 minutes</div>
+<div class="m" style="margin-top:4px;color:#2F3E46">Asked by Mr Bassey on 16 Dec, after the locked-account alert. Needs Dr Okonkwo, because you can't approve your own change.</div>
+<div style="display:flex;gap:10px;margin-top:14px"><button class="btn ghost" style="flex:1">Cancel request</button><button class="btn ghost" style="flex:1">Remind Dr Okonkwo</button></div></section>
+<section class="g"><h2 class="t">Where these settings apply</h2>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px"><span><strong style="display:block;font-size:14px;font-weight:600">Live system</strong><span class="m">Real school data</span></span><span class="pill ok">You're here</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid rgba(47,62,70,0.08)"><span><strong style="display:block;font-size:14px;font-weight:600">Test system</strong><span class="m">Separate database, sample data only</span></span><a href="#" style="font-size:14px;font-weight:600">Open</a></div>
+<div class="m" style="margin-top:6px">Real student data is never copied into the test system.</div></section>
+<section class="g"><div style="display:flex;align-items:center;gap:14px"><span style="flex:1"><h2 class="t">Maintenance mode</h2><span class="m">Off · everyone can sign in</span></span><span class="tg" role="switch" aria-checked="false" aria-label="Maintenance mode"></span></div>
+<div style="font-size:14px;line-height:1.45;margin-top:10px">When on, everyone sees "Prime Gate is being updated" and only Super Admins can sign in. Use it for updates outside school hours.</div></section>
+<section class="g"><h2 class="t">Recent changes</h2><div style="font-size:14px;line-height:1.45;margin-top:8px">
+<div style="padding:8px 0;border-top:1px solid rgba(47,62,70,0.08)"><strong style="font-weight:600">Mr Bassey</strong> asked to shorten the School Admin sign-out time<div class="m">16 Dec, 9:58am · waiting</div></div>
+<div style="padding:8px 0;border-top:1px solid rgba(47,62,70,0.08)"><strong style="font-weight:600">Dr Okonkwo</strong> made two-step sign-in required for accountants<div class="m">2 Dec, 3:15pm · approved by Mr Bassey</div></div>
+<div style="padding:8px 0;border-top:1px solid rgba(47,62,70,0.08)"><strong style="font-weight:600">Mr Bassey</strong> uploaded the school logo<div class="m">2 Sep, 11:20am</div></div>
+<a href="#" style="display:block;font-weight:600;padding-top:8px;border-top:1px solid rgba(47,62,70,0.08)">Full history in the audit log</a></div></section>
+<section class="g" style="padding:18px 20px;background:rgba(167,199,231,0.4)"><h2 class="t" style="margin-bottom:6px">Rules</h2>
+<div style="font-size:14px;line-height:1.5">Only Super Admins can open this page. Changes to sign-in, security or branding need the other Super Admin to approve. Some protections can't be switched off here: virus checks, the audit log, two-step sign-in for Super Admins, and the database's own access rules. Every change is logged.</div></section>
+</aside></div>
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

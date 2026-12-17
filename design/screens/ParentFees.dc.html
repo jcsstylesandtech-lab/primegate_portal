@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fees and payments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px "DM Sans",sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px "DM Sans",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px "DM Sans",sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:11px 12px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:rgba(47,62,70,0.1);margin-top:6px}
+.bar>div{height:100%;border-radius:4px}
+</style>
+
+<style>
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none;width:100%}
+textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.lb{display:block;font:600 13px 'DM Sans',sans-serif;color:#2F3E46;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:#FBEFF0;color:#8F3A41}.ne{background:rgba(47,62,70,0.07);color:#3F4D52}.inf{background:rgba(167,199,231,0.55);color:#1F3442}
+.tg{position:relative;width:44px;height:26px;border-radius:999px;background:rgba(47,62,70,0.2);flex:none;display:inline-block}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.tg.on{background:#4A7366}.tg.on::after{left:21px}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:13px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1)}
+.seg span{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.seg span.on{background:#4A7366;color:#FFFFFF}
+</style>
+</helmet>
+<div style="min-height: 1300px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav class="g" aria-label="Parent menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">Parent</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Home</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2 20a7 7 0 0 1 14 0M15 20a5 5 0 0 1 7-4.6"></path></svg>My children</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg>Fees and payments</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Messages</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8v18L3 13z"></path><path d="M7 12v6"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>Report cards</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg>My profile</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Fees and payments</h1><div style="font-size: 14px; margin-top: 6px">Mr Emeka Okafor · First term 2026/2027 · 2 children</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><label for="tm" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Term</label><select id="tm" class="in" style="width: auto"><option>First term, 2026/2027</option><option>Third term, 2025/2026</option></select></div>
+</div>
+
+<div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<section class="g" style="background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35); display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap">
+<div><div style="font-size: 14px; color: #DDE8E4">Left to pay this term</div><div style="font: 700 44px Inter, sans-serif; line-height: 1.1; margin-top: 4px">₦78,000</div><div style="font-size: 14px; margin-top: 6px; color: #E6EEEB">Adaeze ₦42,500 · Ebuka ₦35,500 · due by Friday 18 December</div></div>
+<div style="text-align: right"><div style="font-size: 13px; color: #DDE8E4">Paid this term</div><div style="font: 700 22px Inter, sans-serif">₦277,500 of ₦355,500</div><div style="height: 8px; width: 220px; border-radius: 4px; background: rgba(255,255,255,0.2); margin-top: 8px; margin-left: auto"><div style="width: 78%; height: 100%; border-radius: 4px; background: #FFFFFF"></div></div></div>
+</section>
+
+<div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start">
+<section class="g" style="flex: 1 1 320px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 14px; background: rgba(167,199,231,0.7); display: flex; align-items: center; justify-content: center; font: 700 15px Inter, sans-serif; flex: none">AO</span><div style="flex: 1"><strong style="font-family: Inter, sans-serif; font-size: 16px">Adaeze Okafor</strong><div class="m">JSS 2A · PGS/2024/0718</div></div><span class="pill wa">Part paid</span></div>
+<div style="margin-top: 14px"><div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>Tuition</span><span style="">₦145,000</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>Development levy</span><span style="">₦15,000</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>Exam fee</span><span style="">₦8,000</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>Books and materials</span><span style="">₦12,500</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>ICT</span><span style="">₦6,000</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;font-weight:700;border-top:1px solid rgba(47,62,70,0.12);margin-top:4px;padding-top:10px"><span>Term total</span><span style="">₦186,500</span></div></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>Paid so far</span><span style="color:#23664A">−₦144,000</span></div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.65)"><span style="font-size: 14px">Balance</span><strong style="font: 700 22px Inter, sans-serif">₦42,500</strong></div>
+<div style="margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(242,215,166,0.6); font-size: 13px; color: #5E3A0D; display: flex; gap: 8px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>Your ₦20,000 bank transfer on 12 December is being confirmed by the finance office. Once it is, the balance will be ₦22,500.</span></div>
+<div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap"><button class="btn ghost" style="height: 38px">Download invoice</button><button class="btn ghost" style="height: 38px">Fee statement</button></div>
+</section>
+<section class="g" style="flex: 1 1 320px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 14px; background: rgba(167,199,231,0.7); display: flex; align-items: center; justify-content: center; font: 700 15px Inter, sans-serif; flex: none">EO</span><div style="flex: 1"><strong style="font-family: Inter, sans-serif; font-size: 16px">Ebuka Okafor</strong><div class="m">Primary 5 · PGS/2025/0933</div></div><span class="pill wa">Part paid</span></div>
+<div style="margin-top: 14px"><div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>Tuition</span><span style="">₦120,000</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>Development levy</span><span style="">₦15,000</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>Exam fee</span><span style="">₦6,000</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>Books and materials</span><span style="">₦10,000</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>School bus, Route 3</span><span style="">₦24,000</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>Sibling discount, 5% of tuition</span><span style="color:#23664A">−₦6,000</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;font-weight:700;border-top:1px solid rgba(47,62,70,0.12);margin-top:4px;padding-top:10px"><span>Term total</span><span style="">₦169,000</span></div></div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>Paid so far</span><span style="color:#23664A">−₦133,500</span></div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.65)"><span style="font-size: 14px">Balance</span><strong style="font: 700 22px Inter, sans-serif">₦35,500</strong></div>
+
+<div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap"><button class="btn ghost" style="height: 38px">Download invoice</button><button class="btn ghost" style="height: 38px">Fee statement</button></div>
+</section>
+</div>
+
+<section class="g" aria-labelledby="ph-t">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><h2 id="ph-t" class="t">Payment history</h2><a href="#" style="font-size: 14px; font-weight: 600">Download all receipts</a></div>
+<div style="overflow-x: auto"><table>
+<thead><tr><th scope="col">Date</th><th scope="col">Child</th><th scope="col">How</th><th scope="col">Reference</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td>12 Dec</td><td>Adaeze</td><td>Bank transfer</td><td class="m">PGS/2024/0718</td><td><strong>₦20,000</strong></td><td><span class="pill wa">Being confirmed</span></td><td><span class="m">After confirming</span></td></tr>
+<tr><td>10 Nov</td><td>Adaeze</td><td>Online, card</td><td class="m">PST-8F21K9</td><td><strong>₦44,000</strong></td><td><span class="pill ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Paid</span></td><td><a href="#" style="font-weight:600">Receipt</a></td></tr>
+<tr><td>14 Oct</td><td>Ebuka</td><td>Online, bank transfer</td><td class="m">PST-7C04M2</td><td><strong>₦33,500</strong></td><td><span class="pill ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Paid</span></td><td><a href="#" style="font-weight:600">Receipt</a></td></tr>
+<tr><td>8 Sep</td><td>Ebuka</td><td>Online, card</td><td class="m">PST-5A93Q1</td><td><strong>₦100,000</strong></td><td><span class="pill ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Paid</span></td><td><a href="#" style="font-weight:600">Receipt</a></td></tr>
+<tr><td>8 Sep</td><td>Adaeze</td><td>Online, card</td><td class="m">PST-5A93Q0</td><td><strong>₦100,000</strong></td><td><span class="pill ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Paid</span></td><td><a href="#" style="font-weight:600">Receipt</a></td></tr>
+</tbody></table></div>
+</section>
+</div>
+
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<section class="g" aria-labelledby="pay-t">
+<h2 id="pay-t" class="t" style="font-size: 18px">Make a payment</h2>
+<div class="lb" style="margin-top: 16px">Pay for</div>
+<label style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(74,115,102,0.12); border: 2px solid #4A7366; font-size: 14px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #4A7366"><span style="flex: 1">Adaeze · JSS 2A</span><strong>₦42,500</strong></label>
+<label style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(74,115,102,0.12); border: 2px solid #4A7366; font-size: 14px; margin-top: 8px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #4A7366"><span style="flex: 1">Ebuka · Primary 5</span><strong>₦35,500</strong></label>
+<div class="lb" style="margin-top: 16px">Amount</div>
+<div class="seg" style="width: 100%; box-sizing: border-box"><span class="on" style="flex: 1; justify-content: center">Full balance</span><span style="flex: 1; justify-content: center">Part payment</span></div>
+<div class="m" style="margin-top: 6px">Part payments of ₦10,000 or more are accepted.</div>
+<div class="lb" style="margin-top: 16px">How to pay</div>
+<label style="display: flex; gap: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.75); border: 2px solid #4A7366; font-size: 14px; align-items: flex-start"><input type="radio" name="pm" checked style="width: 18px; height: 18px; accent-color: #4A7366; margin-top: 2px"><span><strong>Pay online</strong><span class="m" style="display: block">Card, bank transfer or USSD. Confirmed straight away.</span></span></label>
+<label style="display: flex; gap: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.5); border: 1px solid rgba(47,62,70,0.14); font-size: 14px; align-items: flex-start; margin-top: 8px"><input type="radio" name="pm" style="width: 18px; height: 18px; accent-color: #4A7366; margin-top: 2px"><span><strong>Transfer to the school's account</strong><span class="m" style="display: block">Use the admission number as the reference. The finance office confirms it within 1 working day.</span></span></label>
+<button class="btn pri" style="width: 100%; height: 50px; margin-top: 18px; font-size: 15px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Pay ₦78,000 securely</button>
+<div class="m" style="margin-top: 10px; line-height: 1.45">You'll go to our payment provider's secure page. Prime Gate never sees your card details. A payment shows as paid only once the bank confirms it, and your receipt is emailed to you.</div>
+</section>
+
+<section class="g" style="padding: 18px 20px">
+<h2 class="t" style="font-size: 15px">Question about a fee?</h2>
+<div style="font-size: 14px; margin-top: 6px; line-height: 1.45">Message the finance office about instalments, discounts or a payment you can't see.</div>
+<button class="btn ghost" style="margin-top: 10px; height: 40px">Message the finance office</button>
+</section>
+</aside>
+</div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

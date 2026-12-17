@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data migration</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px "DM Sans",sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px "DM Sans",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px "DM Sans",sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:11px 12px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:rgba(47,62,70,0.1);margin-top:6px}
+.bar>div{height:100%;border-radius:4px}
+</style>
+
+<style>
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none;width:100%}
+textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.lb{display:block;font:600 13px 'DM Sans',sans-serif;color:#2F3E46;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:#FBEFF0;color:#8F3A41}.ne{background:rgba(47,62,70,0.07);color:#3F4D52}.inf{background:rgba(167,199,231,0.55);color:#1F3442}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:13px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1)}
+.seg span{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.seg span.on{background:#4A7366;color:#FFFFFF}
+tr.sel td{background:rgba(74,115,102,0.1)}
+tr.sel td:first-child{border-radius:12px 0 0 12px}tr.sel td:last-child{border-radius:0 12px 12px 0}
+td:first-child,th:first-child{padding-left:10px}
+</style>
+<style>
+.kc{display:block;padding:12px 13px;border-radius:15px;background:rgba(255,255,255,0.68);border:1px solid rgba(47,62,70,0.1);color:#2F3E46;box-shadow:0 4px 14px rgba(47,62,70,0.06)}
+.kc.sel{border:2px solid #4A7366;background:rgba(255,255,255,0.88)}
+.col{flex:1 1 0;min-width:190px;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:rgba(255,255,255,0.26);border:1px solid rgba(255,255,255,0.6)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 6px;font:600 14px Inter,sans-serif}
+.ct{min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:rgba(47,62,70,0.1);font:600 12px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center}
+</style><style>
+.src{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:18px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.sic{width:42px;height:42px;border-radius:13px;background:rgba(74,115,102,0.15);color:#3F6358;display:flex;align-items:center;justify-content:center}
+.stp{display:flex;align-items:center;gap:8px;font-size:13px;color:#E6EEF0}
+.stp i{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 12px Inter,sans-serif;font-style:normal;background:rgba(255,255,255,0.2)}
+.stp.done i{background:#FFFFFF;color:#2F3E46}.stp.cur{color:#FFFFFF;font-weight:700}.stp.cur i{background:#E8AEB7;color:#2F3E46}
+.ar{color:#3F4D52}
+td{white-space:normal}
+</style>
+</helmet>
+<div style="min-height: 1700px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav class="g" aria-label="Super Administrator menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #2F3E46; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">Super Administrator</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Overview</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>Users and accounts</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m10.8 12.2 9.2-9.2M17 6l3 3M15 8l2 2"></path></svg>Roles and permissions</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Security centre<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">2</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h6"></path></svg>Audit log</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg>Backups</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg>File server</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V2M15 7V2M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"></path></svg>Integrations</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"></path><path d="M4 21h16"></path></svg>Data migration</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>System settings</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Data migration</h1><div style="font-size: 14px; margin-top: 6px">Bring records in from an old system. Only Super Admins can run imports, and a second Super Admin approves each one before it reaches the live records.</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="btn ghost">Download templates</button><button class="btn pri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New import</button></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px"><a href="#" class="src"><span class="sic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg></span><strong style="font-family:Inter,sans-serif">Upload a file</strong><span class="m">Excel, CSV, JSON, XML, ZIP. PDF with checking by hand.</span></a><a href="#" class="src"><span class="sic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg></span><strong style="font-family:Inter,sans-serif">Connect a database</strong><span class="m">PostgreSQL, MySQL or SQL Server. Read-only. Passwords stay on the server.</span></a><a href="#" class="src"><span class="sic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg></span><strong style="font-family:Inter,sans-serif">Another school system</strong><span class="m">Connect by API, or pick a ready-made adapter.</span></a><a href="#" class="src"><span class="sic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4 12a4 4 0 0 0 1 7.9z"></path></svg></span><strong style="font-family:Inter,sans-serif">Cloud storage or SFTP</strong><span class="m">Pick up export files from an approved folder.</span></a></div>
+
+<section class="g" style="background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+<div><div style="font-size: 14px; color: #DDE8E4">IMP-2026-014 · started today 9:30 by Mr Bassey</div><div style="font: 700 26px Inter, sans-serif; margin-top: 4px">Students from the old system</div><div style="font-size: 14px; color: #E6EEF0; margin-top: 4px">students-export.xlsx · 412 rows · test run finished, nothing written yet</div></div>
+<button class="btn" style="background: rgba(255,255,255,0.16); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.4)">Cancel import</button>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 18px; flex-wrap: wrap"><span class="stp done"><i>✓</i>Upload</span><span style="flex:1;height:1px;background:rgba(255,255,255,0.3);min-width:10px"></span><span class="stp done"><i>✓</i>Match columns</span><span style="flex:1;height:1px;background:rgba(255,255,255,0.3);min-width:10px"></span><span class="stp done"><i>✓</i>Check</span><span style="flex:1;height:1px;background:rgba(255,255,255,0.3);min-width:10px"></span><span class="stp cur"><i>4</i>Review</span><span style="flex:1;height:1px;background:rgba(255,255,255,0.3);min-width:10px"></span><span class="stp "><i>5</i>Approve</span><span style="flex:1;height:1px;background:rgba(255,255,255,0.3);min-width:10px"></span><span class="stp "><i>6</i>Import</span><span style="flex:1;height:1px;background:rgba(255,255,255,0.3);min-width:10px"></span><span class="stp "><i>7</i>Report</span></div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px">
+<section class="g"><div class="m">Ready to import</div><div style="font: 700 30px Inter, sans-serif; margin-top: 4px; color: #23664A">395</div><div class="m" style="margin-top: 4px">371 new · 24 updates</div></section>
+<section class="g"><div class="m">Need your decision</div><div style="font: 700 30px Inter, sans-serif; margin-top: 4px; color: #7F4C12">9</div><div class="m" style="margin-top: 4px">Possible duplicates</div></section>
+<section class="g"><div class="m">Rejected</div><div style="font: 700 30px Inter, sans-serif; margin-top: 4px; color: #8F3A41">8</div><div class="m" style="margin-top: 4px">Fix them or leave them out</div></section>
+<section class="g"><div class="m">Guardians linked</div><div style="font: 700 30px Inter, sans-serif; margin-top: 4px">298</div><div class="m" style="margin-top: 4px">Need verifying before portal access</div></section>
+</div>
+
+<div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start">
+<section class="g" aria-labelledby="mp-t" style="flex: 1 1 360px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap"><h2 id="mp-t" class="t">Matched columns</h2><span class="m">Saved as "Old system export"</span></div>
+<table style="margin-top: 10px"><tbody><tr><td><code style="font:13px ui-monospace,Menlo,monospace;background:rgba(47,62,70,0.06);padding:3px 7px;border-radius:7px">Student_Name</code></td><td class="ar">→</td><td><strong>Full name</strong></td><td style="width:24px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#23664A"><path d="M20 6 9 17l-5-5"></path></svg></td></tr><tr><td><code style="font:13px ui-monospace,Menlo,monospace;background:rgba(47,62,70,0.06);padding:3px 7px;border-radius:7px">Admission_No</code></td><td class="ar">→</td><td><strong>Admission number</strong><div class="m">Original numbers are kept</div></td><td style="width:24px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#23664A"><path d="M20 6 9 17l-5-5"></path></svg></td></tr><tr><td><code style="font:13px ui-monospace,Menlo,monospace;background:rgba(47,62,70,0.06);padding:3px 7px;border-radius:7px">DOB</code></td><td class="ar">→</td><td><strong>Date of birth</strong><div class="m">Read as day/month/year</div></td><td style="width:24px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#23664A"><path d="M20 6 9 17l-5-5"></path></svg></td></tr><tr><td><code style="font:13px ui-monospace,Menlo,monospace;background:rgba(47,62,70,0.06);padding:3px 7px;border-radius:7px">Parent_Name</code></td><td class="ar">→</td><td><strong>Guardian name</strong></td><td style="width:24px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#23664A"><path d="M20 6 9 17l-5-5"></path></svg></td></tr><tr><td><code style="font:13px ui-monospace,Menlo,monospace;background:rgba(47,62,70,0.06);padding:3px 7px;border-radius:7px">Parent_Phone</code></td><td class="ar">→</td><td><strong>Guardian phone</strong><div class="m">Changed to 0803 format</div></td><td style="width:24px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#23664A"><path d="M20 6 9 17l-5-5"></path></svg></td></tr><tr><td><code style="font:13px ui-monospace,Menlo,monospace;background:rgba(47,62,70,0.06);padding:3px 7px;border-radius:7px">Class_Name</code></td><td class="ar">→</td><td><strong>Class</strong><div class="m">3 values need matching: JS2 → JSS 2, …</div></td><td style="width:24px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#7F4C12"><path d="M12 3 2 21h20z"></path><path d="M12 10v4M12 17h.01"></path></svg></td></tr><tr><td><code style="font:13px ui-monospace,Menlo,monospace;background:rgba(47,62,70,0.06);padding:3px 7px;border-radius:7px">Religion</code></td><td class="ar">→</td><td><strong>Not imported</strong><div class="m">Not needed, so left out</div></td><td style="width:24px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#3F4D52"><circle cx="12" cy="12" r="9"></circle><path d="M5 19 19 5"></path></svg></td></tr></tbody></table>
+<a href="#" style="display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600">Change matching</a>
+</section>
+<section class="g" aria-labelledby="rv-t" style="flex: 999 1 520px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap"><h2 id="rv-t" class="t">Rows to check · 4 of 17 shown</h2><a href="#" style="font-size: 14px; font-weight: 600">Download rejection report</a></div>
+<div style="overflow-x: auto"><table style="margin-top: 10px"><tbody><tr><td class="m">Row 57</td><td><strong>Ebuka Okafor, Primary 5</strong><div class="m">PGS/2025/0933 is already on Prime Gate</div></td><td><span class="pill wa">Possible duplicate</span></td><td><select class="in" style="height:38px;width:190px" aria-label="Decision"><option>Update existing record</option><option>Skip</option><option>Create new</option></select></td></tr><tr><td class="m">Row 118</td><td><strong>Grace Ibekwe, JSS 2</strong><div class="m">No admission number. Name and birthday match an existing student</div></td><td><span class="pill inf">Same name and birthday</span></td><td><select class="in" style="height:38px;width:190px" aria-label="Decision"><option>Review by hand</option><option>Update existing record</option><option>Create new</option><option>Skip</option></select></td></tr><tr><td class="m">Row 203</td><td><strong>Daniel Adewale</strong><div class="m">Date of birth is 31/02/2015, which isn't a real date</div></td><td><span class="pill er">Rejected</span></td><td><a href="#" style="font-weight:600;font-size:14px">Fix row</a></td></tr><tr><td class="m">Row 288</td><td><strong>Hassan Bello</strong><div class="m">No class given</div></td><td><span class="pill er">Rejected</span></td><td><a href="#" style="font-weight:600;font-size:14px">Fix row</a></td></tr></tbody></table></div>
+<div class="m" style="margin-top: 10px; line-height: 1.5">Records are never merged just because names match. You decide each possible duplicate.</div>
+<div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; flex-wrap: wrap"><button class="btn ghost">Run the test again</button><button class="btn" disabled style="background: rgba(47,62,70,0.12); color: #4E5E63; border: 0; cursor: not-allowed">Send to Dr Okonkwo to approve · decide 9 rows first</button></div>
+</section>
+</div>
+
+<section class="g" aria-labelledby="pv-t">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 id="pv-t" class="t">Previous imports</h2><a href="#" style="font-size: 14px; font-weight: 600">All imports</a></div>
+<div style="overflow-x: auto"><table style="margin-top: 10px">
+<thead><tr><th scope="col">Batch</th><th scope="col">What</th><th scope="col">Rows</th><th scope="col">Result</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
+<tbody><tr><td class="m">IMP-2026-013</td><td><strong>Staff records</strong><div class="m">CSV · 3 Dec · Mr Bassey</div></td><td>120</td><td>118 created · 2 skipped</td><td><span class="pill ok">Imported</span></td><td class="m"><a href="#" style="font-weight:600">Report</a> · rollback until 3 Jan</td></tr><tr><td class="m">IMP-2026-011</td><td><strong>Past results, 2024/2025</strong><div class="m">Old system database · 28 Nov</div></td><td>9,840</td><td>9,812 created · 28 rejected</td><td><span class="pill ok">Imported</span></td><td class="m"><a href="#" style="font-weight:600">Report</a></td></tr><tr><td class="m">IMP-2026-010</td><td><strong>Fee balances</strong><div class="m">Excel · 21 Nov</div></td><td>1,180</td><td>—</td><td><span class="pill ne">Rolled back</span></td><td class="m">Wrong term. Rolled back by Dr Okonkwo</td></tr></tbody></table></div>
+<div class="m" style="margin-top: 12px; line-height: 1.5">A rollback only removes records from that batch that nobody has changed since. Database passwords are kept on the server and never shown in the browser.</div>
+</section>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

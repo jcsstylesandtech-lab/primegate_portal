@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check questions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px "DM Sans",sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px "DM Sans",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px "DM Sans",sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:11px 12px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:rgba(47,62,70,0.1);margin-top:6px}
+.bar>div{height:100%;border-radius:4px}
+</style>
+
+<style>
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none;width:100%}
+textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.lb{display:block;font:600 13px 'DM Sans',sans-serif;color:#2F3E46;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:#FBEFF0;color:#8F3A41}.ne{background:rgba(47,62,70,0.07);color:#3F4D52}.inf{background:rgba(167,199,231,0.55);color:#1F3442}
+.tg{position:relative;width:44px;height:26px;border-radius:999px;background:rgba(47,62,70,0.2);flex:none;display:inline-block}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.tg.on{background:#4A7366}.tg.on::after{left:21px}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:13px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1)}
+.seg span{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.seg span.on{background:#4A7366;color:#FFFFFF}
+</style>
+</helmet>
+<div style="min-height: 1400px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav class="g" aria-label="Teacher menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">Teacher</div></div>
+</div>
+<a href="#" class="nv" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>My classes</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">1</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h4"></path></svg>Assignments</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Lesson notes</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Scores and results</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path></svg>Practice exams</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Messages</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg>My profile</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><div class="m"><a href="#">Practice exams</a> / Uploads</div><h1 style="margin: 6px 0 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Check questions</h1><div style="font-size: 14px; margin-top: 6px">fractions-test.docx · Mathematics · JSS 1 · uploaded Sunday 13 December</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="btn ghost">Discard upload</button>
+<button class="btn ghost">Save and finish later</button>
+<button class="btn" disabled style="background: rgba(47,62,70,0.12); color: #4E5E63; border: 0; cursor: not-allowed">Send 14 for review</button>
+</div>
+</div>
+
+<section class="g" style="padding: 16px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<div style="flex: 1 1 280px"><div style="display: flex; justify-content: space-between; font-size: 14px"><strong>7 of 14 checked</strong><span class="m">2 need fixing · 1 possible repeat · 4 not checked</span></div><div style="height: 8px; border-radius: 4px; background: rgba(47,62,70,0.1); margin-top: 8px"><div style="width: 50%; height: 100%; border-radius: 4px; background: #4A7366"></div></div></div>
+<div class="seg" role="tablist" aria-label="Filter"><span class="on">All 14</span><span>Needs fixing 2</span><span>Not checked 4</span></div>
+</section>
+
+<div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start">
+
+<nav class="g" aria-label="Questions found" style="flex: 1 1 250px; max-width: 300px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;border: 1px solid transparent;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q1</strong><span class="pill ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Checked</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Write 0.75 as a fraction in its lowest terms</div></a>
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;border: 1px solid transparent;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q2</strong><span class="pill ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Checked</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Which fraction is the largest?</div></a>
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;border: 1px solid transparent;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q3</strong><span class="pill ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Checked</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Simplify 12/18</div></a>
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;border: 1px solid transparent;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q4</strong><span class="pill ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Checked</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ada ate 2/5 of a cake. What fraction is left?</div></a>
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;border: 1px solid transparent;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q5</strong><span class="pill ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Checked</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Convert 2 1/3 to an improper fraction</div></a>
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;background: rgba(74,115,102,0.12); border: 2px solid #4A7366;" aria-current="true"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q6</strong><span class="pill er"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M12 3 2 21h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Needs fixing</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Work out 3 4 + 1 2</div></a>
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;border: 1px solid transparent;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q7</strong><span class="pill ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Checked</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Which of these is equal to 4/8?</div></a>
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;border: 1px solid transparent;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q8</strong><span class="pill ne">Not checked</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Arrange 1/2, 2/3, 3/5 from smallest</div></a>
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;border: 1px solid transparent;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q9</strong><span class="pill inf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>Possible repeat</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Write 0.75 as a fraction</div></a>
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;border: 1px solid transparent;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q10</strong><span class="pill ne">Not checked</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Find 1/4 of 36</div></a>
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;border: 1px solid transparent;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q11</strong><span class="pill er"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M12 3 2 21h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Needs fixing</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Multiply 2/3 by 3/4</div></a>
+<a href="#" style="display:block;padding:10px 12px;border-radius:14px;color:#2F3E46;border: 1px solid transparent;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Q12</strong><span class="pill ne">Not checked</span></div><div class="m" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Divide 5/6 by 1/3</div></a>
+<div class="m" style="padding: 8px 12px">+ 2 more</div>
+</nav>
+
+<section class="g" aria-labelledby="q-t" style="flex: 999 1 520px; padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><h2 id="q-t" class="t" style="font-size: 18px">Question 6 of 14</h2><span class="pill er"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M12 3 2 21h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>We couldn't read the fractions</span></div>
+
+<div style="margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,0.45); border: 1px dashed rgba(47,62,70,0.25)">
+<div class="m" style="font-weight: 600; margin-bottom: 6px">From your file, page 2</div>
+<div style="font: 16px/1.5 'Times New Roman', serif; color: #2F3E46">6. Work out &nbsp;3 4 + 1 2 &nbsp;&nbsp;&nbsp;(a) 4/6 &nbsp;(b) 1¼ &nbsp;(c) 2/3 &nbsp;(d) 1½</div>
+<div style="font-size: 13px; color: #8F3A41; margin-top: 8px; display: flex; gap: 6px; align-items: center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M12 3 2 21h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>The fractions were stacked in Word and came out as plain numbers. Retype them below.</div>
+</div>
+
+<div style="margin-top: 18px">
+<label class="lb" for="qtext">Question, as students will see it</label>
+<div style="display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap">
+<button class="btn ghost" style="height: 34px; padding: 0 12px; font-family: 'Times New Roman', serif; font-size: 15px">a/b Fraction</button>
+<button class="btn ghost" style="height: 34px; padding: 0 12px">x² Power</button>
+<button class="btn ghost" style="height: 34px; padding: 0 12px">√ Root</button>
+<button class="btn ghost" style="height: 34px; padding: 0 12px">Add image</button>
+</div>
+<div id="qtext" style="padding: 14px 16px; border-radius: 13px; border: 2px solid #4A7366; background: rgba(255,255,255,0.85); font-size: 18px; display: flex; align-items: center; gap: 8px; box-shadow: 0 0 0 4px rgba(74,115,102,0.15)">Work out
+<span style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; font-weight: 600"><span>3</span><span style="border-top: 2px solid #2F3E46; padding: 0 3px">4</span></span> +
+<span style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; font-weight: 600"><span>1</span><span style="border-top: 2px solid #2F3E46; padding: 0 3px">2</span></span></div>
+</div>
+
+<div style="margin-top: 18px">
+<div class="lb">Answers <span class="m" style="font-weight: 400">· tick the correct one</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display:flex;align-items:center;gap:12px;min-height:50px;padding:0 12px;border-radius:14px;background: rgba(255,255,255,0.7); border: 1px solid rgba(47,62,70,0.14);">
+<span style="width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif;flex:none;background:rgba(47,62,70,0.07)">A</span>
+<input class="in" style="height:38px;background:transparent;border:0;padding:0;font-size:16px" aria-label="Option A" value="4/6">
+<a href="#" style="font-size:13px;font-weight:600;flex:none">Mark correct</a></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:50px;padding:0 12px;border-radius:14px;background: rgba(46,125,91,0.12); border: 2px solid #2E7D5B;">
+<span style="width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif;flex:none;background:#2E7D5B;color:#FFFFFF">B</span>
+<input class="in" style="height:38px;background:transparent;border:0;padding:0;font-size:16px" aria-label="Option B" value="1¼">
+<span class="pill ok" style="flex:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Correct answer</span></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:50px;padding:0 12px;border-radius:14px;background: rgba(255,255,255,0.7); border: 1px solid rgba(47,62,70,0.14);">
+<span style="width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif;flex:none;background:rgba(47,62,70,0.07)">C</span>
+<input class="in" style="height:38px;background:transparent;border:0;padding:0;font-size:16px" aria-label="Option C" value="2/3">
+<a href="#" style="font-size:13px;font-weight:600;flex:none">Mark correct</a></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:50px;padding:0 12px;border-radius:14px;background: rgba(255,255,255,0.7); border: 1px solid rgba(47,62,70,0.14);">
+<span style="width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif;flex:none;background:rgba(47,62,70,0.07)">D</span>
+<input class="in" style="height:38px;background:transparent;border:0;padding:0;font-size:16px" aria-label="Option D" value="1½">
+<a href="#" style="font-size:13px;font-weight:600;flex:none">Mark correct</a></div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 18px">
+<div><label class="lb" for="tp">Topic</label><select id="tp" class="in"><option>Fractions: adding and subtracting</option></select></div>
+<div><label class="lb" for="df">Difficulty</label><select id="df" class="in"><option>Medium</option><option>Easy</option><option>Hard</option></select></div>
+<div><label class="lb" for="mk">Marks</label><input id="mk" class="in" value="1"></div>
+</div>
+
+<div style="margin-top: 14px">
+<label class="lb" for="ex">Explanation <span class="m" style="font-weight: 400">· students see this after they submit</span></label>
+<textarea id="ex" class="in" rows="2">Use a common denominator of 4: 3/4 + 2/4 = 5/4, which is 1¼.</textarea>
+</div>
+
+<div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; flex-wrap: wrap">
+<button class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Q5</button>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="btn ghost">Delete question</button><button class="btn pri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M20 6 9 17l-5-5"></path></svg>Mark as checked and go to Q7</button></div>
+</div>
+</section>
+
+<aside style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<section class="g">
+<h2 class="t">Preview for students</h2>
+<div style="margin-top: 12px; padding: 16px; border-radius: 16px; background: rgba(255,255,255,0.7); font-size: 15px">
+<div class="m" style="margin-bottom: 8px">Question 6</div>
+<div style="display: flex; align-items: center; gap: 6px">Work out <span style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1"><span>3</span><span style="border-top: 1.5px solid #2F3E46; padding: 0 2px">4</span></span> + <span style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1"><span>1</span><span style="border-top: 1.5px solid #2F3E46; padding: 0 2px">2</span></span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; font-size: 14px"><span>A &nbsp;4/6</span><span>B &nbsp;1¼</span><span>C &nbsp;2/3</span><span>D &nbsp;1½</span></div>
+</div>
+<div class="m" style="margin-top: 8px">The correct answer isn't shown to students until they submit.</div>
+</section>
+
+<section class="g">
+<h2 class="t">Other problems in this file</h2>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px; font-size: 14px; line-height: 1.45">
+<div><span class="pill er"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M12 3 2 21h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Q11</span><div style="margin-top: 6px">No correct answer was marked in the file. Choose one before it can be sent.</div></div>
+<div><span class="pill inf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>Q9</span><div style="margin-top: 6px">Looks the same as Q1, and as a question already in your bank. <a href="#" style="font-weight: 600">Compare</a></div></div>
+</div>
+</section>
+
+<section class="g" style="padding: 16px 20px; background: rgba(167,199,231,0.4)">
+<div style="font-size: 14px; line-height: 1.5">When all 14 are checked, they go to the <strong>Head of Maths</strong> for review. Students only see them once they're approved.</div>
+</section>
+</aside>
+</div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

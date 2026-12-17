@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Absence note on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:16px;box-sizing:border-box}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip{height:40px;padding:0 13px;border-radius:12px;border:1px solid rgba(47,62,70,0.14);background:rgba(255,255,255,0.6);font:600 13px 'DM Sans',sans-serif;color:#2F3E46;flex:none}
+.chip.on{border:2px solid #4A7366;background:rgba(74,115,102,0.14)}
+.in{height:44px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:14px 'DM Sans',sans-serif;color:#2F3E46;width:100%}
+.lb{display:block;font:600 12px 'DM Sans',sans-serif;margin-bottom:5px}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 22px 18px 0; overflow: hidden; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 80% 0%, rgba(255,255,255,0.95), rgba(255,255,255,0) 50%), linear-gradient(180deg, #D7E5EA 0%, #E8EFED 50%, #D3E1D9 100%); display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="#" aria-label="Back" class="g" style="width: 44px; height: 44px; padding: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #2F3E46; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+<div><div class="m">Ebuka · Primary 5A</div><h1 style="margin: 1px 0 0; font: 700 22px/1.15 Inter, sans-serif">Absence note</h1></div>
+</div>
+
+<section class="g" style="padding: 12px 14px; display: flex; gap: 10px; align-items: center; background: rgba(232,174,183,0.32)">
+<span style="color: #8F3A41"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg></span><div style="flex: 1; font-size: 13px; line-height: 1.35"><strong>Thu 10 Dec</strong> has no note yet</div><a href="#" style="font-size: 13px; font-weight: 600">Explain</a>
+</section>
+
+<section class="g" style="display: flex; flex-direction: column; gap: 12px">
+<div><span class="lb">What kind of note?</span>
+<div role="radiogroup" aria-label="Kind of note" style="display: flex; gap: 6px; flex-wrap: wrap">
+<button role="radio" aria-checked="true" class="chip on">Unwell</button><button role="radio" aria-checked="false" class="chip">Appointment</button><button role="radio" aria-checked="false" class="chip">Family</button><button role="radio" aria-checked="false" class="chip">Planned leave</button>
+</div></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<div><label class="lb" for="a">From</label><input id="a" class="in" value="Tue 15 Dec"></div>
+<div><label class="lb" for="b">To</label><input id="b" class="in" value="Wed 16 Dec"></div>
+</div>
+<div><label class="lb" for="c">Message for Mrs Nwosu</label>
+<textarea id="c" rows="3" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(47,62,70,0.16); background: rgba(255,255,255,0.78); font: 14px/1.4 'DM Sans', sans-serif; color: #2F3E46; resize: none">Ebuka has a fever and the doctor asked him to rest until Thursday.</textarea></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<span style="font-size: 13px; display: flex; align-items: center; gap: 8px"><svg class="ic" style="width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>Doctor's note <span class="m">· optional</span></span><a href="#" style="font-size: 13px; font-weight: 600">Add photo</a>
+</div>
+<div style="font-size: 12px; line-height: 1.4; padding: 10px 12px; border-radius: 12px; background: rgba(167,199,231,0.35)">Mrs Nwosu sees "Unwell, 2 days". Medical details are only seen by the school nurse.</div>
+<button style="height: 48px; border-radius: 14px; border: 0; background: #4A7366; color: #FFFFFF; font: 600 15px 'DM Sans', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"></path><path d="M22 2 11 13"></path></svg>Send note</button>
+</section>
+
+<nav aria-label="Main" style="position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; justify-content: space-between; padding: 8px 14px; border-radius: 22px; background: linear-gradient(135deg, rgba(255,255,255,0.62), rgba(255,255,255,0.3)); border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(28px) saturate(170%); -webkit-backdrop-filter: blur(28px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 10px 32px rgba(47,62,70,0.16)">
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: #44545A; min-width: 56px"><span style="padding: 5px; display: flex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg></span>Home</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: #44545A; min-width: 56px"><span style="padding: 5px; display: flex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg></span>Results</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: #44545A; min-width: 56px"><span style="padding: 5px; display: flex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"></rect><path d="M16 13h2M2 10h20"></path></svg></span>Fees</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: #44545A; min-width: 56px"><span style="padding: 5px; display: flex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>Messages</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

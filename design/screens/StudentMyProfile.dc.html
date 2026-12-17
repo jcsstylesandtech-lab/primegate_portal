@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0 0 4px;font:600 15px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px 'DM Sans',sans-serif}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(47,62,70,0.08);flex-wrap:wrap}
+.btn{height:40px;padding:0 16px;border-radius:12px;font:600 14px 'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pill{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.tt{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:16px}
+.sc{display:grid;grid-template-columns:118px minmax(0,1fr) 48px;gap:12px;align-items:center}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.bento{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:auto !important;grid-row:auto !important}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{height:38px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;font:600 14px 'DM Sans',sans-serif;color:#44545A;background:rgba(255,255,255,0.5);border:1px solid rgba(47,62,70,0.1)}
+.tabs a.on2{background:#4A7366;color:#FFFFFF;border-color:#4A7366}
+.as{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;color:#2F3E46}
+.as.sel{background:rgba(74,115,102,0.14);border:2px solid #4A7366}
+.sb{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 12px Inter,sans-serif;flex:none}
+.pl{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:rgba(180,71,79,0.14);color:#8F3A41}.nt{background:rgba(167,199,231,0.55);color:#1F3442}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.sj{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:12px;font-size:14px;color:#2F3E46}
+.sj.on3{background:#4A7366;color:#FFFFFF;font-weight:600}
+.sj span.c{font-size:12px;color:#3F4D52}.sj.on3 span.c{color:#DDE8E4}
+.ty{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;font:700 11px Inter,sans-serif;flex:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px 'DM Sans',sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:10px 12px 10px 0;border-top:1px solid rgba(47,62,70,0.08);vertical-align:middle}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;font-size:14px;margin:14px 0 0}
+.kv dt{color:#3F4D52}.kv dd{margin:0;font-weight:500}
+.sw{flex:none;width:44px;height:26px;border-radius:999px;border:0;position:relative;background:#4A7366}
+.sw span{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF}
+.sw.off{background:rgba(47,62,70,0.22)}.sw.off span{right:auto;left:3px}
+</style>
+</helmet>
+<div style="min-height: 1300px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<nav class="g" aria-label="Student menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">Student</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h4"></path></svg>Assignments<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">2</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Learning materials</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>Announcements</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg>My profile</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">My profile</h1><div style="font-size: 14px; margin-top: 6px">Your school details, your ID card and your account</div></div>
+<button class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path></svg>Sign out</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+
+<div style="flex: 999 1 520px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+
+<section class="g" aria-labelledby="ab-t">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h2 id="ab-t" class="t">About me</h2><span class="m">Kept by the school office</span></div>
+<dl class="kv">
+<dt>Full name</dt><dd>Adaeze Chiamaka Okafor</dd>
+<dt>Admission number</dt><dd>PGS/2024/0718</dd>
+<dt>Class</dt><dd>JSS 2A · 2026/2027 · first term</dd>
+<dt>Class teacher</dt><dd>Mr Tunde Adeyemi</dd>
+<dt>Date of birth</dt><dd>14 March 2013</dd>
+<dt>At Prime Gate since</dt><dd>September 2024</dd>
+<dt>Parents</dt><dd>Mr Emeka Okafor and Mrs Nkechi Okafor</dd>
+</dl>
+<div class="m" style="margin-top: 12px">Something wrong? Ask your parent to request a change in the parent portal, or tell Mr Adeyemi.</div>
+</section>
+
+<section class="g" aria-labelledby="sj-t">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h2 id="sj-t" class="t">My subjects and teachers</h2><span class="m">12 subjects</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 8px">
+<div class="row"><span>Mathematics</span><span class="m">Mr Adeyemi</span></div>
+<div class="row"><span>English Studies</span><span class="m">Mrs Eze</span></div>
+<div class="row"><span>Basic Science</span><span class="m">Mr Musa</span></div>
+<div class="row"><span>Social Studies</span><span class="m">Ms Okon</span></div>
+<div class="row"><span>Civic Education</span><span class="m">Mr Oladele <span class="pl wa" style="margin-left: 4px">On leave</span></span></div>
+<div class="row"><span>French</span><span class="m">Mme Diallo</span></div>
+<div class="row"><span>Basic Technology</span><span class="m">Mr Eke</span></div>
+<div class="row"><span>Computer Studies</span><span class="m">Mrs Alabi</span></div>
+<div class="row"><span>Business Studies</span><span class="m">Mr Ogun</span></div>
+<div class="row"><span>Christian Religious Studies</span><span class="m">Mrs Udo</span></div>
+<div class="row"><span>Cultural and Creative Arts</span><span class="m">Miss Etuk</span></div>
+<div class="row"><span>Igbo</span><span class="m">Mrs Nnaji</span></div>
+</div>
+</section>
+
+<section class="g" aria-labelledby="nf-t">
+<h2 id="nf-t" class="t">Reminders</h2>
+<div style="margin-top: 8px">
+<div class="row" style="border-top: 0"><span><strong style="font-weight: 600">Assignment due tomorrow</strong><div class="m">In the app, the evening before</div></span><button role="switch" aria-checked="true" class="sw"><span></span></button></div>
+<div class="row"><span><strong style="font-weight: 600">New learning materials</strong><div class="m">When a teacher shares notes with your class</div></span><button role="switch" aria-checked="true" class="sw"><span></span></button></div>
+<div class="row"><span><strong style="font-weight: 600">Grades and feedback</strong><div class="m">When work is marked</div></span><button role="switch" aria-checked="true" class="sw"><span></span></button></div>
+<div class="row"><span><strong style="font-weight: 600">Practice exam reminders</strong><div class="m">JAMB and WAEC practice, once a week</div></span><button role="switch" aria-checked="false" class="sw off"><span></span></button></div>
+</div>
+</section>
+
+</div>
+
+<aside style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<section class="g" aria-labelledby="id-t">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px"><h2 id="id-t" class="t">My school ID</h2><a href="#" style="font-size: 14px; font-weight: 600">Full screen</a></div>
+<div style="border-radius: 20px; overflow: hidden; background: #FFFFFF; box-shadow: 0 14px 40px rgba(47,62,70,0.2); color: #2F3E46">
+<div style="background: linear-gradient(135deg, #4A7366, #2F3E46); color: #F1F5F4; padding: 12px 16px; display: flex; align-items: center; gap: 8px; font: 700 13px Inter, sans-serif; letter-spacing: 0.04em"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg>PRIME GATE SCHOOL<span style="margin-left: auto; font: 600 11px 'DM Sans', sans-serif; letter-spacing: 0">Student ID</span></div>
+<div style="display: flex; gap: 14px; padding: 16px">
+<div style="width: 76px; height: 92px; border-radius: 12px; background: #E8AEB7; display: flex; align-items: center; justify-content: center; font: 700 22px Inter, sans-serif; flex: none">AO</div>
+<div style="font-size: 13px; line-height: 1.5"><div style="font: 700 17px Inter, sans-serif">Adaeze Okafor</div><div>JSS 2A · Secondary</div><div>PGS/2024/0718</div><div style="color: #3F4D52">Valid to 31 Aug 2027</div></div>
+</div>
+<div style="padding: 0 16px 14px"><svg viewBox="0 0 123 40" role="img" aria-label="Barcode for admission number PGS/2024/0718" style="width: 100%; height: 40px" preserveAspectRatio="none"><rect x="0" y="0" width="3" height="40" fill="#2F3E46"></rect><rect x="5" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="8" y="0" width="2" height="40" fill="#2F3E46"></rect><rect x="12" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="15" y="0" width="3" height="40" fill="#2F3E46"></rect><rect x="20" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="23" y="0" width="2" height="40" fill="#2F3E46"></rect><rect x="27" y="0" width="3" height="40" fill="#2F3E46"></rect><rect x="32" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="35" y="0" width="2" height="40" fill="#2F3E46"></rect><rect x="39" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="42" y="0" width="3" height="40" fill="#2F3E46"></rect><rect x="47" y="0" width="2" height="40" fill="#2F3E46"></rect><rect x="51" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="54" y="0" width="3" height="40" fill="#2F3E46"></rect><rect x="59" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="62" y="0" width="2" height="40" fill="#2F3E46"></rect><rect x="66" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="69" y="0" width="3" height="40" fill="#2F3E46"></rect><rect x="74" y="0" width="2" height="40" fill="#2F3E46"></rect><rect x="78" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="81" y="0" width="3" height="40" fill="#2F3E46"></rect><rect x="86" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="89" y="0" width="2" height="40" fill="#2F3E46"></rect><rect x="93" y="0" width="3" height="40" fill="#2F3E46"></rect><rect x="98" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="101" y="0" width="2" height="40" fill="#2F3E46"></rect><rect x="105" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="108" y="0" width="3" height="40" fill="#2F3E46"></rect><rect x="113" y="0" width="2" height="40" fill="#2F3E46"></rect><rect x="117" y="0" width="1" height="40" fill="#2F3E46"></rect><rect x="120" y="0" width="3" height="40" fill="#2F3E46"></rect></svg></div>
+</div>
+<div class="m" style="margin-top: 12px">Show this at the library desk or the school gate. It's the same as your plastic card.</div>
+</section>
+
+<section class="g">
+<h2 class="t">My account</h2>
+<div style="margin-top: 8px">
+<div class="row" style="border-top: 0"><span>Sign-in name</span><span class="m">adaeze.okafor0718</span></div>
+<div class="row"><span>Password</span><a href="#" style="font-weight: 600">Change</a></div>
+<div class="row"><span>Signed in on</span><span class="m">This computer, school tablet</span></div>
+</div>
+</section>
+
+<section class="g" style="padding: 18px 20px; background: rgba(167,199,231,0.4)">
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>Only you, your parents and school staff can see your profile. Your health details are kept by the school nurse. Never share your password, even with friends.</span></div>
+</section>
+</aside>
+
+</div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

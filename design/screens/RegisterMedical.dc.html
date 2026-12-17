@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Register: medical and emergency</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:24px;box-sizing:border-box;min-width:0}
+.t{margin:0 0 4px;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px 'DM Sans',sans-serif}
+.btn{height:46px;padding:0 18px;border-radius:14px;font:600 15px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.lb{display:block;font:600 14px 'DM Sans',sans-serif;margin-bottom:6px}
+.req{color:#8F3A41}
+.in{width:100%;height:48px;box-sizing:border-box;padding:0 14px;border-radius:14px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.75);box-shadow:inset 0 1px 0 rgba(255,255,255,0.9);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none}
+textarea.in{height:76px;padding:12px 14px;resize:vertical;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{display:flex;align-items:center;gap:10px;font:600 14px 'DM Sans',sans-serif;color:#44545A;white-space:nowrap}
+.num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px Inter,sans-serif;background:rgba(255,255,255,0.7);border:1px solid rgba(47,62,70,0.14);flex:none}
+.done{background:rgba(94,139,126,0.22);border-color:rgba(74,115,102,0.35);color:#23664A}
+.line{flex:1;height:2px;min-width:16px;background:rgba(47,62,70,0.14);border-radius:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.box{border-radius:18px;background:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.8);padding:14px 16px}
+.li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ord{width:28px;height:28px;border-radius:9px;background:#4A7366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font:700 13px Inter,sans-serif;flex:none}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.grid>*{grid-column:auto !important}}
+</style>
+</helmet>
+<div style="min-height: 1560px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<nav class="g" aria-label="Admin menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">School Admin</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>Students</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Staff</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Classes and subjects</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6"></path></svg>Admissions</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Exams and results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Calendar and timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v-4M12 15V8M17 15v-7"></path></svg>Reports</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>Settings</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<nav aria-label="Breadcrumb" class="m" style="display: flex; align-items: center; gap: 6px"><a href="#" style="font-weight: 600">Students</a><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="m9 6 6 6-6 6"></path></svg><span aria-current="page">Register a student</span></nav>
+
+<div>
+<h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Register a student</h1>
+<div style="font-size: 14px; margin-top: 6px">Chioma Obi · Primary 5A · First term, 2026/2027 · Draft saved just now</div>
+</div>
+
+<ol class="g" aria-label="Registration steps" style="list-style: none; margin: 0; padding: 16px 22px; display: flex; align-items: center; gap: 12px; overflow-x: auto; border-radius: 20px">
+<li class="step"><span class="num done"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="m5 12 5 5 9-10"></path></svg></span><a href="#" style="color: #44545A">Student details<span class="sr"> (done)</span></a></li>
+<li class="line" aria-hidden="true" style="background: rgba(74,115,102,0.45)"></li>
+<li class="step"><span class="num done"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="m5 12 5 5 9-10"></path></svg></span><a href="#" style="color: #44545A">Class and session<span class="sr"> (done)</span></a></li>
+<li class="line" aria-hidden="true" style="background: rgba(74,115,102,0.45)"></li>
+<li class="step"><span class="num done"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="m5 12 5 5 9-10"></path></svg></span><a href="#" style="color: #44545A">Parents and guardians<span class="sr"> (done)</span></a></li>
+<li class="line" aria-hidden="true" style="background: rgba(74,115,102,0.45)"></li>
+<li class="step" aria-current="step" style="color: #2F3E46"><span class="num" style="background: #4A7366; border-color: #4A7366; color: #FFFFFF">4</span>Medical and emergency</li>
+<li class="line" aria-hidden="true"></li>
+<li class="step"><span class="num">5</span>Documents</li>
+<li class="line" aria-hidden="true"></li>
+<li class="step"><span class="num">6</span>Review</li>
+</ol>
+
+<div class="g" role="note" style="padding: 14px 20px; border-radius: 20px; background: rgba(232,174,183,0.32); display: flex; gap: 12px; align-items: center">
+<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: #8F3A41"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+<div style="font-size: 14px; line-height: 1.45"><strong>Restricted information.</strong> Only staff with medical access can open this after it's saved, and every view is recorded in the audit log.</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<section class="g" aria-labelledby="ec-t">
+<h2 id="ec-t" class="t">Emergency contacts</h2>
+<p class="m" style="margin: 0 0 14px; font-size: 14px">At least two people the school can call, in order. Include someone who isn't a parent in case neither parent answers.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="box" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+<span class="ord" aria-label="Call first">1</span>
+<div style="flex: 1; min-width: 180px"><div style="font-weight: 600; font-size: 15px">Mrs Ifeoma Obi <span class="chip" style="background: rgba(94,139,126,0.2); margin-left: 4px">Parent, from step 3</span></div><div class="m">Mother · 0812 334 0956</div></div>
+<button class="btn ghost" aria-label="Move down" style="width: 40px; height: 40px; padding: 0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+<div class="box" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+<span class="ord" aria-label="Call second">2</span>
+<div style="flex: 1; min-width: 180px"><div style="font-weight: 600; font-size: 15px">Mr Chinedu Obi <span class="chip" style="background: rgba(94,139,126,0.2); margin-left: 4px">Parent, from step 3</span></div><div class="m">Father · 0803 456 7781</div></div>
+<button class="btn ghost" aria-label="Move up" style="width: 40px; height: 40px; padding: 0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button>
+</div>
+<div class="box" style="padding: 16px">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px"><span class="ord" style="background: rgba(74,115,102,0.2); color: #23664A">3</span><span style="font-weight: 600; font-size: 15px">New contact</span></div>
+<div class="grid">
+<div><label class="lb" for="c3n">Full name <span class="req">*</span></label><input id="c3n" class="in" value="Mrs Ngozi Eze"></div>
+<div><label class="lb" for="c3r">Relationship <span class="req">*</span></label><input id="c3r" class="in" value="Aunt"></div>
+<div><label class="lb" for="c3p">Phone number <span class="req">*</span></label><input id="c3p" class="in" type="tel" value="0706 218 4410"></div>
+</div>
+</div>
+</div>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 600; font-size: 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg>Add another contact</a>
+</section>
+
+<section class="g" aria-labelledby="md-t">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px">
+<div><h2 id="md-t" class="t">Health details</h2><p class="m" style="margin: 0; font-size: 14px">Only what the school needs to keep Chioma safe. Leave blank anything the parents didn't give.</p></div>
+<label style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #4A7366">No known health conditions</label>
+</div>
+<div class="grid">
+<div><label class="lb" for="bg">Blood group</label><select id="bg" class="in"><option>O+</option><option>O−</option><option>A+</option><option>B+</option><option>AB+</option><option>Not known</option></select></div>
+<div><label class="lb" for="gt">Genotype</label><select id="gt" class="in"><option>AA</option><option>AS</option><option>SS</option><option>AC</option><option>Not known</option></select></div>
+<div><label class="lb" for="dt">Dietary needs</label><input id="dt" class="in" value="No nuts"></div>
+</div>
+
+<div style="margin-top: 20px">
+<div class="lb">Allergies</div>
+<div class="box" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 2px solid rgba(180,71,79,0.55)">
+<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: #8F3A41"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<div style="flex: 1; min-width: 200px"><div style="font-weight: 600; font-size: 15px">Peanuts <span class="chip" style="background: rgba(180,71,79,0.16); color: #8F3A41; margin-left: 4px">Severe</span></div><div class="m">Reaction: swelling and difficulty breathing. EpiPen kept in the school clinic.</div></div>
+<a href="#" style="font-size: 14px; font-weight: 600">Edit</a>
+</div>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 600; font-size: 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg>Add allergy</a>
+</div>
+
+<div class="grid" style="margin-top: 20px">
+<div style="grid-column: span 2"><label class="lb" for="cond">Medical conditions and medication</label><textarea id="cond" class="in">Mild asthma. Uses a salbutamol inhaler before sport; keeps one in her school bag.</textarea></div>
+<div><label class="lb" for="sen">Learning support needs</label><textarea id="sen" class="in" placeholder="For example, dyslexia or hearing support"></textarea></div>
+<div><label class="lb" for="hos">Family doctor or hospital</label><input id="hos" class="in" value="St. Luke's Hospital, Enugu"></div>
+<div><label class="lb" for="hp">Hospital phone</label><input id="hp" class="in" type="tel" value="0809 112 5530"></div>
+</div>
+</section>
+</div>
+
+<aside style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+
+<section class="g" style="padding: 20px" aria-labelledby="who-t">
+<h2 id="who-t" class="t">Who can see this</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+<div class="li"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-top: 2px; color: #23664A"><path d="m5 12 5 5 9-10"></path></svg><span><strong>School nurse and principal:</strong> everything on this page</span></div>
+<div class="li"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-top: 2px; color: #23664A"><path d="m5 12 5 5 9-10"></path></svg><span><strong>Class teacher:</strong> a short alert and the emergency contacts</span></div>
+<div class="li"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-top: 2px; color: #8F3A41"><path d="M18 6 6 18M6 6l12 12"></path></svg><span><strong>Other teachers, finance, students:</strong> nothing</span></div>
+</div>
+<div class="m" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(47,62,70,0.1)">Proposed. The school still has to decide who gets medical access.</div>
+</section>
+
+<section class="g" style="padding: 20px; background: rgba(167,199,231,0.4)" aria-labelledby="al-t">
+<h2 id="al-t" class="t">Alert the class teacher sees</h2>
+<div style="margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.75); border-left: 4px solid #B4474F; font-size: 14px; line-height: 1.45"><strong>Chioma Obi:</strong> severe peanut allergy, EpiPen in clinic. Asthma inhaler in her bag.</div>
+<div class="m" style="margin-top: 10px; color: #2F3E46">Shown on the class register and trip lists. Not the full record.</div>
+</section>
+
+<section class="g" style="padding: 20px" aria-labelledby="cs-t">
+<h2 id="cs-t" class="t">Parent's consent <span class="req">*</span></h2>
+<p style="margin: 6px 0 12px; font-size: 14px; line-height: 1.5">Nigerian data protection law treats a child's health details as sensitive, so a parent must agree before the school keeps them.</p>
+<label class="box" style="display: flex; gap: 10px; padding: 12px; font-size: 14px; line-height: 1.45; border: 2px solid #4A7366"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #4A7366; margin: 1px 0 0; flex: none"><span><strong>Mrs Ifeoma Obi</strong> agreed, on the signed admission form, that the school may keep this and share it with medical staff in an emergency.</span></label>
+<div class="m" style="margin-top: 10px">Date and your name are saved with it.</div>
+</section>
+
+</aside>
+</div>
+
+<div class="g" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-radius: 20px">
+<a href="#" class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Back: parents and guardians</a>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="btn ghost">Save draft</button>
+<button class="btn pri">Continue: documents<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

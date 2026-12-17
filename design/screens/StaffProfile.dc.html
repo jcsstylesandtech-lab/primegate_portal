@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px "DM Sans",sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px "DM Sans",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px "DM Sans",sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:11px 12px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:rgba(47,62,70,0.1);margin-top:6px}
+.bar>div{height:100%;border-radius:4px}
+</style>
+
+<style>
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none;width:100%}
+textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.lb{display:block;font:600 13px 'DM Sans',sans-serif;color:#2F3E46;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:#FBEFF0;color:#8F3A41}.ne{background:rgba(47,62,70,0.07);color:#3F4D52}.inf{background:rgba(167,199,231,0.55);color:#1F3442}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:13px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1)}
+.seg span{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.seg span.on{background:#4A7366;color:#FFFFFF}
+tr.sel td{background:rgba(74,115,102,0.1)}
+tr.sel td:first-child{border-radius:12px 0 0 12px}tr.sel td:last-child{border-radius:0 12px 12px 0}
+td:first-child,th:first-child{padding-left:10px}
+</style>
+<style>
+.kc{display:block;padding:12px 13px;border-radius:15px;background:rgba(255,255,255,0.68);border:1px solid rgba(47,62,70,0.1);color:#2F3E46;box-shadow:0 4px 14px rgba(47,62,70,0.06)}
+.kc.sel{border:2px solid #4A7366;background:rgba(255,255,255,0.88)}
+.col{flex:1 1 0;min-width:190px;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:rgba(255,255,255,0.26);border:1px solid rgba(255,255,255,0.6)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 6px;font:600 14px Inter,sans-serif}
+.ct{min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:rgba(47,62,70,0.1);font:600 12px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center}
+</style><style>
+.av{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 13px Inter,sans-serif;flex:none;background:rgba(167,199,231,0.75)}
+.rl{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font:600 11px 'DM Sans',sans-serif;background:rgba(47,62,70,0.07);color:#2F3E46;margin:2px 4px 0 0;white-space:nowrap}
+td{white-space:normal}
+</style>
+<style>
+.tb{height:40px;padding:0 14px;border-radius:11px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.tb.on{background:#4A7366;color:#FFFFFF}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px}
+.kv dt{color:#3F4D52}.kv dd{margin:0;font-weight:600}
+</style>
+</helmet>
+<div style="min-height: 1260px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav class="g" aria-label="Admin menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">School Admin</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>Students</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Staff</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Classes and subjects</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6"></path></svg>Admissions<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">7</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Exams and results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Calendar and timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v-4M12 15V8M17 15v-7"></path></svg>Reports</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>Settings</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div class="m"><a href="#">Staff</a> / Mr Tunde Adeyemi</div>
+<section class="g" style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
+<div style="position: relative; flex: none"><span style="width: 84px; height: 84px; border-radius: 24px; background: rgba(167,199,231,0.8); display: flex; align-items: center; justify-content: center; font: 700 28px Inter, sans-serif">TA</span><button aria-label="Change photo" style="position: absolute; right: -6px; bottom: -6px; width: 32px; height: 32px; border-radius: 10px; border: 0; background: #4A7366; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></button></div>
+<div style="flex: 1; min-width: 240px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h1 style="margin: 0; font: 700 30px/1.1 Inter, sans-serif">Mr Tunde Adeyemi</h1><span class="pill ok">Active</span></div>
+<div style="font-size: 14px; margin-top: 6px">Mathematics teacher · Class teacher, JSS 2A</div>
+<div class="m" style="margin-top: 4px">PGS-ST-031 · Mathematics department · joined September 2019</div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="btn ghost">Message</button>
+<button class="btn ghost">Print ID card</button>
+<button class="btn pri">Edit details</button>
+<button class="btn ghost" aria-label="More actions" style="width: 44px; padding: 0">⋯</button>
+</div>
+</section>
+
+<div class="g" role="tablist" aria-label="Profile sections" style="padding: 6px; display: flex; gap: 4px; flex-wrap: wrap; border-radius: 16px">
+<span class="tb on" role="tab" aria-selected="true">Overview</span><span class="tb" role="tab">Classes and subjects</span><span class="tb" role="tab">Attendance</span><span class="tb" role="tab">Leave</span><span class="tb" role="tab">Documents</span><span class="tb" role="tab">Access</span><span class="tb" role="tab">History</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+<section class="g" style="background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35)">
+<div style="font-size: 14px; color: #DDE8E4">Teaching load</div>
+<div style="font: 700 36px Inter, sans-serif; margin-top: 4px; line-height: 1">25 <span style="font-size: 16px; color: #E6EEF0">periods a week</span></div>
+<div style="font-size: 14px; margin-top: 10px; color: #E6EEF0">4 classes · 128 students · plus form period</div>
+</section>
+<section class="g"><div class="m">Attendance this term</div><div style="font: 700 30px Inter, sans-serif; margin-top: 4px">98%</div><div class="m" style="margin-top: 4px">1 day absent · 2 late arrivals</div></section>
+<section class="g"><div class="m">Annual leave left</div><div style="font: 700 30px Inter, sans-serif; margin-top: 4px">12 <span style="font-size: 16px; color: #3F4D52">of 15 days</span></div><div class="m" style="margin-top: 4px">Resets 1 September</div></section>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start">
+<section class="g">
+<h2 class="t">Personal and contact</h2>
+<dl class="kv" style="margin-top: 14px">
+<dt>Phone</dt><dd>0803 ••• ••12</dd>
+<dt>Work email</dt><dd>t.adeyemi@…</dd>
+<dt>Address</dt><dd>Surulere, Lagos</dd>
+<dt>Date of birth</dt><dd>Hidden</dd>
+</dl>
+<div class="m" style="margin-top: 10px"><a href="#" style="font-weight: 600">Show full details</a> · viewing is logged</div>
+</section>
+<section class="g">
+<h2 class="t">Employment</h2>
+<dl class="kv" style="margin-top: 14px">
+<dt>Contract</dt><dd>Full time, permanent</dd>
+<dt>Started</dt><dd>2 September 2019</dd>
+<dt>Qualification</dt><dd>B.Sc. Ed. Mathematics</dd>
+<dt>Line manager</dt><dd>Head of Maths</dd>
+<dt>Pay</dt><dd style="font-weight: 400; color: #3F4D52">Managed by the finance office</dd>
+</dl>
+</section>
+<section class="g">
+<h2 class="t">Emergency contact</h2>
+<span class="pill er" style="margin-top: 10px">Restricted</span>
+<div style="font-size: 14px; margin-top: 10px"><strong>Mrs Yetunde Adeyemi</strong> · spouse</div>
+<div class="m" style="margin-top: 4px">Phone hidden. Only the school admin and principal can see it, and every view is logged.</div>
+</section>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start">
+<section class="g">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="t">Classes and subjects</h2><a href="#" style="font-size: 14px; font-weight: 600">Timetable</a></div>
+<div style="margin-top: 8px"><div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><span><strong>JSS 2A · Mathematics</strong><div class="m">Room B4 · 5 periods</div></span><span style="text-align:right"><strong>34 students</strong><div class="m">Scores awaiting approval</div></span></div><div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><span><strong>JSS 2B · Mathematics</strong><div class="m">Room B5 · 5 periods</div></span><span style="text-align:right"><strong>31 students</strong><div class="m">18 of 31 scores in</div></span></div><div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><span><strong>JSS 1A · Mathematics</strong><div class="m">Room B12 · 5 periods</div></span><span style="text-align:right"><strong>34 students</strong><div class="m">Scores not started</div></span></div><div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><span><strong>JSS 3A · Mathematics</strong><div class="m">Room C2 · 5 periods</div></span><span style="text-align:right"><strong>29 students</strong><div class="m">Draft ready</div></span></div></div>
+</section>
+<section class="g">
+<h2 class="t">Access</h2>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px"><span class="rl" style="height: 26px; font-size: 12px">Teacher</span><span class="rl" style="height: 26px; font-size: 12px">Class teacher, JSS 2A</span><span class="rl" style="height: 26px; font-size: 12px">Practice exam author</span></div>
+<div class="m" style="margin-top: 10px; line-height: 1.5">Sees only his own classes and the JSS 2A class list. No medical access, no finance access.</div>
+<div style="font-size: 14px; margin-top: 10px; display: flex; gap: 8px; align-items: center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#23664A"><path d="M20 6 9 17l-5-5"></path></svg><span>Last signed in today, 7:41, on a school computer</span></div>
+<a href="#" style="display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600">Change access</a>
+</section>
+<section class="g">
+<h2 class="t">Documents</h2>
+<div style="margin-top: 8px"><div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#23664A"><path d="M20 6 9 17l-5-5"></path></svg><span style="flex:1">Teaching licence</span><span class="m">Valid to Aug 2027</span></div><div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#23664A"><path d="M20 6 9 17l-5-5"></path></svg><span style="flex:1">Degree certificate</span><span class="m">Checked 2019</span></div><div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#23664A"><path d="M20 6 9 17l-5-5"></path></svg><span style="flex:1">Employment contract</span><span class="m">Signed</span></div><div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#7F4C12"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span style="flex:1">Police clearance</span><span class="m">Renew by Feb 2027</span></div></div>
+<div class="m" style="margin-top: 8px">Stored on the school's own server</div>
+</section>
+</div>
+
+<section class="g">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="t">Recent activity</h2><a href="#" style="font-size: 14px; font-weight: 600">Full history</a></div>
+<div style="margin-top: 8px">
+<div style="display: flex; gap: 14px; padding: 9px 0; border-top: 1px solid rgba(47,62,70,0.08); font-size: 14px"><span class="m" style="width: 110px; flex: none">Today, 8:05</span><span>Took the JSS 2A register: 32 present, 2 late</span></div>
+<div style="display: flex; gap: 14px; padding: 9px 0; border-top: 1px solid rgba(47,62,70,0.08); font-size: 14px"><span class="m" style="width: 110px; flex: none">12 Dec</span><span>Sent the BECE-style mock, Paper 1 (40 questions) for review</span></div>
+<div style="display: flex; gap: 14px; padding: 9px 0; border-top: 1px solid rgba(47,62,70,0.08); font-size: 14px"><span class="m" style="width: 110px; flex: none">10 Dec</span><span>Submitted JSS 2A Mathematics scores for approval</span></div>
+</div>
+</section>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Classes and subjects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px 'DM Sans',sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0}
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.75);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none}
+.chips{display:flex;gap:6px;padding:5px;border-radius:15px;flex-wrap:wrap}
+.chips a{height:36px;padding:0 14px;border-radius:11px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.chips a.on{background:#4A7366;color:#FFFFFF}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}
+.big{font:700 34px Inter,sans-serif;margin-top:6px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.lr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(47,62,70,0.08)}
+.lr:last-child{border-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px 'DM Sans',sans-serif;color:#3F4D52;padding:0 10px 10px 0;white-space:nowrap}
+td{padding:11px 10px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:rgba(47,62,70,0.1);overflow:hidden;min-width:90px}
+.bar span{display:block;height:100%;border-radius:4px}
+.av{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font:700 12px Inter,sans-serif;flex:none;background:rgba(167,199,231,0.55)}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s3{grid-column:span 2}}
+@media(max-width:620px){.bento{grid-template-columns:minmax(0,1fr)}.s2,.s3{grid-column:auto}}
+tr.sel td{background:rgba(74,115,102,0.12)}
+tr.sel td:first-child{border-radius:10px 0 0 10px}tr.sel td:last-child{border-radius:0 10px 10px 0}
+.cmb{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,0.6)}
+</style>
+</helmet>
+<div style="min-height: 1560px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<nav class="g" aria-label="Admin menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">School Admin</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>Students</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Staff</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Classes and subjects</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6"></path></svg>Admissions</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Exams and results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Calendar and timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v-4M12 15V8M17 15v-7"></path></svg>Reports</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>Settings</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Classes and subjects</h1><div style="font-size: 14px; margin-top: 6px">2026/2027 · 42 classes · 1,248 students</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="btn ghost">Subjects list</button>
+<button class="btn pri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a class</button>
+</div>
+</div>
+
+<div class="bento">
+<section class="g"><div class="m" style="font-weight: 600">Nursery</div><div class="big">150</div><div class="m">6 classes · Nursery 1 to 3</div></section>
+<section class="g"><div class="m" style="font-weight: 600">Primary</div><div class="big">560</div><div class="m">18 classes · Primary 1 to 6</div></section>
+<section class="g"><div class="m" style="font-weight: 600">Secondary</div><div class="big">538</div><div class="m">18 classes · JSS 1 to SS 3</div></section>
+<section class="g" style="background: rgba(232,174,183,0.28)"><div class="m" style="font-weight: 600">Needs attention</div><div class="big" style="color: #8F3A41">3</div><div class="m">2 subjects without a teacher, 1 class at full capacity</div></section>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<nav class="g chips" aria-label="Section" style="padding: 5px; border-radius: 16px"><a href="#">Nursery</a><a href="#">Primary</a><a href="#" class="on" aria-current="true">Junior secondary</a><a href="#">Senior secondary</a></nav>
+<div class="in" style="display: flex; align-items: center; gap: 8px; width: 260px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: #3F4D52"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="m">Search classes or teachers</span></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+
+<section class="g" aria-labelledby="cl-t" style="flex: 999 1 560px">
+<div class="hd"><h2 id="cl-t" class="t">Junior secondary · 9 classes · 289 students</h2><span class="m">Capacity 35 per class</span></div>
+<div style="overflow-x: auto">
+<table>
+<thead><tr><th scope="col">Class</th><th scope="col">Class teacher</th><th scope="col">Room</th><th scope="col">Students</th><th scope="col">Subjects</th></tr></thead>
+<tbody>
+<tr><td><strong>JSS 1A</strong></td><td>Mr Femi Ade</td><td>B12</td><td style="width: 22%"><div style="display: flex; align-items: center; gap: 8px"><div class="bar" style="flex: 1; min-width: 60px"><span style="width: 97%; background: #D9A35A"></span></div><span>34/35</span></div></td><td>12</td></tr>
+<tr><td><strong>JSS 1B</strong></td><td>Mrs Kemi Ajayi</td><td>B13</td><td style="width: 22%"><div style="display: flex; align-items: center; gap: 8px"><div class="bar" style="flex: 1; min-width: 60px"><span style="width: 97%; background: #D9A35A"></span></div><span>34/35</span></div></td><td>12</td></tr>
+<tr><td><strong>JSS 1C</strong></td><td>Mr Bayo Ilori</td><td>B14</td><td style="width: 22%"><div style="display: flex; align-items: center; gap: 8px"><div class="bar" style="flex: 1; min-width: 60px"><span style="width: 94%; background: #4A7366"></span></div><span>33/35</span></div></td><td>12</td></tr>
+<tr class="sel"><td><strong>JSS 2A</strong></td><td>Mr Tunde Adeyemi</td><td>B4</td><td style="width: 22%"><div style="display: flex; align-items: center; gap: 8px"><div class="bar" style="flex: 1; min-width: 60px"><span style="width: 97%; background: #D9A35A"></span></div><span>34/35</span></div></td><td>12</td></tr>
+<tr><td><strong>JSS 2B</strong></td><td>Mrs Ngozi Eze</td><td>B5</td><td style="width: 22%"><div style="display: flex; align-items: center; gap: 8px"><div class="bar" style="flex: 1; min-width: 60px"><span style="width: 89%; background: #4A7366"></span></div><span>31/35</span></div></td><td>12</td></tr>
+<tr><td><strong>JSS 2C</strong></td><td>Mr Ibrahim Musa</td><td>B6</td><td style="width: 22%"><div style="display: flex; align-items: center; gap: 8px"><div class="bar" style="flex: 1; min-width: 60px"><span style="width: 94%; background: #4A7366"></span></div><span>33/35</span></div></td><td>12</td></tr>
+<tr><td><strong>JSS 3A</strong></td><td>Ms Abigail Okon</td><td>C2</td><td style="width: 22%"><div style="display: flex; align-items: center; gap: 8px"><div class="bar" style="flex: 1; min-width: 60px"><span style="width: 83%; background: #4A7366"></span></div><span>29/35</span></div></td><td>12</td></tr>
+<tr><td><strong>JSS 3B</strong></td><td>Mr Danladi Yakubu</td><td>C3</td><td style="width: 22%"><div style="display: flex; align-items: center; gap: 8px"><div class="bar" style="flex: 1; min-width: 60px"><span style="width: 86%; background: #4A7366"></span></div><span>30/35</span></div></td><td>12</td></tr>
+<tr><td><strong>JSS 3C</strong></td><td>Mrs Rita Okon <span class="chip" style="background: rgba(242,215,166,0.8); color: #5E3A0D; margin-left: 4px">On leave</span></td><td>C4</td><td style="width: 22%"><div style="display: flex; align-items: center; gap: 8px"><div class="bar" style="flex: 1; min-width: 60px"><span style="width: 89%; background: #4A7366"></span></div><span>31/35</span></div></td><td>11 <span class="chip" style="background: rgba(180,71,79,0.15); color: #8F3A41; margin-left: 4px">1 without a teacher</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="m" style="margin-top: 10px">JSS 3C: Civic Education has no teacher while Mr Oladele is on leave. <a href="#" style="font-weight: 600">Assign a teacher</a></div>
+</section>
+
+<aside style="flex: 1 1 340px; max-width: 420px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<section class="g" aria-labelledby="cd-t">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px"><div><h2 id="cd-t" style="margin: 0; font: 700 22px Inter, sans-serif">JSS 2A</h2><div class="m">Class teacher Mr Adeyemi · Room B4</div></div><button class="btn ghost sm">Edit</button></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; font-size: 13px">
+<div><div style="font: 700 20px Inter, sans-serif">34</div><span class="m">of 35 places</span></div>
+<div><div style="font: 700 20px Inter, sans-serif">12</div><span class="m">subjects</span></div>
+<div><div style="font: 700 20px Inter, sans-serif">32</div><span class="m">periods a week</span></div>
+</div>
+<div style="margin-top: 14px"><div class="lr" style="font-size: 14px"><span style="flex: 1">Mathematics</span><span class="m" style="flex: 1">Mr Adeyemi</span><span style="width: 70px; text-align: right">5 a week</span></div><div class="lr" style="font-size: 14px"><span style="flex: 1">English Studies</span><span class="m" style="flex: 1">Mrs Eze</span><span style="width: 70px; text-align: right">5 a week</span></div><div class="lr" style="font-size: 14px"><span style="flex: 1">Basic Science</span><span class="m" style="flex: 1">Mr Musa</span><span style="width: 70px; text-align: right">3 a week</span></div><div class="lr" style="font-size: 14px"><span style="flex: 1">Basic Technology</span><span class="m" style="flex: 1">Mr Eke</span><span style="width: 70px; text-align: right">3 a week</span></div><div class="lr" style="font-size: 14px"><span style="flex: 1">Social Studies</span><span class="m" style="flex: 1">Ms Okon</span><span style="width: 70px; text-align: right">2 a week</span></div><div class="lr" style="font-size: 14px"><span style="flex: 1">Civic Education</span><span class="m" style="flex: 1">Mr Oladele (cover: Ms Okon)</span><span style="width: 70px; text-align: right">2 a week</span></div><div class="lr" style="font-size: 14px"><span style="flex: 1">Christian Religious Studies</span><span class="m" style="flex: 1">Mrs Udo</span><span style="width: 70px; text-align: right">2 a week</span></div><div class="lr" style="font-size: 14px"><span style="flex: 1">Business Studies</span><span class="m" style="flex: 1">Mr Ogun</span><span style="width: 70px; text-align: right">2 a week</span></div><div class="lr" style="font-size: 14px"><span style="flex: 1">Computer Studies</span><span class="m" style="flex: 1">Mrs Alabi</span><span style="width: 70px; text-align: right">2 a week</span></div><div class="lr" style="font-size: 14px"><span style="flex: 1">Cultural and Creative Arts</span><span class="m" style="flex: 1">Miss Etuk</span><span style="width: 70px; text-align: right">2 a week</span></div><div class="lr" style="font-size: 14px"><span style="flex: 1">Igbo</span><span class="m" style="flex: 1">Mrs Nnaji</span><span style="width: 70px; text-align: right">2 a week</span></div><div class="lr" style="font-size: 14px"><span style="flex: 1">French</span><span class="m" style="flex: 1">Mme Diallo</span><span style="width: 70px; text-align: right">2 a week</span></div></div>
+<div style="display: flex; gap: 8px; margin-top: 14px"><button class="btn ghost sm" style="flex: 1">Student list</button><button class="btn ghost sm" style="flex: 1">Timetable</button></div>
+</section>
+</aside>
+</div>
+
+<section class="g" aria-labelledby="cb-t">
+<div class="hd"><h2 id="cb-t" class="t">Senior secondary subject combinations</h2><a href="#" style="font-size: 14px; font-weight: 600">Edit combinations</a></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<div class="cmb"><div style="font: 600 15px Inter, sans-serif">Science</div><div class="m" style="margin: 4px 0 8px">SS 1A, 2A, 3A · 98 students</div><div style="font-size: 14px; line-height: 1.5">Physics, Chemistry, Biology, Further Mathematics, Agricultural Science</div></div>
+<div class="cmb"><div style="font: 600 15px Inter, sans-serif">Arts</div><div class="m" style="margin: 4px 0 8px">SS 1B, 2B, 3B · 86 students</div><div style="font-size: 14px; line-height: 1.5">Literature in English, Government, History, CRS, Fine Art</div></div>
+<div class="cmb"><div style="font: 600 15px Inter, sans-serif">Commercial</div><div class="m" style="margin: 4px 0 8px">SS 1C, 2C, 3C · 65 students</div><div style="font-size: 14px; line-height: 1.5">Accounting, Commerce, Economics, Office Practice, Marketing</div></div>
+</div>
+<div class="m" style="margin-top: 12px">Everyone also takes English, Mathematics, Civic Education and a Nigerian language or Computer Studies. SS 2 Further Mathematics has no teacher for second term yet.</div>
+</section>
+
+<div class="g" style="padding: 14px 20px; border-radius: 20px; display: flex; gap: 10px; font-size: 14px; line-height: 1.45; background: rgba(167,199,231,0.4)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>Changing a class teacher or subject teacher changes what that teacher can see straight away, and is recorded in the audit log. Moving students between classes keeps all their past results.</span></div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

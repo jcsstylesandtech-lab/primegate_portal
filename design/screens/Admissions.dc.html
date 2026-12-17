@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admissions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px "DM Sans",sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:600 12px "DM Sans",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px "DM Sans",sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:11px 12px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:rgba(47,62,70,0.1);margin-top:6px}
+.bar>div{height:100%;border-radius:4px}
+</style>
+
+<style>
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.78);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none;width:100%}
+textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.lb{display:block;font:600 13px 'DM Sans',sans-serif;color:#2F3E46;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:#FBEFF0;color:#8F3A41}.ne{background:rgba(47,62,70,0.07);color:#3F4D52}.inf{background:rgba(167,199,231,0.55);color:#1F3442}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:13px;background:rgba(255,255,255,0.55);border:1px solid rgba(47,62,70,0.1)}
+.seg span{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.seg span.on{background:#4A7366;color:#FFFFFF}
+tr.sel td{background:rgba(74,115,102,0.1)}
+tr.sel td:first-child{border-radius:12px 0 0 12px}tr.sel td:last-child{border-radius:0 12px 12px 0}
+td:first-child,th:first-child{padding-left:10px}
+</style>
+<style>
+.kc{display:block;padding:12px 13px;border-radius:15px;background:rgba(255,255,255,0.68);border:1px solid rgba(47,62,70,0.1);color:#2F3E46;box-shadow:0 4px 14px rgba(47,62,70,0.06)}
+.kc.sel{border:2px solid #4A7366;background:rgba(255,255,255,0.88)}
+.col{flex:1 1 0;min-width:190px;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:rgba(255,255,255,0.26);border:1px solid rgba(255,255,255,0.6)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 6px;font:600 14px Inter,sans-serif}
+.ct{min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:rgba(47,62,70,0.1);font:600 12px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center}
+</style></helmet>
+<div style="min-height: 1320px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav class="g" aria-label="Admin menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">School Admin</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>Students</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Staff</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Classes and subjects</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6"></path></svg>Admissions<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">7</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Exams and results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Calendar and timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v-4M12 15V8M17 15v-7"></path></svg>Reports</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>Settings</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Admissions</h1><div style="font-size: 14px; margin-top: 6px">Applications for September 2027 · online form open until Friday 30 April</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg>Copy form link</button>
+<button class="btn ghost">Requirements by section</button>
+<button class="btn pri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add an application</button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 18px">
+<section class="g" style="background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35)">
+<div style="font-size: 14px; color: #DDE8E4">Open applications</div>
+<div style="display: flex; align-items: baseline; gap: 12px; margin-top: 4px"><span style="font: 700 42px Inter, sans-serif; line-height: 1">38</span><span style="font-size: 14px; color: #E6EEF0">Nursery 8 · Primary 13 · Secondary 17</span></div>
+<div style="font-size: 14px; margin-top: 10px; color: #E6EEF0">7 new since Friday. 3 declined or withdrawn this year.</div>
+</section>
+<section class="g"><div class="m">JSS 1 places</div><div style="font: 700 28px Inter, sans-serif; margin-top: 4px">60</div><div class="bar" style="height: 7px; border-radius: 4px; background: rgba(47,62,70,0.1); margin-top: 8px"><div style="width: 20%; height: 100%; border-radius: 4px; background: #4A7366"></div></div><div class="m" style="margin-top: 6px">12 offered or accepted</div></section>
+<section class="g"><div class="m">Next entrance exam</div><div style="font: 700 20px Inter, sans-serif; margin-top: 8px">Sat 9 January</div><div class="m" style="margin-top: 4px">9:00 · school hall · 14 booked</div></section>
+<section class="g"><div class="m">Offers waiting</div><div style="font: 700 28px Inter, sans-serif; margin-top: 4px; color: #7F4C12">6</div><div class="m" style="margin-top: 4px">1 expires next week</div></section>
+</div>
+
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<div class="seg"><span class="on">All sections</span><span>Nursery</span><span>Primary</span><span>Secondary</span></div>
+<label for="as" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search applicants</label><input id="as" class="in" placeholder="Search applicants or parents" style="width: 280px">
+</div>
+
+<div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0; overflow-x: auto"><div style="display: flex; gap: 12px; min-width: 1000px"><div class="col"><div class="ch"><span>New</span><span class="ct">7</span></div><a href="#" class="kc"><strong style="display:block;font-size:14px">Ifunanya Eze</strong><span class="m" style="display:block;margin-top:2px">JSS 1 · applied today</span><div style="margin-top:8px"><span class="pill er" style="height:22px;font-size:11px">2 documents missing</span></div></a><a href="#" class="kc"><strong style="display:block;font-size:14px">Tunde Bakare</strong><span class="m" style="display:block;margin-top:2px">Primary 1 · yesterday</span></a><a href="#" class="kc"><strong style="display:block;font-size:14px">Amira Hassan</strong><span class="m" style="display:block;margin-top:2px">Nursery 1 · 13 Dec</span></a><a href="#" class="m" style="text-align:center;padding:4px;font-weight:600;color:#3F6358">+ 4 more</a></div><div class="col"><div class="ch"><span>Reviewing</span><span class="ct">12</span></div><a href="#" class="kc"><strong style="display:block;font-size:14px">Kelvin Udo</strong><span class="m" style="display:block;margin-top:2px">JSS 1 · documents checked</span></a><a href="#" class="kc"><strong style="display:block;font-size:14px">Precious Etim</strong><span class="m" style="display:block;margin-top:2px">Primary 4 · 10 Dec</span><div style="margin-top:8px"><span class="pill inf" style="height:22px;font-size:11px">Sibling at Prime Gate</span></div></a><a href="#" class="kc"><strong style="display:block;font-size:14px">Samuel Adeyinka</strong><span class="m" style="display:block;margin-top:2px">SS 1 · transfer</span><div style="margin-top:8px"><span class="pill wa" style="height:22px;font-size:11px">Waiting for last report</span></div></a><a href="#" class="m" style="text-align:center;padding:4px;font-weight:600;color:#3F6358">+ 9 more</a></div><div class="col"><div class="ch"><span>Exam and interview</span><span class="ct">9</span></div><a href="#" class="kc"><strong style="display:block;font-size:14px">Ngozi Obiora</strong><span class="m" style="display:block;margin-top:2px">JSS 1 · exam Sat 9 Jan</span></a><a href="#" class="kc sel" aria-current="true"><strong style="display:block;font-size:14px">David Akande</strong><span class="m" style="display:block;margin-top:2px">JSS 1 · exam 78%</span><div style="margin-top:8px"><span class="pill ok" style="height:22px;font-size:11px">Interview Mon 4 Jan</span></div></a><a href="#" class="kc"><strong style="display:block;font-size:14px">Rukayat Lawal</strong><span class="m" style="display:block;margin-top:2px">Primary 3 · assessment done</span></a><a href="#" class="m" style="text-align:center;padding:4px;font-weight:600;color:#3F6358">+ 6 more</a></div><div class="col"><div class="ch"><span>Offer sent</span><span class="ct">6</span></div><a href="#" class="kc"><strong style="display:block;font-size:14px">Ebube Nnaji</strong><span class="m" style="display:block;margin-top:2px">JSS 1 · expires 22 Dec</span></a><a href="#" class="kc"><strong style="display:block;font-size:14px">Halima Garba</strong><span class="m" style="display:block;margin-top:2px">Primary 2 · expires 30 Dec</span></a><a href="#" class="m" style="text-align:center;padding:4px;font-weight:600;color:#3F6358">+ 4 more</a></div><div class="col"><div class="ch"><span>Accepted</span><span class="ct">4</span></div><a href="#" class="kc"><strong style="display:block;font-size:14px">Hadiza Musa</strong><span class="m" style="display:block;margin-top:2px">Primary 1 · fees deposit paid</span><div style="margin-top:8px"><button class="btn pri" style="height:32px;padding:0 12px;font-size:13px">Register</button></div></a><a href="#" class="kc"><strong style="display:block;font-size:14px">Victor Okon</strong><span class="m" style="display:block;margin-top:2px">JSS 1 · accepted 11 Dec</span><div style="margin-top:8px"><button class="btn pri" style="height:32px;padding:0 12px;font-size:13px">Register</button></div></a><a href="#" class="m" style="text-align:center;padding:4px;font-weight:600;color:#3F6358">+ 2 more</a></div></div></div>
+</div>
+
+<div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start">
+<section class="g" aria-labelledby="ap-t" style="flex: 999 1 560px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; gap: 14px; align-items: center"><span style="width: 52px; height: 52px; border-radius: 16px; background: rgba(167,199,231,0.75); display: flex; align-items: center; justify-content: center; font: 700 17px Inter, sans-serif">DA</span><div><h2 id="ap-t" class="t" style="font-size: 20px">David Akande</h2><div class="m" style="margin-top: 2px">Applying for JSS 1 · 11 years · application APP/2027/0142</div></div></div>
+<span class="pill ok">Exam and interview</span>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 18px; font-size: 14px">
+<div><div class="m">Current school</div><strong>Bright Steps Primary School, Primary 6</strong></div>
+<div><div class="m">Parent</div><strong>Mrs Funmi Akande</strong><div class="m">Phone and email on file</div></div>
+<div><div class="m">Applied</div><strong>28 November</strong><div class="m">Online form</div></div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px">
+<div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,0.6)">
+<div class="lb">Documents for Secondary</div>
+<div style="display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0"><span style="color:#23664A"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="M20 6 9 17l-5-5"></path></svg></span>Birth certificate</div><div style="display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0"><span style="color:#23664A"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="M20 6 9 17l-5-5"></path></svg></span>Passport photo</div><div style="display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0"><span style="color:#23664A"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="M20 6 9 17l-5-5"></path></svg></span>Last two school reports</div><div style="display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0"><span style="color:#23664A"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="M20 6 9 17l-5-5"></path></svg></span>Primary 6 transfer letter</div><div style="display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0"><span style="color:#8F3A41"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="M18 6 6 18M6 6l12 12"></path></svg></span>Immunisation record (optional)</div>
+</div>
+<div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,0.6)">
+<div class="lb">Entrance exam, 12 December</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0"><span>English</span><strong>74%</strong></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0"><span>Mathematics</span><strong>85%</strong></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0"><span>General paper</span><strong>75%</strong></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; padding: 8px 0 0; margin-top: 4px; border-top: 1px solid rgba(47,62,70,0.12)"><strong>Overall</strong><strong>78%</strong></div>
+<div class="m" style="margin-top: 6px">Pass mark for JSS 1 is 60%</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap">
+<button class="btn ghost">Message parent</button>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="btn" style="background: #FBEFF0; color: #8F3A41; border: 1px solid rgba(180,71,79,0.35)">Decline</button>
+<button class="btn ghost">Waiting list</button>
+<button class="btn pri">Offer a place</button>
+</div>
+</div>
+</section>
+
+<aside style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<section class="g">
+<h2 class="t">Interview</h2>
+<div style="font: 700 18px Inter, sans-serif; margin-top: 10px">Monday 4 January, 10:30</div>
+<div class="m" style="margin-top: 4px">With the Vice Principal · admin office</div>
+<div style="display: flex; gap: 8px; margin-top: 12px"><button class="btn ghost" style="height: 38px">Reschedule</button><button class="btn ghost" style="height: 38px">Add notes</button></div>
+</section>
+<section class="g" style="padding: 16px 20px; background: rgba(167,199,231,0.4)">
+<div style="font-size: 14px; line-height: 1.5"><strong>When you offer a place</strong>, the parent gets an admission letter by email and a link to accept. Once they accept, the application moves to Accepted and you can <strong>register</strong> the child without typing anything twice. The admission number is given at registration.</div>
+</section>
+<section class="g" style="padding: 16px 20px">
+<div class="m" style="line-height: 1.5">Applicants' details are kept only for admissions. Declined applications are deleted after 12 months, under the school's data retention policy.</div>
+</section>
+</aside>
+</div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

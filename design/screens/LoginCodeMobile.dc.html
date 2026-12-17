@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two-step code on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none;font-weight:600}a:hover{color:#2F3E46;text-decoration:underline}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.64),rgba(255,255,255,0.24));border:1px solid rgba(255,255,255,0.78);border-radius:26px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 16px 44px rgba(47,62,70,0.16);box-sizing:border-box}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.d{width:100%;min-width:0;height:56px;box-sizing:border-box;border-radius:13px;background:rgba(255,255,255,0.78);border:1px solid rgba(47,62,70,0.16);box-shadow:inset 0 1px 0 rgba(255,255,255,0.9);text-align:center;font:700 22px Inter,sans-serif;color:#2F3E46;outline:none;padding:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 24px 18px 20px; overflow: hidden; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), linear-gradient(180deg, #D7E5EA 0%, #E8EFED 50%, #D3E1D9 100%); display: flex; flex-direction: column; gap: 22px">
+
+<svg aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs><radialGradient id="sunMC" cx="0.8" cy="0.06" r="0.55"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient></defs>
+<rect width="390" height="844" fill="url(#sunMC)"></rect>
+<path d="M0 250 L60 200 L120 240 L190 170 L250 220 L310 180 L390 230 L390 844 L0 844 Z" fill="#A7C7E7" opacity="0.26"></path>
+<path d="M0 680 L70 640 L140 670 L220 620 L300 665 L390 630 L390 844 L0 844 Z" fill="#5E8B7E" opacity="0.16"></path>
+<path d="M0 770 L90 740 L180 765 L270 730 L390 760 L390 844 L0 844 Z" fill="#2F3E46" opacity="0.1"></path>
+</svg>
+
+<header style="position: relative; display: flex; align-items: center; justify-content: space-between">
+<a href="#" aria-label="Back to sign in" style="width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; color: #2F3E46"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></a>
+<div style="font: 700 16px Inter, sans-serif">Prime Gate School</div>
+<span style="width: 44px"></span>
+</header>
+
+<section class="g" aria-labelledby="mc-title" style="position: relative; padding: 24px 20px">
+<div style="width: 52px; height: 52px; border-radius: 17px; background: rgba(94,139,126,0.2); border: 1px solid rgba(255,255,255,0.75); display: flex; align-items: center; justify-content: center; color: #4A7366"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 26px; height: 26px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></div>
+<h1 id="mc-title" style="margin: 18px 0 6px; font: 700 24px/1.15 Inter, sans-serif">Enter your 6-digit code</h1>
+<p style="margin: 0 0 20px; font-size: 14px; line-height: 1.5; color: #3F4D52">Open your authenticator app and type the code shown for Prime Gate.</p>
+<form onsubmit="return false">
+<fieldset style="border: 0; padding: 0; margin: 0">
+<legend style="font: 600 14px 'DM Sans', sans-serif; margin-bottom: 8px">Verification code</legend>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<input class="d" aria-label="Digit 1" inputmode="numeric" maxlength="1" value="4">
+<input class="d" aria-label="Digit 2" inputmode="numeric" maxlength="1" value="8">
+<input class="d" aria-label="Digit 3" inputmode="numeric" maxlength="1" value="2">
+<input class="d" aria-label="Digit 4" inputmode="numeric" maxlength="1" style="border: 2px solid #4A7366; box-shadow: 0 0 0 4px rgba(74,115,102,0.18)">
+<input class="d" aria-label="Digit 5" inputmode="numeric" maxlength="1">
+<input class="d" aria-label="Digit 6" inputmode="numeric" maxlength="1">
+</div>
+</fieldset>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; font-size: 14px"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #4A7366; margin: 0">Trust this phone for 30 days</label>
+<button type="submit" style="width: 100%; height: 54px; margin-top: 8px; border: 0; border-radius: 16px; background: #4A7366; color: #FFFFFF; font: 600 16px 'DM Sans', sans-serif; box-shadow: 0 10px 24px rgba(74,115,102,0.3)">Verify and continue</button>
+</form>
+<a href="#" style="display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 8px; font-size: 14px">Use a backup code</a>
+</section>
+
+<p style="position: relative; margin: 0; padding: 14px; border-radius: 18px; background: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.6); font-size: 13px; line-height: 1.5; color: #2F3E46">Lost your phone? Ask the Super Administrator to reset your two-step verification. They will check who you are first.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1270 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AccountantDashboard.dc.html": {
+      "expand": "fill",
+      "h": 1280,
+      "title": "Accountant dashboard (bento)",
+      "w": 1440,
+      "x": 6550,
+      "y": 0
+    },
+    "AccountantMobile.dc.html": {
+      "h": 844,
+      "title": "Accountant, phone",
+      "w": 390,
+      "x": 1410,
+      "y": 3180
+    },
+    "AdminAttendance.dc.html": {
+      "expand": "fill",
+      "h": 1340,
+      "title": "Attendance overview (School Admin)",
+      "w": 1440,
+      "x": 1990,
+      "y": 5824
+    },
+    "AdminAttendanceMobile.dc.html": {
+      "h": 844,
+      "title": "Attendance overview, phone",
+      "w": 390,
+      "x": 3510,
+      "y": 5824
+    },
+    "AdminDashboard.dc.html": {
+      "expand": "fill",
+      "h": 1120,
+      "title": "School Admin dashboard (bento)",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "AdminMobile.dc.html": {
+      "h": 844,
+      "title": "School Admin, phone",
+      "w": 390,
+      "x": 0,
+      "y": 3180
+    },
+    "Admissions.dc.html": {
+      "expand": "fill",
+      "h": 1320,
+      "title": "Admissions (School Admin)",
+      "w": 1440,
+      "x": 24570,
+      "y": 5824
+    },
+    "AdmissionsMobile.dc.html": {
+      "h": 844,
+      "title": "Admissions, phone",
+      "w": 390,
+      "x": 26090,
+      "y": 5824
+    },
+    "Announcements.dc.html": {
+      "expand": "fill",
+      "h": 1420,
+      "title": "Announcements (School Admin)",
+      "w": 1440,
+      "x": 30540,
+      "y": 5824
+    },
+    "AuditLog.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Audit log (Super Admin)",
+      "w": 1440,
+      "x": 45990,
+      "y": 5824
+    },
+    "Backups.dc.html": {
+      "expand": "fill",
+      "h": 1200,
+      "title": "Backups (Super Admin)",
+      "w": 1440,
+      "x": 49030,
+      "y": 5824
+    },
+    "BackupsMobile.dc.html": {
+      "h": 844,
+      "title": "Backups, phone (Super Admin)",
+      "w": 390,
+      "x": 50550,
+      "y": 5824
+    },
+    "CheckQuestions.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "title": "Check uploaded questions (Teacher)",
+      "w": 1440,
+      "x": 11000,
+      "y": 5824
+    },
+    "ClassesSubjects.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "title": "Classes and subjects (School Admin)",
+      "w": 1440,
+      "x": 96320,
+      "y": 5824
+    },
+    "ClassesSubjectsMobile.dc.html": {
+      "h": 844,
+      "title": "Classes, phone (School Admin)",
+      "w": 390,
+      "x": 97840,
+      "y": 5824
+    },
+    "DataImport.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "title": "Data migration (Super Admin)",
+      "w": 1440,
+      "x": 40020,
+      "y": 5824
+    },
+    "DataImportMobile.dc.html": {
+      "h": 844,
+      "title": "Data migration (Super Admin), phone",
+      "w": 390,
+      "x": 41540,
+      "y": 5824
+    },
+    "Expenses.dc.html": {
+      "expand": "fill",
+      "h": 1780,
+      "title": "Expenses (Accountant)",
+      "w": 1440,
+      "x": 64950,
+      "y": 5824
+    },
+    "ExpensesMobile.dc.html": {
+      "h": 844,
+      "title": "Expenses, phone (Accountant)",
+      "w": 390,
+      "x": 66470,
+      "y": 5824
+    },
+    "FeeStructures.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "title": "Fee structures, view only (Accountant)",
+      "w": 1440,
+      "x": 104281,
+      "y": 5824
+    },
+    "FeeStructuresMobile.dc.html": {
+      "h": 844,
+      "title": "Fee structures, phone (Accountant)",
+      "w": 390,
+      "x": 105800,
+      "y": 5824
+    },
+    "FileServer.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "title": "File server (Super Admin)",
+      "w": 1440,
+      "x": 51020,
+      "y": 5824
+    },
+    "FileServerMobile.dc.html": {
+      "h": 844,
+      "title": "File server, phone (Super Admin)",
+      "w": 390,
+      "x": 52540,
+      "y": 5824
+    },
+    "FinancialReports.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "title": "Accountant \u00b7 Financial reports (desktop)",
+      "w": 1440,
+      "x": 98310,
+      "y": 5824
+    },
+    "FinancialReportsMobile.dc.html": {
+      "h": 844,
+      "title": "Accountant \u00b7 Financial reports (phone)",
+      "w": 390,
+      "x": 99830,
+      "y": 5824
+    },
+    "Integrations.dc.html": {
+      "expand": "fill",
+      "h": 1620,
+      "title": "Integrations (Super Admin)",
+      "w": 1440,
+      "x": 53010,
+      "y": 5824
+    },
+    "IntegrationsMobile.dc.html": {
+      "h": 844,
+      "title": "Integrations, phone (Super Admin)",
+      "w": 390,
+      "x": 54530,
+      "y": 5824
+    },
+    "Inventory.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "title": "Inventory (School Admin)",
+      "w": 1440,
+      "x": 60970,
+      "y": 5824
+    },
+    "InventoryMobile.dc.html": {
+      "h": 844,
+      "title": "Inventory, phone (School Admin)",
+      "w": 390,
+      "x": 62490,
+      "y": 5824
+    },
+    "Invoices.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "title": "Invoices (Accountant)",
+      "w": 1440,
+      "x": 34050,
+      "y": 5824
+    },
+    "InvoicesMobile.dc.html": {
+      "h": 844,
+      "title": "Invoices, phone (Accountant)",
+      "w": 390,
+      "x": 35570,
+      "y": 5824
+    },
+    "Library.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "title": "Library (School Admin)",
+      "w": 1440,
+      "x": 56990,
+      "y": 5824
+    },
+    "LibraryMobile.dc.html": {
+      "h": 844,
+      "title": "Library, phone (School Admin)",
+      "w": 390,
+      "x": 58510,
+      "y": 5824
+    },
+    "Login.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "title": "Sign in",
+      "w": 1440,
+      "x": 1,
+      "y": 2160
+    },
+    "LoginCode.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "title": "Sign in: two-step code",
+      "w": 1440,
+      "x": 1520,
+      "y": 2160
+    },
+    "LoginCodeMobile.dc.html": {
+      "h": 844,
+      "title": "Sign in: two-step code, phone",
+      "w": 390,
+      "x": 2820,
+      "y": 3180
+    },
+    "LoginMobile.dc.html": {
+      "h": 844,
+      "title": "Sign in, phone",
+      "w": 390,
+      "x": 2350,
+      "y": 3180
+    },
+    "Main.dc.html": {
+      "h": 2040,
+      "title": "UI kit: Misty Sage glass",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Messages.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "title": "Messages (Teacher)",
+      "w": 1440,
+      "x": 28550,
+      "y": 5824
+    },
+    "MessagesMobile.dc.html": {
+      "h": 844,
+      "title": "Messages, phone (Parent)",
+      "w": 390,
+      "x": 30070,
+      "y": 5824
+    },
+    "MockExamTest.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "title": "Practice exam in progress (desktop)",
+      "w": 1440,
+      "x": 7490,
+      "y": 5824
+    },
+    "MockExams.dc.html": {
+      "expand": "fill",
+      "h": 1320,
+      "title": "Practice exams: JAMB/WAEC prep (Student, desktop)",
+      "w": 1440,
+      "x": 5970,
+      "y": 5824
+    },
+    "ParentAbsence.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "title": "Absence notes (Parent)",
+      "w": 1440,
+      "x": 66940,
+      "y": 5824
+    },
+    "ParentAbsenceMobile.dc.html": {
+      "h": 844,
+      "title": "Absence note, phone (Parent)",
+      "w": 390,
+      "x": 68460,
+      "y": 5824
+    },
+    "ParentAnnouncements.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Announcements (Parent)",
+      "w": 1440,
+      "x": 76890,
+      "y": 5824
+    },
+    "ParentAnnouncementsMobile.dc.html": {
+      "h": 844,
+      "title": "Announcements, phone (Parent)",
+      "w": 390,
+      "x": 78410,
+      "y": 5824
+    },
+    "ParentAttendance.dc.html": {
+      "expand": "fill",
+      "h": 1420,
+      "title": "Child attendance (Parent)",
+      "w": 1440,
+      "x": 68930,
+      "y": 5824
+    },
+    "ParentAttendanceMobile.dc.html": {
+      "h": 844,
+      "title": "Child attendance, phone (Parent)",
+      "w": 390,
+      "x": 70450,
+      "y": 5824
+    },
+    "ParentChildren.dc.html": {
+      "expand": "fill",
+      "h": 1480,
+      "title": "My children profile (Parent)",
+      "w": 1440,
+      "x": 70920,
+      "y": 5824
+    },
+    "ParentChildrenMobile.dc.html": {
+      "h": 844,
+      "title": "My children, phone (Parent)",
+      "w": 390,
+      "x": 72440,
+      "y": 5824
+    },
+    "ParentFees.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "title": "Fees and payments (Parent)",
+      "w": 1440,
+      "x": 18600,
+      "y": 5824
+    },
+    "ParentFeesMobile.dc.html": {
+      "h": 844,
+      "title": "Fees, phone (Parent)",
+      "w": 390,
+      "x": 20120,
+      "y": 5824
+    },
+    "ParentMessages.dc.html": {
+      "expand": "fill",
+      "h": 1120,
+      "title": "Messages (Parent)",
+      "w": 1440,
+      "x": 78880,
+      "y": 5824
+    },
+    "ParentMobile.dc.html": {
+      "h": 844,
+      "title": "Parent portal, phone",
+      "w": 390,
+      "x": 3040,
+      "y": 0
+    },
+    "ParentProfile.dc.html": {
+      "expand": "fill",
+      "h": 1360,
+      "title": "My profile (Parent)",
+      "w": 1440,
+      "x": 72910,
+      "y": 5824
+    },
+    "ParentProfileMobile.dc.html": {
+      "h": 844,
+      "title": "My profile, phone (Parent)",
+      "w": 390,
+      "x": 74430,
+      "y": 5824
+    },
+    "ParentReportCards.dc.html": {
+      "expand": "fill",
+      "h": 1480,
+      "title": "Report cards (Parent)",
+      "w": 1440,
+      "x": 74900,
+      "y": 5824
+    },
+    "ParentReportCardsMobile.dc.html": {
+      "h": 844,
+      "title": "Report cards, phone (Parent)",
+      "w": 390,
+      "x": 76420,
+      "y": 5824
+    },
+    "ParentResults.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "title": "Child results (Parent)",
+      "w": 1440,
+      "x": 20590,
+      "y": 5824
+    },
+    "ParentResultsMobile.dc.html": {
+      "h": 844,
+      "title": "Child results, phone (Parent)",
+      "w": 390,
+      "x": 22110,
+      "y": 5824
+    },
+    "Payments.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "title": "Payments (Accountant)",
+      "w": 1440,
+      "x": 100300,
+      "y": 5824
+    },
+    "PaymentsMobile.dc.html": {
+      "h": 844,
+      "title": "Payments, phone (Accountant)",
+      "w": 390,
+      "x": 101820,
+      "y": 5824
+    },
+    "Payroll.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "title": "Payroll (Accountant)",
+      "w": 1440,
+      "x": 62960,
+      "y": 5824
+    },
+    "PayrollMobile.dc.html": {
+      "h": 844,
+      "title": "Payroll, phone (Accountant)",
+      "w": 390,
+      "x": 64480,
+      "y": 5824
+    },
+    "QuestionBank.dc.html": {
+      "expand": "fill",
+      "h": 1640,
+      "title": "Question bank (Teacher)",
+      "w": 1440,
+      "x": 15560,
+      "y": 5824
+    },
+    "QuestionReview.dc.html": {
+      "expand": "fill",
+      "h": 1360,
+      "title": "Question reviews (Head of Maths)",
+      "w": 1440,
+      "x": 17080,
+      "y": 5824
+    },
+    "RegisterClass.dc.html": {
+      "expand": "fill",
+      "h": 1440,
+      "title": "Register: class and session (step 2)",
+      "w": 1440,
+      "x": 13930,
+      "y": 4144
+    },
+    "RegisterClassMobile.dc.html": {
+      "h": 844,
+      "title": "Register: class and session, phone",
+      "w": 390,
+      "x": 15450,
+      "y": 4144
+    },
+    "RegisterComplete.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "title": "Registration complete",
+      "w": 1440,
+      "x": 15920,
+      "y": 4144
+    },
+    "RegisterCompleteMobile.dc.html": {
+      "h": 844,
+      "title": "Registration complete, phone",
+      "w": 390,
+      "x": 17440,
+      "y": 4144
+    },
+    "RegisterDocuments.dc.html": {
+      "expand": "fill",
+      "h": 1320,
+      "title": "Register: documents (step 5)",
+      "w": 1440,
+      "x": 9950,
+      "y": 4144
+    },
+    "RegisterDocumentsMobile.dc.html": {
+      "h": 844,
+      "title": "Register: documents, phone",
+      "w": 390,
+      "x": 11470,
+      "y": 4144
+    },
+    "RegisterGuardians.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Register: parents and guardians (step 3)",
+      "w": 1440,
+      "x": 5970,
+      "y": 4144
+    },
+    "RegisterGuardiansMobile.dc.html": {
+      "h": 844,
+      "title": "Register: parents and guardians, phone",
+      "w": 390,
+      "x": 7490,
+      "y": 4144
+    },
+    "RegisterMedical.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "title": "Register: medical and emergency (step 4)",
+      "w": 1440,
+      "x": 7960,
+      "y": 4144
+    },
+    "RegisterMedicalMobile.dc.html": {
+      "h": 844,
+      "title": "Register: medical and emergency, phone",
+      "w": 390,
+      "x": 9480,
+      "y": 4144
+    },
+    "RegisterReview.dc.html": {
+      "expand": "fill",
+      "h": 1200,
+      "title": "Register: review and finish (step 6)",
+      "w": 1440,
+      "x": 11940,
+      "y": 4144
+    },
+    "RegisterReviewMobile.dc.html": {
+      "h": 844,
+      "title": "Register: review and finish, phone",
+      "w": 390,
+      "x": 13460,
+      "y": 4144
+    },
+    "RegisterStudent.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "title": "Register a student (School Admin)",
+      "w": 1440,
+      "x": 3980,
+      "y": 4144
+    },
+    "RegisterStudentMobile.dc.html": {
+      "h": 844,
+      "title": "Register a student, phone",
+      "w": 390,
+      "x": 5500,
+      "y": 4144
+    },
+    "Reports.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Reports (School Admin)",
+      "w": 1440,
+      "x": 42010,
+      "y": 5824
+    },
+    "ReportsMobile.dc.html": {
+      "h": 844,
+      "title": "Reports, phone",
+      "w": 390,
+      "x": 43530,
+      "y": 5824
+    },
+    "RolesPermissions.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Roles and permissions (Super Admin)",
+      "w": 1440,
+      "x": 47510,
+      "y": 5824
+    },
+    "SchoolCalendar.dc.html": {
+      "expand": "fill",
+      "h": 1120,
+      "title": "School calendar (School Admin)",
+      "w": 1440,
+      "x": 90350,
+      "y": 5824
+    },
+    "SchoolCalendarMobile.dc.html": {
+      "h": 844,
+      "title": "School calendar, phone",
+      "w": 390,
+      "x": 91870,
+      "y": 5824
+    },
+    "SchoolFees.dc.html": {
+      "expand": "fill",
+      "h": 1720,
+      "title": "School fees (School Admin)",
+      "w": 1440,
+      "x": 102290,
+      "y": 5824
+    },
+    "SchoolFeesMobile.dc.html": {
+      "h": 844,
+      "title": "School fees, phone (School Admin)",
+      "w": 390,
+      "x": 103810,
+      "y": 5824
+    },
+    "ScoreEntry.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Enter scores (Teacher)",
+      "w": 1440,
+      "x": 9010,
+      "y": 5824
+    },
+    "ScoreEntryMobile.dc.html": {
+      "h": 844,
+      "title": "Enter scores, phone",
+      "w": 390,
+      "x": 10530,
+      "y": 5824
+    },
+    "SecurityCentre.dc.html": {
+      "expand": "fill",
+      "h": 1260,
+      "title": "Security centre (Super Admin)",
+      "w": 1440,
+      "x": 44000,
+      "y": 5824
+    },
+    "SecurityMobile.dc.html": {
+      "h": 844,
+      "title": "Security alert, phone (Super Admin)",
+      "w": 390,
+      "x": 45520,
+      "y": 5824
+    },
+    "SetExam.dc.html": {
+      "expand": "fill",
+      "h": 1760,
+      "title": "Set a practice exam (Teacher)",
+      "w": 1440,
+      "x": 12520,
+      "y": 5824
+    },
+    "Settings.dc.html": {
+      "expand": "fill",
+      "h": 1220,
+      "title": "Settings: grading (School Admin)",
+      "w": 1440,
+      "x": 32060,
+      "y": 5824
+    },
+    "SettingsMobile.dc.html": {
+      "h": 844,
+      "title": "Settings, phone",
+      "w": 390,
+      "x": 33580,
+      "y": 5824
+    },
+    "StaffList.dc.html": {
+      "expand": "fill",
+      "h": 1360,
+      "title": "Staff list (School Admin)",
+      "w": 1440,
+      "x": 36040,
+      "y": 5824
+    },
+    "StaffListMobile.dc.html": {
+      "h": 844,
+      "title": "Staff list, phone",
+      "w": 390,
+      "x": 37560,
+      "y": 5824
+    },
+    "StaffProfile.dc.html": {
+      "expand": "fill",
+      "h": 1260,
+      "title": "Staff profile (School Admin)",
+      "w": 1440,
+      "x": 38030,
+      "y": 5824
+    },
+    "StaffProfileMobile.dc.html": {
+      "h": 844,
+      "title": "Staff profile, phone",
+      "w": 390,
+      "x": 39550,
+      "y": 5824
+    },
+    "StudentAnnouncements.dc.html": {
+      "expand": "fill",
+      "h": 1200,
+      "title": "Announcements (Student)",
+      "w": 1440,
+      "x": 88360,
+      "y": 5824
+    },
+    "StudentAnnouncementsMobile.dc.html": {
+      "h": 844,
+      "title": "Announcements, phone (Student)",
+      "w": 390,
+      "x": 89880,
+      "y": 5824
+    },
+    "StudentAssignments.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "title": "Assignments (Student)",
+      "w": 1440,
+      "x": 80400,
+      "y": 5824
+    },
+    "StudentAssignmentsMobile.dc.html": {
+      "h": 844,
+      "title": "Assignments, phone (Student)",
+      "w": 390,
+      "x": 81920,
+      "y": 5824
+    },
+    "StudentAttendance.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "title": "My attendance (Student)",
+      "w": 1440,
+      "x": 84380,
+      "y": 5824
+    },
+    "StudentAttendanceMobile.dc.html": {
+      "h": 844,
+      "title": "My attendance, phone (Student)",
+      "w": 390,
+      "x": 85900,
+      "y": 5824
+    },
+    "StudentDashboard.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Student dashboard (bento)",
+      "w": 1440,
+      "x": 5030,
+      "y": 0
+    },
+    "StudentList.dc.html": {
+      "expand": "fill",
+      "h": 1180,
+      "title": "Students list (School Admin)",
+      "w": 1440,
+      "x": 0,
+      "y": 4144
+    },
+    "StudentListMobile.dc.html": {
+      "h": 844,
+      "title": "Students list, phone",
+      "w": 390,
+      "x": 1520,
+      "y": 4144
+    },
+    "StudentMaterials.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Learning materials (Student)",
+      "w": 1440,
+      "x": 82390,
+      "y": 5824
+    },
+    "StudentMaterialsMobile.dc.html": {
+      "h": 844,
+      "title": "Learning materials, phone (Student)",
+      "w": 390,
+      "x": 83910,
+      "y": 5824
+    },
+    "StudentMobile.dc.html": {
+      "h": 844,
+      "title": "Student, phone",
+      "w": 390,
+      "x": 940,
+      "y": 3180
+    },
+    "StudentMyProfile.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "title": "My profile (Student)",
+      "w": 1440,
+      "x": 86370,
+      "y": 5824
+    },
+    "StudentMyProfileMobile.dc.html": {
+      "h": 844,
+      "title": "My profile, phone (Student)",
+      "w": 390,
+      "x": 87890,
+      "y": 5824
+    },
+    "StudentProfile.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Student profile (School Admin)",
+      "w": 1440,
+      "x": 1990,
+      "y": 4144
+    },
+    "StudentProfileMobile.dc.html": {
+      "h": 844,
+      "title": "Student profile, phone",
+      "w": 390,
+      "x": 3510,
+      "y": 4144
+    },
+    "StudentResults.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "title": "Exam results (Student)",
+      "w": 1440,
+      "x": 3980,
+      "y": 5824
+    },
+    "StudentResultsMobile.dc.html": {
+      "h": 844,
+      "title": "Exam results, phone",
+      "w": 390,
+      "x": 5500,
+      "y": 5824
+    },
+    "SuperAdminDashboard.dc.html": {
+      "expand": "fill",
+      "h": 1340,
+      "title": "Super Administrator dashboard (bento)",
+      "w": 1440,
+      "x": 8070,
+      "y": 0
+    },
+    "SuperAdminMobile.dc.html": {
+      "h": 844,
+      "title": "Super Administrator, phone",
+      "w": 390,
+      "x": 1880,
+      "y": 3180
+    },
+    "TeacherAttendance.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "title": "Attendance: take the register (Teacher)",
+      "w": 1440,
+      "x": 0,
+      "y": 5824
+    },
+    "TeacherAttendanceMobile.dc.html": {
+      "h": 844,
+      "title": "Attendance register, phone",
+      "w": 390,
+      "x": 1520,
+      "y": 5824
+    },
+    "TeacherDashboard.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "title": "Teacher dashboard (bento)",
+      "w": 1440,
+      "x": 3510,
+      "y": 0
+    },
+    "TeacherLeave.dc.html": {
+      "expand": "fill",
+      "h": 1360,
+      "title": "Leave requests (Teacher)",
+      "w": 1440,
+      "x": 94330,
+      "y": 5824
+    },
+    "TeacherLeaveMobile.dc.html": {
+      "h": 844,
+      "title": "Leave request, phone (Teacher)",
+      "w": 390,
+      "x": 95850,
+      "y": 5824
+    },
+    "TeacherLessonNotes.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "title": "Lesson notes (Teacher)",
+      "w": 1440,
+      "x": 92340,
+      "y": 5824
+    },
+    "TeacherLessonNotesMobile.dc.html": {
+      "h": 844,
+      "title": "Lesson notes, phone (Teacher)",
+      "w": 390,
+      "x": 93860,
+      "y": 5824
+    },
+    "TeacherMobile.dc.html": {
+      "h": 844,
+      "title": "Teacher, phone",
+      "w": 390,
+      "x": 470,
+      "y": 3180
+    },
+    "Timetable.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "title": "Class timetable builder (School Admin)",
+      "w": 1440,
+      "x": 26560,
+      "y": 5824
+    },
+    "TimetableMobile.dc.html": {
+      "h": 844,
+      "title": "Timetable, phone (Student)",
+      "w": 390,
+      "x": 28080,
+      "y": 5824
+    },
+    "Transport.dc.html": {
+      "expand": "fill",
+      "h": 1640,
+      "title": "Transport (School Admin)",
+      "w": 1440,
+      "x": 58980,
+      "y": 5824
+    },
+    "TransportMobile.dc.html": {
+      "h": 844,
+      "title": "Transport, phone (School Admin)",
+      "w": 390,
+      "x": 60500,
+      "y": 5824
+    },
+    "Users.dc.html": {
+      "expand": "fill",
+      "h": 1360,
+      "title": "Users and accounts (Super Admin)",
+      "w": 1440,
+      "x": 55000,
+      "y": 5824
+    },
+    "UsersMobile.dc.html": {
+      "h": 844,
+      "title": "Users, phone (Super Admin)",
+      "w": 390,
+      "x": 56520,
+      "y": 5824
+    },
+    "VerifyPayments.dc.html": {
+      "expand": "fill",
+      "h": 1260,
+      "title": "Verify bank transfers (Accountant)",
+      "w": 1440,
+      "x": 22580,
+      "y": 5824
+    },
+    "VerifyPaymentsMobile.dc.html": {
+      "h": 844,
+      "title": "Verify transfers, phone (Accountant)",
+      "w": 390,
+      "x": 24100,
+      "y": 5824
+    },
+    "WriteQuestion.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "title": "Write a question (Teacher)",
+      "w": 1440,
+      "x": 14040,
+      "y": 5824
+    },
+    "Receipts.dc.html": {
+      "x": 106270,
+      "y": 5824,
+      "w": 1440,
+      "h": 1400,
+      "title": "Receipts (Accountant)",
+      "expand": "fill"
+    },
+    "ReceiptsMobile.dc.html": {
+      "x": 107790,
+      "y": 5824,
+      "w": 390,
+      "h": 844,
+      "title": "Receipts, phone (Accountant)"
+    },
+    "Scholarships.dc.html": {
+      "x": 108260,
+      "y": 5824,
+      "w": 1440,
+      "h": 1500,
+      "title": "Scholarships and discounts (Accountant)",
+      "expand": "fill"
+    },
+    "ScholarshipsMobile.dc.html": {
+      "x": 109780,
+      "y": 5824,
+      "w": 390,
+      "h": 844,
+      "title": "Scholarships and discounts, phone (Accountant)"
+    },
+    "AccountantMore.dc.html": {
+      "x": 110250,
+      "y": 5824,
+      "w": 390,
+      "h": 844,
+      "title": "More menu, phone (Accountant)"
+    },
+    "TeacherMore.dc.html": {
+      "x": 110720,
+      "y": 5824,
+      "w": 390,
+      "h": 844,
+      "title": "More menu, phone (Teacher)"
+    },
+    "StudentMore.dc.html": {
+      "x": 111190,
+      "y": 5824,
+      "w": 390,
+      "h": 844,
+      "title": "More menu, phone (Student)"
+    },
+    "ParentMore.dc.html": {
+      "x": 111660,
+      "y": 5824,
+      "w": 390,
+      "h": 844,
+      "title": "More menu, phone (Parent)"
+    },
+    "AdminMore.dc.html": {
+      "x": 112130,
+      "y": 5824,
+      "w": 390,
+      "h": 844,
+      "title": "More menu, phone (School Admin)"
+    },
+    "SuperAdminMore.dc.html": {
+      "x": 112600,
+      "y": 5824,
+      "w": 390,
+      "h": 844,
+      "title": "More menu, phone (Super Admin)"
+    },
+    "SystemSettings.dc.html": {
+      "x": 113070,
+      "y": 5824,
+      "w": 1440,
+      "h": 2040,
+      "title": "System settings (Super Admin)",
+      "expand": "fill"
+    },
+    "SystemSettingsMobile.dc.html": {
+      "x": 114590,
+      "y": 5824,
+      "w": 390,
+      "h": 1880,
+      "title": "System settings, phone, full scroll (Super Admin)"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-13T02:04:45Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {},
+  "order": [
+    "Main.dc.html",
+    "AdminDashboard.dc.html",
+    "ParentMobile.dc.html",
+    "TeacherDashboard.dc.html",
+    "StudentDashboard.dc.html",
+    "AccountantDashboard.dc.html",
+    "SuperAdminDashboard.dc.html",
+    "Login.dc.html",
+    "LoginCode.dc.html",
+    "AdminMobile.dc.html",
+    "TeacherMobile.dc.html",
+    "StudentMobile.dc.html",
+    "AccountantMobile.dc.html",
+    "SuperAdminMobile.dc.html",
+    "LoginMobile.dc.html",
+    "LoginCodeMobile.dc.html",
+    "StudentList.dc.html",
+    "StudentListMobile.dc.html",
+    "StudentProfile.dc.html",
+    "StudentProfileMobile.dc.html",
+    "RegisterStudent.dc.html",
+    "RegisterStudentMobile.dc.html",
+    "RegisterGuardians.dc.html",
+    "RegisterGuardiansMobile.dc.html",
+    "RegisterMedical.dc.html",
+    "RegisterMedicalMobile.dc.html",
+    "RegisterDocuments.dc.html",
+    "RegisterDocumentsMobile.dc.html",
+    "RegisterReview.dc.html",
+    "RegisterReviewMobile.dc.html",
+    "RegisterClass.dc.html",
+    "RegisterClassMobile.dc.html",
+    "RegisterComplete.dc.html",
+    "RegisterCompleteMobile.dc.html",
+    "TeacherAttendance.dc.html",
+    "TeacherAttendanceMobile.dc.html",
+    "AdminAttendance.dc.html",
+    "AdminAttendanceMobile.dc.html",
+    "StudentResults.dc.html",
+    "StudentResultsMobile.dc.html",
+    "MockExams.dc.html",
+    "MockExamTest.dc.html",
+    "ScoreEntry.dc.html",
+    "ScoreEntryMobile.dc.html",
+    "CheckQuestions.dc.html",
+    "SetExam.dc.html",
+    "WriteQuestion.dc.html",
+    "QuestionBank.dc.html",
+    "QuestionReview.dc.html",
+    "ParentFees.dc.html",
+    "ParentFeesMobile.dc.html",
+    "ParentResults.dc.html",
+    "ParentResultsMobile.dc.html",
+    "VerifyPayments.dc.html",
+    "VerifyPaymentsMobile.dc.html",
+    "Admissions.dc.html",
+    "AdmissionsMobile.dc.html",
+    "Timetable.dc.html",
+    "TimetableMobile.dc.html",
+    "Messages.dc.html",
+    "MessagesMobile.dc.html",
+    "Announcements.dc.html",
+    "Settings.dc.html",
+    "SettingsMobile.dc.html",
+    "Invoices.dc.html",
+    "InvoicesMobile.dc.html",
+    "StaffList.dc.html",
+    "StaffListMobile.dc.html",
+    "StaffProfile.dc.html",
+    "StaffProfileMobile.dc.html",
+    "DataImport.dc.html",
+    "DataImportMobile.dc.html",
+    "Reports.dc.html",
+    "ReportsMobile.dc.html",
+    "SecurityCentre.dc.html",
+    "SecurityMobile.dc.html",
+    "AuditLog.dc.html",
+    "RolesPermissions.dc.html",
+    "Backups.dc.html",
+    "BackupsMobile.dc.html",
+    "FileServer.dc.html",
+    "FileServerMobile.dc.html",
+    "Integrations.dc.html",
+    "IntegrationsMobile.dc.html",
+    "Users.dc.html",
+    "UsersMobile.dc.html",
+    "Library.dc.html",
+    "LibraryMobile.dc.html",
+    "Transport.dc.html",
+    "TransportMobile.dc.html",
+    "Inventory.dc.html",
+    "InventoryMobile.dc.html",
+    "Payroll.dc.html",
+    "PayrollMobile.dc.html",
+    "Expenses.dc.html",
+    "ExpensesMobile.dc.html",
+    "ParentAbsence.dc.html",
+    "ParentAbsenceMobile.dc.html",
+    "ParentAttendance.dc.html",
+    "ParentAttendanceMobile.dc.html",
+    "ParentChildren.dc.html",
+    "ParentChildrenMobile.dc.html",
+    "ParentProfile.dc.html",
+    "ParentProfileMobile.dc.html",
+    "ParentReportCards.dc.html",
+    "ParentReportCardsMobile.dc.html",
+    "ParentAnnouncements.dc.html",
+    "ParentAnnouncementsMobile.dc.html",
+    "ParentMessages.dc.html",
+    "StudentAssignments.dc.html",
+    "StudentAssignmentsMobile.dc.html",
+    "StudentMaterials.dc.html",
+    "StudentMaterialsMobile.dc.html",
+    "StudentAttendance.dc.html",
+    "StudentAttendanceMobile.dc.html",
+    "StudentMyProfile.dc.html",
+    "StudentMyProfileMobile.dc.html",
+    "StudentAnnouncements.dc.html",
+    "StudentAnnouncementsMobile.dc.html",
+    "SchoolCalendar.dc.html",
+    "SchoolCalendarMobile.dc.html",
+    "TeacherLessonNotes.dc.html",
+    "TeacherLessonNotesMobile.dc.html",
+    "TeacherLeave.dc.html",
+    "TeacherLeaveMobile.dc.html",
+    "ClassesSubjects.dc.html",
+    "ClassesSubjectsMobile.dc.html",
+    "FinancialReports.dc.html",
+    "FinancialReportsMobile.dc.html",
+    "Payments.dc.html",
+    "PaymentsMobile.dc.html",
+    "SchoolFees.dc.html",
+    "SchoolFeesMobile.dc.html",
+    "FeeStructures.dc.html",
+    "FeeStructuresMobile.dc.html",
+    "Receipts.dc.html",
+    "ReceiptsMobile.dc.html",
+    "Scholarships.dc.html",
+    "ScholarshipsMobile.dc.html",
+    "AccountantMore.dc.html",
+    "TeacherMore.dc.html",
+    "StudentMore.dc.html",
+    "ParentMore.dc.html",
+    "AdminMore.dc.html",
+    "SuperAdminMore.dc.html",
+    "SystemSettings.dc.html",
+    "SystemSettingsMobile.dc.html"
+  ],
+  "pages": [],
+  "title": "Prime Gate School UI style"
+}

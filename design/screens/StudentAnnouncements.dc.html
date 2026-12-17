@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student announcements</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0 0 4px;font:600 15px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px 'DM Sans',sans-serif}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(47,62,70,0.08);flex-wrap:wrap}
+.btn{height:40px;padding:0 16px;border-radius:12px;font:600 14px 'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pill{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.tt{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:16px}
+.sc{display:grid;grid-template-columns:118px minmax(0,1fr) 48px;gap:12px;align-items:center}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.bento{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:auto !important;grid-row:auto !important}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{height:38px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;font:600 14px 'DM Sans',sans-serif;color:#44545A;background:rgba(255,255,255,0.5);border:1px solid rgba(47,62,70,0.1)}
+.tabs a.on2{background:#4A7366;color:#FFFFFF;border-color:#4A7366}
+.as{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;color:#2F3E46}
+.as.sel{background:rgba(74,115,102,0.14);border:2px solid #4A7366}
+.sb{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 12px Inter,sans-serif;flex:none}
+.pl{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:rgba(46,125,91,0.16);color:#23664A}.wa{background:rgba(242,215,166,0.85);color:#5E3A0D}.er{background:rgba(180,71,79,0.14);color:#8F3A41}.nt{background:rgba(167,199,231,0.55);color:#1F3442}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(74,115,102,0.3)}
+.sj{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:12px;font-size:14px;color:#2F3E46}
+.sj.on3{background:#4A7366;color:#FFFFFF;font-weight:600}
+.sj span.c{font-size:12px;color:#3F4D52}.sj.on3 span.c{color:#DDE8E4}
+.ty{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;font:700 11px Inter,sans-serif;flex:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px 'DM Sans',sans-serif;color:#3F4D52;padding:0 12px 10px 0;white-space:nowrap}
+td{padding:10px 12px 10px 0;border-top:1px solid rgba(47,62,70,0.08);vertical-align:middle}
+.fi{display:flex;gap:6px;flex-wrap:wrap}
+.fi a{height:38px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;font:600 14px 'DM Sans',sans-serif;color:#44545A;background:rgba(255,255,255,0.5);border:1px solid rgba(47,62,70,0.1)}
+.fi a.on{background:#4A7366;color:#FFFFFF;border-color:#4A7366}
+.an{display:flex;gap:12px;padding:14px;border-radius:16px;color:#2F3E46}
+.an.sel{background:rgba(74,115,102,0.14);border:2px solid #4A7366}
+.an .dotu{width:9px;height:9px;border-radius:50%;background:#4A7366;flex:none;margin-top:6px}
+.an .dotr{width:9px;height:9px;flex:none}
+.src{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 12px Inter,sans-serif;flex:none}
+.dl{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(47,62,70,0.08);font-size:14px}
+.dd{width:46px;flex:none;text-align:center;border-radius:12px;background:rgba(255,255,255,0.65);padding:4px 0}
+.dd b{display:block;font:700 18px/1.1 Inter,sans-serif}.dd span{font-size:11px;color:#3F4D52;text-transform:uppercase}
+
+</style>
+</helmet>
+<div style="min-height: 1200px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<nav class="g" aria-label="Student menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">Student</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h4"></path></svg>Assignments<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #E8AEB7; color: #2F3E46; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center">2</span></a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Learning materials</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg>My profile</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Announcements</h1><div style="font-size: 14px; margin-top: 6px">News for the whole school, secondary students and JSS 2A · 2 unread</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<div class="in" style="display: flex; align-items: center; gap: 8px; width: 260px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: #3F4D52"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="m">Search announcements</span></div>
+<button class="btn ghost">Mark all as read</button>
+</div>
+</div>
+
+<nav class="fi" aria-label="Filter announcements">
+<a href="#" class="on" aria-current="true">All</a><a href="#">Unread · 2</a><a href="#">Whole school</a><a href="#">JSS 2A</a><a href="#">Sports and clubs</a><a href="#">Exams</a>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+
+<section class="g" aria-label="Announcements list" style="flex: 1 1 380px; max-width: 460px; padding: 10px; display: flex; flex-direction: column; gap: 2px">
+<a href="#" class="an sel"><span class="dotu"></span><span class="src" style="background: rgba(94,139,126,0.22)">SP</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font: 700 15px Inter, sans-serif">Inter-house sports: heats this Thursday</strong><span class="pl nt">Your house</span></span><span class="m" style="display: block; margin-top: 2px">Sports office · today, 10:05am · all secondary students</span><span style="display: block; font-size: 14px; margin-top: 6px; line-height: 1.45; color: #3F4D52">100m and relay heats on Thursday 17 December after break. Check the list to see if you're running.</span></span></a>
+<a href="#" class="an"><span class="dotu"></span><span class="src" style="background: rgba(74,115,102,0.22)">PG</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font: 700 15px Inter, sans-serif">School closes early on Friday 18 December</strong><span class="pl ok" style="gap: 4px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M12 17v5M9 3h6l-1 6 4 4H6l4-4z"></path></svg>Pinned</span></span><span class="m" style="display: block; margin-top: 2px">Prime Gate School · today, 9:20am · whole school</span><span style="display: block; font-size: 14px; margin-top: 6px; line-height: 1.45; color: #3F4D52">School will close at 12:00 noon for the end of first term. Second term begins on Monday 11 January.</span></span></a>
+<a href="#" class="an"><span class="dotr"></span><span class="src" style="background: rgba(167,199,231,0.6)">BS</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font: 600 15px Inter, sans-serif">Bring your lab coat on Friday</strong><span class="pl nt">JSS 2A</span></span><span class="m" style="display: block; margin-top: 2px">Mr Musa · 14 Dec · JSS 2A</span><span style="display: block; font-size: 14px; margin-top: 6px; line-height: 1.45; color: #3F4D52">We'll finish the separating mixtures practical before you hand in your lab report.</span></span></a>
+<a href="#" class="an"><span class="dotr"></span><span class="src" style="background: rgba(242,215,166,0.85)">LB</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font: 600 15px Inter, sans-serif">Library open after school</strong></span><span class="m" style="display: block; margin-top: 2px">Librarian · 13 Dec · whole school</span><span style="display: block; font-size: 14px; margin-top: 6px; line-height: 1.45; color: #3F4D52">The library stays open until 4:30pm this week. Return any books due before the holiday.</span></span></a>
+<a href="#" class="an"><span class="dotr"></span><span class="src" style="background: rgba(167,199,231,0.6)">EX</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font: 600 15px Inter, sans-serif">Mid-term exam timetable out 5 January</strong></span><span class="m" style="display: block; margin-top: 2px">Exams office · 10 Dec · JSS and SS students</span><span style="display: block; font-size: 14px; margin-top: 6px; line-height: 1.45; color: #3F4D52">The second-term timetable will be on your Timetable page and in the app.</span></span></a>
+<a href="#" class="an"><span class="dotr"></span><span class="src" style="background: rgba(94,139,126,0.22)">SP</span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font: 600 15px Inter, sans-serif">Inter-house sports day, 16 January</strong></span><span class="m" style="display: block; margin-top: 2px">Sports office · 11 Dec · whole school</span><span style="display: block; font-size: 14px; margin-top: 6px; line-height: 1.45; color: #3F4D52">Come in your house colours. Parents are welcome from 8:30am.</span></span></a>
+<a href="#" style="padding: 12px 14px; font-size: 14px; font-weight: 600">Show older announcements</a>
+</section>
+
+<div style="flex: 999 1 420px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<article class="g" aria-labelledby="rd-t" style="padding: 26px">
+<div style="display: flex; gap: 12px; align-items: center">
+<span class="src" style="background: rgba(94,139,126,0.22); width: 48px; height: 48px">SP</span>
+<div style="flex: 1"><div style="font-weight: 600">Sports office · Coach Ikenna</div><div class="m">Today, Tuesday 15 December, 10:05am · to all secondary students</div></div>
+</div>
+<h2 id="rd-t" style="margin: 20px 0 14px; font: 700 26px/1.2 Inter, sans-serif">Inter-house sports: heats this Thursday</h2>
+<div style="font-size: 16px; line-height: 1.65; max-width: 640px">
+<p style="margin: 0 0 12px">The 100m and 4×100m relay heats for the inter-house sports will run on <strong>Thursday 17 December</strong>, straight after break, on the school field.</p>
+<p style="margin: 0">Wear your PE kit and bring water. The fastest from each heat run in the finals on sports day, Saturday 16 January.</p>
+</div>
+<div style="margin-top: 22px; padding: 16px 18px; border-radius: 16px; background: rgba(167,199,231,0.45); display: flex; gap: 14px; align-items: center; flex-wrap: wrap">
+<span style="width: 44px; height: 44px; border-radius: 14px; background: #3B6EA8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: 700 13px Inter, sans-serif; flex: none">BLUE</span>
+<div style="flex: 1; min-width: 200px"><div style="font-weight: 600">You're in Blue House</div><div class="m">You're running in heat 3 of the girls' 100m, at 11:20am</div></div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(47,62,70,0.08)">
+<button class="btn pri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Add to my timetable</button>
+<button class="btn ghost">See all heats</button>
+</div>
+</article>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px">
+<section class="g" aria-labelledby="up-t">
+<h2 id="up-t" class="t">Coming up</h2>
+<div style="margin-top: 8px">
+<div class="dl" style="border-top: 0"><span class="dd"><b>16</b><span>Dec</span></span><span>English essay due</span></div>
+<div class="dl"><span class="dd"><b>17</b><span>Dec</span></span><span>Sports heats after break</span></div>
+<div class="dl"><span class="dd"><b>18</b><span>Dec</span></span><span>Term ends at noon</span></div>
+<div class="dl"><span class="dd"><b>11</b><span>Jan</span></span><span>Second term begins</span></div>
+<div class="dl"><span class="dd"><b>16</b><span>Jan</span></span><span>Inter-house sports day</span></div>
+</div>
+</section>
+<section class="g" style="background: rgba(167,199,231,0.4)">
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>You see news for the whole school, for secondary students and for JSS 2A. Announcements can't be replied to. If you have a question, message your teacher.</span></div>
+</section>
+</div>
+</div>
+
+</div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

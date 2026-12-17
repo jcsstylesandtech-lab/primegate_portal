@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attendance overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F6358;text-decoration:none}a:hover{color:#2F3E46}
+.g{background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2));border:1px solid rgba(255,255,255,0.7);border-radius:24px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(255,255,255,0.25),0 14px 44px rgba(47,62,70,0.13);padding:22px;box-sizing:border-box;min-width:0}
+.t{margin:0;font:600 16px Inter,sans-serif;color:#2F3E46}
+.m{font-size:13px;color:#3F4D52}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#44545A;font:500 14px 'DM Sans',sans-serif}
+.btn{height:44px;padding:0 16px;border-radius:13px;font:600 14px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-sizing:border-box;cursor:pointer}
+.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.ghost{background:rgba(255,255,255,0.65);border:1px solid rgba(47,62,70,0.12);color:#2F3E46}
+.pri{background:#4A7366;color:#FFFFFF;border:0}
+.in{height:44px;box-sizing:border-box;padding:0 14px;border-radius:13px;border:1px solid rgba(47,62,70,0.16);background:rgba(255,255,255,0.75);font:15px 'DM Sans',sans-serif;color:#2F3E46;outline:none}
+.chips{display:flex;gap:6px;padding:5px;border-radius:15px;flex-wrap:wrap}
+.chips a{height:36px;padding:0 14px;border-radius:11px;display:inline-flex;align-items:center;font:600 14px 'DM Sans',sans-serif;color:#44545A}
+.chips a.on{background:#4A7366;color:#FFFFFF}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}
+.big{font:700 34px Inter,sans-serif;margin-top:6px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap}
+.lr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(47,62,70,0.08)}
+.lr:last-child{border-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px 'DM Sans',sans-serif;color:#3F4D52;padding:0 10px 10px 0;white-space:nowrap}
+td{padding:11px 10px 11px 0;border-top:1px solid rgba(47,62,70,0.08);white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:rgba(47,62,70,0.1);overflow:hidden;min-width:90px}
+.bar span{display:block;height:100%;border-radius:4px}
+.av{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font:700 12px Inter,sans-serif;flex:none;background:rgba(167,199,231,0.55)}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s3{grid-column:span 2}}
+@media(max-width:620px){.bento{grid-template-columns:minmax(0,1fr)}.s2,.s3{grid-column:auto}}
+</style>
+</helmet>
+<div style="min-height: 1340px; box-sizing: border-box; padding: 20px; font-family: 'DM Sans', sans-serif; color: #2F3E46; background: radial-gradient(circle at 10% 14%, rgba(94,139,126,0.6) 0%, rgba(94,139,126,0.33) 24%, rgba(94,139,126,0) 54%), radial-gradient(circle at 90% 22%, rgba(167,199,231,0.95) 0%, rgba(167,199,231,0.52) 26%, rgba(167,199,231,0) 58%), radial-gradient(circle at 58% 52%, rgba(232,174,183,0.75) 0%, rgba(232,174,183,0.41) 22%, rgba(232,174,183,0) 50%), radial-gradient(circle at 16% 80%, rgba(167,199,231,0.88) 0%, rgba(167,199,231,0.48) 25%, rgba(167,199,231,0) 56%), radial-gradient(circle at 86% 88%, rgba(94,139,126,0.58) 0%, rgba(94,139,126,0.32) 24%, rgba(94,139,126,0) 54%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%), linear-gradient(180deg, #D9E6EA 0%, #E8EFED 45%, #D6E3DC 100%); display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<nav class="g" aria-label="Admin menu" style="flex: 1 1 230px; max-width: 280px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px">
+<div style="width: 40px; height: 40px; border-radius: 13px; background: #4A7366; display: flex; align-items: center; justify-content: center; color: #F1F5F4; flex: none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M4 21V10a8 8 0 0 1 16 0v11"></path><path d="M8 21v-9a4 4 0 0 1 8 0v9"></path><path d="M2 21h20"></path></svg></div>
+<div><div style="font: 700 14px Inter, sans-serif">Prime Gate</div><div class="m">School Admin</div></div>
+</div>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path><path d="M9 21v-6h6v6"></path></svg>Dashboard</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a4 4 0 0 1 0 9"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>Students</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Staff</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Classes and subjects</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6"></path></svg>Admissions</a>
+<a href="#" class="nv" aria-current="page" style="background: #4A7366; color: #FFFFFF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 14 2 2 4-4"></path></svg>Attendance</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Exams and results</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Calendar and timetable</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Announcements</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15v-4M12 15V8M17 15v-7"></path></svg>Reports</a>
+<a href="#" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>Settings</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 34px/1.1 Inter, sans-serif; letter-spacing: -0.01em">Attendance</h1><div style="font-size: 14px; margin-top: 6px">Monday 14 December · updated 9:20</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<label for="dt" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Date</label><input id="dt" class="in" type="date" value="2026-12-14">
+<button class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>Export</button>
+</div>
+</div>
+
+<nav class="g chips" aria-label="Section" style="align-self: flex-start; padding: 5px; border-radius: 16px">
+<a href="#" class="on" aria-current="true">Whole school</a><a href="#">Nursery</a><a href="#">Primary</a><a href="#">Secondary</a><a href="#">Staff</a>
+</nav>
+
+<div class="bento">
+
+<section class="g s2" style="background: linear-gradient(155deg, rgba(74,115,102,0.92), rgba(47,62,70,0.9)); color: #F1F5F4; border-color: rgba(255,255,255,0.35)" aria-labelledby="h1t">
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div>
+<h2 id="h1t" style="margin: 0; font: 600 14px 'DM Sans', sans-serif; color: #DDE8E4">Students in school today</h2>
+<div style="font: 700 46px Inter, sans-serif; margin-top: 6px; line-height: 1">93.4%</div>
+<div style="font-size: 14px; margin-top: 8px; color: #E6EEEB">1,166 of 1,248 · up 1.2 points on last Monday</div>
+</div>
+<svg viewBox="0 0 200 80" role="img" aria-label="Last 12 weeks, between 91 and 96 percent; school target 95 percent" style="width: 200px; height: 80px; flex: none"><line x1="0" y1="22" x2="200" y2="22" stroke="rgba(255,255,255,0.5)" stroke-dasharray="4 4"></line><text x="200" y="16" text-anchor="end" fill="#DDE8E4" font-size="11" font-family="DM Sans">target 95%</text><polyline fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="4,40 22,34 40,46 58,30 76,36 94,52 112,44 130,38 148,48 166,30 184,36 196,32"></polyline><circle cx="196" cy="32" r="4" fill="#FFFFFF"></circle></svg>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px">
+<div style="padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.14)"><div style="font-size: 12px; color: #DDE8E4">Nursery</div><div style="font: 700 18px Inter, sans-serif">91.0%</div></div>
+<div style="padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.14)"><div style="font-size: 12px; color: #DDE8E4">Primary</div><div style="font: 700 18px Inter, sans-serif">94.3%</div></div>
+<div style="padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.14)"><div style="font-size: 12px; color: #DDE8E4">Secondary</div><div style="font: 700 18px Inter, sans-serif">93.5%</div></div>
+</div>
+</section>
+
+<section class="g" aria-labelledby="rgt">
+<h2 id="rgt" class="m" style="margin: 0; font-weight: 600">Registers submitted</h2>
+<div class="big">38 <span style="font-size: 18px; color: #3F4D52">of 42</span></div>
+<div class="bar" style="margin-top: 10px"><span style="width: 90%; background: #4A7366"></span></div>
+<div class="m" style="margin-top: 10px">4 classes are late. Registers closed at 9:00.</div>
+</section>
+
+<section class="g" aria-labelledby="stt">
+<h2 id="stt" class="m" style="margin: 0; font-weight: 600">Today so far</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px; font-size: 14px">
+<div style="display: flex; justify-content: space-between"><span>Absent</span><strong style="color: #8F3A41">52</strong></div>
+<div style="display: flex; justify-content: space-between"><span>Late</span><strong style="color: #7F4C12">31</strong></div>
+<div style="display: flex; justify-content: space-between"><span>Excused</span><strong>14</strong></div>
+<div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid rgba(47,62,70,0.1)"><span>Staff signed in</span><strong>112 of 120</strong></div>
+</div>
+</section>
+
+<section class="g s2" aria-labelledby="mst">
+<div class="hd"><h2 id="mst" class="t">Registers not submitted</h2><button class="btn ghost sm">Remind all 4</button></div>
+<div class="lr"><span class="av" style="background: rgba(232,174,183,0.5)">N2</span><div style="flex: 1; min-width: 0"><div style="font-weight: 600">Nursery 2B</div><div class="m">Mrs Funmi Ade · usually submits by 8:30</div></div><button class="btn ghost sm">Remind</button></div>
+<div class="lr"><span class="av">P3</span><div style="flex: 1; min-width: 0"><div style="font-weight: 600">Primary 3A</div><div class="m">Mr Yusuf Garba · saved, not submitted</div></div><button class="btn ghost sm">Remind</button></div>
+<div class="lr"><span class="av" style="background: rgba(94,139,126,0.3)">J3</span><div style="flex: 1; min-width: 0"><div style="font-weight: 600">JSS 3C</div><div class="m">Mrs Rita Okon · on leave today</div></div><button class="btn ghost sm">Assign cover</button></div>
+<div class="lr"><span class="av">S2</span><div style="flex: 1; min-width: 0"><div style="font-weight: 600">SS 2B</div><div class="m">Mr Kayode Ojo · not started</div></div><button class="btn ghost sm">Remind</button></div>
+</section>
+
+<section class="g s2" aria-labelledby="crt">
+<div class="hd"><h2 id="crt" class="t">Correction requests</h2><span class="chip" style="background: rgba(167,199,231,0.55)">3 waiting</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.6)">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px"><span><strong>Hauwa Musa</strong>, JSS 2A · Fri 11 Dec</span><span class="m">from Mr Adeyemi</span></div>
+<div style="display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 14px; flex-wrap: wrap"><span class="chip" style="background: rgba(180,71,79,0.15); color: #8F3A41">Absent</span><svg class="ic" viewBox="0 0 24 24" aria-label="changed to" role="img" style="width: 16px; height: 16px"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span class="chip" style="background: rgba(242,215,166,0.8); color: #5E3A0D">Late</span><span class="m">Arrived 9:10 with her mother</span></div>
+<div style="display: flex; gap: 8px"><button class="btn pri sm">Approve</button><button class="btn ghost sm">Decline</button></div>
+</div>
+<div class="lr" style="font-size: 14px"><span style="flex: 1"><strong>Ola Bello</strong>, Primary 4B · Absent to Excused</span><a href="#" style="font-weight: 600">Review</a></div>
+<div class="lr" style="font-size: 14px"><span style="flex: 1"><strong>Ruth Etim</strong>, SS 1A · Late to Present</span><a href="#" style="font-weight: 600">Review</a></div>
+</div>
+<div class="m" style="margin-top: 10px">Every change keeps the original mark and is saved in the audit log.</div>
+</section>
+
+<section class="g s3" aria-labelledby="clt">
+<div class="hd"><h2 id="clt" class="t">Lowest attendance today</h2><a href="#" style="font-size: 14px; font-weight: 600">All 42 classes</a></div>
+<div style="overflow-x: auto">
+<table>
+<thead><tr><th scope="col">Class</th><th scope="col">Class teacher</th><th scope="col">Present</th><th scope="col" style="width: 34%">Today</th><th scope="col">This term</th></tr></thead>
+<tbody>
+<tr><td><strong>Nursery 1A</strong></td><td>Mrs Joy Uche</td><td>19 of 24</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="flex: 1"><span style="width: 79%; background: #B4474F"></span></div><span>79%</span></div></td><td>90.2%</td></tr>
+<tr><td><strong>SS 3B</strong></td><td>Mr Ade Lawal</td><td>27 of 33</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="flex: 1"><span style="width: 82%; background: #B4474F"></span></div><span>82%</span></div></td><td>92.8%</td></tr>
+<tr><td><strong>Primary 1C</strong></td><td>Miss Ese Ukpo</td><td>26 of 30</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="flex: 1"><span style="width: 87%; background: #D9A35A"></span></div><span>87%</span></div></td><td>94.1%</td></tr>
+<tr><td><strong>JSS 1B</strong></td><td>Mrs Kemi Ajayi</td><td>30 of 34</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="flex: 1"><span style="width: 88%; background: #D9A35A"></span></div><span>88%</span></div></td><td>95.0%</td></tr>
+<tr><td><strong>Primary 6A</strong></td><td>Mr Sam Nwafor</td><td>31 of 35</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="flex: 1"><span style="width: 89%; background: #D9A35A"></span></div><span>89%</span></div></td><td>96.3%</td></tr>
+<tr><td><strong>Primary 4B</strong></td><td>Mrs Halima Sani</td><td>32 of 35</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="flex: 1"><span style="width: 91%; background: #4A7366"></span></div><span>91%</span></div></td><td>94.9%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="m" style="margin-top: 10px">Nursery 1A: 4 of the 5 absences are marked "unwell". Worth a word with the school nurse.</div>
+</section>
+
+<section class="g" aria-labelledby="fut" style="background: rgba(232,174,183,0.28)">
+<h2 id="fut" class="t">Pupils to follow up</h2>
+<div class="m" style="margin: 4px 0 10px; color: #2F3E46">23 pupils are below 90% this term</div>
+<div class="lr"><div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">Samuel Ekpo · SS 3B</div><div class="m">Absent 3 days in a row</div></div><strong style="color: #8F3A41">78%</strong></div>
+<div class="lr"><div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">Zainab Idris · Primary 2A</div><div class="m">11 days absent</div></div><strong style="color: #8F3A41">81%</strong></div>
+<div class="lr"><div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">Tunde Afolabi · JSS 3A</div><div class="m">Late 14 times</div></div><strong style="color: #7F4C12">86%</strong></div>
+<a href="#" style="display: inline-block; margin-top: 10px; font-weight: 600; font-size: 14px">See all 23</a>
+</section>
+
+</div>
+
+<div class="g" style="padding: 14px 20px; border-radius: 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px">
+<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: #4A7366"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<span style="flex: 1; min-width: 240px"><strong>Parent alerts today:</strong> 47 absence texts sent at 9:00. 2 weren't delivered.</span>
+<a href="#" style="font-weight: 600">See the 2</a>
+</div>
+
+<div class="m">Sample data for illustration</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
